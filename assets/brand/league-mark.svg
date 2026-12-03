@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="SSPU SP.League">
+<rect width="120" height="120" fill="#08090c"/>
+<path d="M60 8 108 34v52L60 112 12 86V34z" fill="none" stroke="#D9B05F" stroke-width="2"/>
+<path d="M60 20 97 40v40L60 100 23 80V40z" fill="none" stroke="#D9B05F" stroke-width=".7" opacity=".5"/>
+<text x="60" y="70" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, sans-serif" font-size="34" font-weight="700" fill="#F4F0E6" letter-spacing="1">SP</text>
+<text x="60" y="88" text-anchor="middle" font-family="Bahnschrift, Arial, sans-serif" font-size="6.5" letter-spacing="3.2" fill="#D9B05F">LEAGUE</text>
+</svg>
