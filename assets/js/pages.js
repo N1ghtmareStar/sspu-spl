@@ -1033,6 +1033,7 @@
       </div>
       <p class="rule-equivalence">两届沿用同一套 25,000 点返点与 45 / 5 / −15 / −35 马点，逐半庄 PT 完全一致；第二届沿用 6 队半决赛与 4 强决赛。</p>
       <p class="dim" style="font-size:10px;line-height:1.9;margin-top:14px">上届数据来自第一届赛事文档；第二届赛制与积分以本页右侧及《赛事手册》为准。赛制细则仍可能在赛前调整。</p>
+      <div class="btn-row" style="margin-top:22px"><a class="btn btn-ghost" href="records.html">${icon('list')}查看 120 局牌谱记录</a></div>
     </div></div>
 
     <section class="closing-section"><div class="container wide"><div class="closing-inner reveal">
@@ -1041,6 +1042,108 @@
       <p>冠军已经写进档案。第二届的牌桌，从 2027 年 1 月开始。</p>
       <div class="btn-row"><a class="btn btn-primary" href="schedule.html">${icon('calendar')}查看第二届赛程</a><a class="btn btn-ghost" href="teams.html">${icon('users')}认识八支队伍</a></div>
     </div></div></section>`;
+    SPL.reveal(app);
+  };
+
+  /* ============================================================
+     RECORDS (first-season game log)
+     ============================================================ */
+  P.records = function () {
+    SPL.setTitle('第一届牌谱记录');
+    const G = window.SPL_ARCHIVE_GAMES;
+    const app = document.getElementById('app');
+    if (!G || !G.games || !G.games.length) {
+      app.innerHTML = `${SPL.pageHead({
+        eyebrow: 'SSPU SP.LEAGUE / MATCH LOG',
+        cn: 'MATCH LOG',
+        title: '牌谱记录',
+        sub: '第一届牌谱数据暂未载入。',
+        meta: '<span class="chip">2025-26 SEASON</span>'
+      })}<div class="page-section"><div class="container wide"><div class="empty-state">暂无牌谱记录。</div></div></div>`;
+      return;
+    }
+    const teamMap = new Map((SPL.teams || []).map(t => [t.id, t]));
+    const stages = [
+      ['all', '全部', G.games.length],
+      ['regular', '常规赛', G.stageCounts.regular || 0],
+      ['semifinal', '半决赛', G.stageCounts.semifinal || 0],
+      ['final', '决赛', G.stageCounts.final || 0],
+      ['extra', '额外', G.stageCounts.extra || 0]
+    ];
+    let stage = 'all';
+
+    const fmtScore = n => Number(n).toLocaleString('en-US');
+    const fmtPt = n => `${n > 0 ? '+' : ''}${Number(n).toFixed(1)}`;
+    const colorOf = id => {
+      const t = teamMap.get(id);
+      return t && t.color ? t.color : '#d8b05f';
+    };
+
+    app.innerHTML = `
+    ${SPL.pageHead({
+      eyebrow: 'SSPU SP.LEAGUE / MATCH LOG',
+      cn: 'MATCH LOG',
+      title: '牌谱记录',
+      sub: '第一届 SSPU SP.League「2025-26」逐局牌谱。120 个正赛半庄，按常规赛、半决赛、决赛归档；另有 2 局额外对局不计入正式排名。',
+      meta: `<span class="chip">2025-26 SEASON</span><span class="chip">120 正赛半庄</span><span class="chip">8 队 / 32 人</span>`
+    })}
+
+    <div class="page-section"><div class="container wide">
+      <div class="record-kpis reveal">
+        <div class="record-kpi"><small>OFFICIAL HALVES / 正赛半庄</small><b>${G.officialGames}</b><span>常规 + 半决赛 + 决赛</span></div>
+        <div class="record-kpi"><small>REGULAR / 常规赛</small><b>${G.stageCounts.regular}</b><span>21 个比赛日</span></div>
+        <div class="record-kpi"><small>SEMIFINAL / 半决赛</small><b>${G.stageCounts.semifinal}</b><span>6 队 · 每队 16 半庄</span></div>
+        <div class="record-kpi"><small>FINAL / 决赛</small><b>${G.stageCounts.final}</b><span>4 队 · 每队 12 半庄</span></div>
+      </div>
+      <p class="record-source">来源：${e(G.source)} · 共 ${G.games.length} 局（${G.officialGames} 局正赛 + ${G.extraGames} 局额外对局）。决赛中松饼咖啡作为特级保护动物会替补出场 2 局，其点数已按队伍计入档案总分。档案总分仍以赛事文档为准。</p>
+    </div></div>
+
+    <div class="page-section"><div class="container wide">
+      <div class="record-toolbar">
+        <div class="record-tabs" role="tablist" aria-label="牌谱阶段">
+          ${stages.map(([id, label, count]) => `<button class="record-tab ${id === 'all' ? 'is-active' : ''}" data-record-stage="${id}" type="button">${label}<span>${count}</span></button>`).join('')}
+        </div>
+        <span class="record-count" id="record-count"></span>
+      </div>
+      <div class="record-list" id="record-list"></div>
+    </div></div>
+
+    <section class="closing-section"><div class="container wide"><div class="closing-inner reveal">
+      <div class="eyebrow">ARCHIVE · THE FIRST CHAPTER</div>
+      <h2>每一局，<em>都有据可查。</em></h2>
+      <p>第二届的牌谱会在每个比赛日后补进档案。</p>
+      <div class="btn-row"><a class="btn btn-primary" href="archive.html">${icon('arrow')}返回上届档案</a><a class="btn btn-ghost" href="handbook.html">${icon('list')}查看赛事手册</a></div>
+    </div></div></section>`;
+
+    const list = document.getElementById('record-list');
+    const count = document.getElementById('record-count');
+    const rowHTML = g => {
+      const seats = g.seats.map(s => `<div class="record-seat ${s.rank === 1 ? 'is-first' : ''}" style="--tc:${e(colorOf(s.team))}">
+        <span class="rs-pos">${s.rank}</span>
+        <span class="rs-name">${e(s.name)}${s.sub ? '<em>替补</em>' : ''}<small>${e(s.teamName || '—')}</small></span>
+        <span class="rs-score">${fmtScore(s.score)}</span>
+        <span class="rs-pt ${s.pt > 0 ? 'pos' : s.pt < 0 ? 'neg' : ''}">${fmtPt(s.pt)}</span>
+      </div>`).join('');
+      const link = g.link ? `<a class="record-link" href="${e(g.link)}" target="_blank" rel="noopener noreferrer" aria-label="打开牌谱">${icon('arrowUpRight')}</a>` : '<span class="record-link is-disabled"></span>';
+      return `<article class="record-row ${g.official ? '' : 'is-extra'}" data-game-stage="${g.stage}">
+        <div class="record-when"><b>${e(g.date.slice(5).replace('-', '.'))}</b><span>${e(g.date.slice(0, 4))}</span><small>${e(g.stageName)} · 第 ${g.half} 半庄</small></div>
+        <div class="record-seats">${seats}</div>
+        ${link}
+      </article>`;
+    };
+    const render = () => {
+      const rows = G.games.filter(g => stage === 'all' || g.stage === stage).slice().reverse();
+      list.innerHTML = rows.map(rowHTML).join('');
+      count.textContent = `${rows.length} HALVES`;
+    };
+    app.querySelectorAll('[data-record-stage]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stage = btn.getAttribute('data-record-stage');
+        app.querySelectorAll('[data-record-stage]').forEach(b => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+    });
+    render();
     SPL.reveal(app);
   };
 

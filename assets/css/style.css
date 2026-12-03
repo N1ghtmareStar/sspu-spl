@@ -1132,6 +1132,72 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
   .archive-card .ac-pt.neg{color:var(--red);}
   body[data-page="archive"] .closing-inner h2{font-size:clamp(30px,7vw,44px);}
 }
+/* ============================================================
+   RECORDS / first-season game log
+   ============================================================ */
+.record-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);}
+.record-kpi{background:var(--panel);padding:18px 20px;min-width:0;}
+.record-kpi small{display:block;font-family:var(--font-display);font-size:8px;letter-spacing:.16em;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.record-kpi b{display:block;margin:4px 0 2px;font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1;color:var(--ink);}
+.record-kpi span{display:block;font-size:10px;color:var(--muted);}
+.record-source{margin-top:14px;font-size:11px;line-height:1.9;color:var(--dim);}
+.record-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap;}
+.record-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.record-tab{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;letter-spacing:.06em;transition:border-color .2s,color .2s,background .2s;}
+.record-tab span{font-family:var(--font-display);font-size:9px;color:var(--dim);}
+.record-tab:hover{border-color:rgba(216,176,95,.4);color:var(--ink);}
+.record-tab.is-active{border-color:var(--gold);background:rgba(216,176,95,.1);color:var(--gold-soft);}
+.record-tab.is-active span{color:var(--gold);}
+.record-count{font-family:var(--font-display);font-size:9px;letter-spacing:.16em;color:var(--dim);}
+.record-list{display:flex;flex-direction:column;gap:7px;}
+.record-row{display:grid;grid-template-columns:102px minmax(0,1fr) 34px;gap:12px;align-items:stretch;padding:9px 11px;border:1px solid var(--line-soft);background:rgba(13,16,22,.5);}
+.record-row.is-extra{opacity:.55;}
+.record-when{display:flex;flex-direction:column;justify-content:center;min-width:0;border-right:1px solid var(--line-soft);padding-right:10px;}
+.record-when b{font-family:var(--font-display);font-size:19px;line-height:1;color:var(--ink);}
+.record-when span{font-family:var(--font-display);font-size:8px;letter-spacing:.14em;color:var(--dim);margin-top:4px;}
+.record-when small{margin-top:5px;font-size:9px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.record-seats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);min-width:0;}
+.record-seat{display:grid;grid-template-columns:15px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:7px;row-gap:1px;align-items:center;padding:7px 9px;background:var(--panel);border-left:2px solid var(--tc);min-width:0;}
+.rs-pos{grid-row:1/-1;align-self:center;font-family:var(--font-display);font-size:11px;color:var(--dim);}
+.record-seat.is-first .rs-pos{color:var(--gold);}
+.rs-name{grid-column:2;display:block;min-width:0;font-size:12px;line-height:1.3;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs-name em{font-style:normal;margin-left:4px;padding:1px 3px;border:1px solid rgba(216,176,95,.4);font-size:7px;color:var(--gold);vertical-align:1px;}
+.rs-name small{display:block;margin-top:1px;font-size:8px;line-height:1.3;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rs-score{grid-column:3;font-family:var(--font-display);font-size:10px;color:var(--muted);text-align:right;}
+.rs-pt{grid-column:2/4;font-family:var(--font-display);font-size:12px;line-height:1.2;text-align:right;color:var(--muted);}
+.rs-pt.pos{color:var(--green);}
+.rs-pt.neg{color:var(--red);}
+.record-link{display:flex;align-items:center;justify-content:center;align-self:center;width:32px;height:32px;border:1px solid var(--line);color:var(--muted);transition:border-color .2s,color .2s;}
+.record-link svg{width:14px;height:14px;}
+.record-link:hover{border-color:var(--gold);color:var(--gold);}
+.record-link.is-disabled{opacity:.2;}
+@media(max-width:900px){
+  .record-kpis{grid-template-columns:1fr 1fr;}
+  .record-row{grid-template-columns:88px minmax(0,1fr) 28px;gap:8px;padding:7px 8px;}
+  .record-seat{padding:6px 7px;}
+  .rs-name{font-size:11px;}
+  .rs-score{font-size:9px;}
+}
+@media(max-width:680px){
+  .record-kpis{grid-template-columns:1fr 1fr;}
+  .record-kpi{padding:13px 12px;}
+  .record-kpi small{font-size:7px;letter-spacing:.1em;}
+  .record-kpi b{font-size:29px;}
+  .record-kpi span{font-size:9px;}
+  .record-source{font-size:10px;line-height:1.8;}
+  .record-toolbar{align-items:flex-start;flex-direction:column;gap:10px;}
+  .record-tab{padding:7px 10px;font-size:10px;}
+  .record-row{grid-template-columns:1fr 26px;gap:0;padding:0;border-color:var(--line);}
+  .record-when{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:7px;border-right:0;border-bottom:1px solid var(--line-soft);padding:8px 10px 7px;}
+  .record-when b{font-size:15px;}
+  .record-when span{font-size:7px;margin:0;}
+  .record-when small{margin:0 0 0 auto;font-size:8px;}
+  .record-seats{grid-column:1/-1;grid-template-columns:1fr 1fr;border:0;border-top:1px solid var(--line-soft);}
+  .record-seat{border-left-width:0;border-top:2px solid var(--tc);padding:7px 8px;}
+  .record-link{grid-column:2;grid-row:1;align-self:center;justify-self:end;margin-top:7px;width:24px;height:24px;border:0;}
+  .record-link svg{width:12px;height:12px;}
+  .record-row.is-extra{opacity:.6;}
+}
 @media(max-width:380px){
   .team-grid{grid-template-columns:1fr;}
   .team-card{min-height:170px;}

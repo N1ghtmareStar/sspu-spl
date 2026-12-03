@@ -751,7 +751,7 @@
                 <a href="schedule.html">赛程</a><a href="standings.html">积分榜</a><a href="data.html">选手数据</a>
               </div>
               <div class="footer-col"><h4>CLUBS</h4>
-                <a href="teams.html">参赛队伍</a><a href="handbook.html">赛事手册</a><a href="archive.html">上届档案</a><a href="admin.html">录分台</a>
+                <a href="teams.html">参赛队伍</a><a href="handbook.html">赛事手册</a><a href="archive.html">上届档案</a><a href="records.html">上届牌谱</a><a href="admin.html">录分台</a>
               </div>
               <div class="footer-col"><h4>CONNECT</h4>
                 <span>SSPU 麻雀部</span><span>上海 · 第二工业大学</span><span>MAHJONG SOUL</span>
