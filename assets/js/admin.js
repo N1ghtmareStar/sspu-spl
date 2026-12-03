@@ -61,7 +61,7 @@
           <option value="">选择选手</option>
           ${t.players.map(p => `<option value="${e(p.id)}" ${seat && seat.playerId === p.id ? 'selected' : ''}>${e(p.name)}${p.role === 'captain' ? ' · C' : ''}</option>`).join('')}
         </select>
-        <input class="score" data-score type="number" inputmode="numeric" step="100" min="0" max="100000" placeholder="点数" value="${seat && Number.isFinite(Number(seat.score)) ? Number(seat.score) : ''}" aria-label="${e(t.name)} 点数"/>
+        <input class="score" data-score type="number" inputmode="numeric" step="100" min="-100000" max="100000" placeholder="点数" value="${seat && Number.isFinite(Number(seat.score)) ? Number(seat.score) : ''}" aria-label="${e(t.name)} 点数"/>
         <span class="pt-preview dim" data-pt>—</span>
       </div>`;
     }).join('');
@@ -195,7 +195,7 @@
         <div><div class="admin-account">${icon('users')}${who ? '已登录 · ' + e(who.name) : '管理员模式'}</div><div class="btn-row"><a class="btn btn-sm btn-ghost" href="index.html">${icon('home')}返回首页</a><a class="btn btn-sm btn-ghost" href="index.html?preview=1" target="_blank">${icon('eye')}预览前台</a><button class="btn btn-sm btn-ghost" data-admin-logout type="button">退出</button></div></div>
       </div>
       ${state.message ? `<div class="admin-warning" style="${state.bad ? 'border-color:rgba(229,72,77,.35);color:#ff9a9d;background:rgba(229,72,77,.06)' : ''}">${icon(state.bad ? 'alert' : 'info')}<span>${e(state.message)}</span></div>` : ''}
-      <div class="admin-warning">${icon('alert')}<span>本工具不会自动上传任何数据。完成录入后，请点击「导出 league.js」，用导出的文件替换站点 <b>data/league.js</b>，公开页面才会更新。</span></div>
+      <div class="admin-warning">${icon('alert')}<span>本工具不会把成绩上传到公网；所有修改先保存在当前浏览器。完成录入后，请点击「导出 league.js」，用导出的文件替换站点 <b>data/league.js</b>，公开页面才会更新。</span></div>
       <div class="admin-tabs">
         <button class="admin-tab ${state.tab === 'record' ? 'is-active' : ''}" data-admin-tab="record">录分</button>
         <button class="admin-tab ${state.tab === 'roster' ? 'is-active' : ''}" data-admin-tab="roster">阵容与设置</button>
@@ -331,7 +331,7 @@
     for (const box of boxes) {
       const half = readHalf(box);
       if (half.seats.some(s => !s.playerId)) { setMessage('每个座位都必须选择出场选手。', true); render(); return; }
-      if (half.seats.some(s => !Number.isFinite(s.score) || s.score < 0)) { setMessage('请填写每个座位的有效点数。', true); render(); return; }
+      if (half.seats.some(s => !Number.isFinite(s.score))) { setMessage('请填写每个座位的有效点数。', true); render(); return; }
       const sum = half.seats.reduce((a, s) => a + s.score, 0);
       if (sum !== 100000) { setMessage(`第 ${Number(box.dataset.half) + 1} 半庄点数合计为 ${sum.toLocaleString('zh-CN')}，必须为 100,000。`, true); render(); return; }
       halves.push(half);

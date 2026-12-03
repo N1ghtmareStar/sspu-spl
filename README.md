@@ -1,6 +1,6 @@
 # SSPU SP.League · Season 02 / 2027
 
-第二届上海第二工业大学麻雀联赛（SSPU Student Mahjong League）的赛事官方网站。静态站点，无后端、无外部 CDN，可直接部署到 GitHub Pages、Netlify、Vercel 或任意静态服务器。
+第二届上海第二工业大学麻雀联赛（SSPU Student Mahjong League）的赛事官方网站。公开站点是纯静态页面，无后端、无外部 CDN，可直接部署到 GitHub Pages、Netlify、Vercel 或任意静态服务器。
 
 > **当前状态：筹备版。** 第二届队伍、选手、队长与队徽仍在筹备；页面暂以上届 8 队 32 人信息占位，最终名单公布后统一替换。淘汰赛半庄数已沿用上届（半决赛每队 16 个、决赛每队 12 个），常规赛与淘汰赛日期已定档（2027-01-07 至 2027-03-28）。「筹备版 / PRE-SEASON」标记保留给赛制细则与名单替换。
 >
