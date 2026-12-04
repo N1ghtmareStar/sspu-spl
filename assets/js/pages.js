@@ -856,8 +856,8 @@
           ${p.role === 'captain' ? '<span class="pc-role">CAPTAIN</span>' : ''}
           <div class="pc-body">
             <div class="pc-name"><b>${e(p.name)}</b><small>${e(p.en || '')}</small></div>
-            ${p.title ? `<div class="pc-title">${e(p.title)}</div>` : ''}
-            ${p.intro ? `<p class="pc-intro">“${e(p.intro)}”</p>` : ''}
+            ${p.title ? `<div class="pc-title"><span>称号</span>${e(p.title)}</div>` : ''}
+            ${p.intro ? `<p class="pc-intro"><span>个人介绍 / 参赛宣言</span>“${e(p.intro)}”</p>` : ''}
             <div class="pc-stats">
               <div><b class="${row.pt > 0 ? 'pos' : row.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(row.pt)}</b><span>PT</span></div>
               <div><b>${row.games}</b><span>半庄</span></div>
