@@ -60,7 +60,7 @@ window.SPL_DATA = {
       fullName: "「唐氏的麻将大作战」神人学弟想骗我放铳", color: "#d9b05f", color2: "#6b521f",
       motto: "四条幸运的蛆", logo: "assets/teams/t1.svg",
       players: [
-        { id: "t1p1", name: "灰流晴", en: "HUI LIU QING", avatar: "assets/players/t1p1.svg", captain: true }
+        { id: "t1p1", name: "灰流晴", en: "HUI LIU QING", title: "唐人街探案", intro: "我是区", avatar: "assets/players/t1p1.svg", role: "captain" }
       ]
     }
   ],
@@ -69,6 +69,8 @@ window.SPL_DATA = {
   penalties: [ /* 可选：{ teamId, stage, points, reason } */ ]
 };
 ```
+
+`title`（称号）与 `intro`（个人介绍/参赛宣言）可省略；没有称号的选手不显示称号标签。`fullName` 是队伍全称，`motto` 是队伍介绍/宣言，两者都会显示在队伍详情页。
 
 `result` 的最小结构：
 

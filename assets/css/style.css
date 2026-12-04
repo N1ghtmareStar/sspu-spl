@@ -617,10 +617,13 @@ tr:nth-child(3) .rank-num{color:#c08a5a;}
 .team-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 22%,transparent),transparent 55%),radial-gradient(700px 400px at 80% 20%,color-mix(in srgb,var(--tc) 15%,transparent),transparent 65%);}
 .team-hero::after{content:"";position:absolute;right:2%;top:-20%;width:420px;height:420px;background:none;opacity:.06;pointer-events:none;}
 .team-hero .container{position:relative;z-index:1;display:grid;grid-template-columns:170px 1fr auto;gap:26px;align-items:center;}
+.team-hero .container > div{min-width:0;}
 .team-hero .big-crest{width:150px;height:150px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));}
 .team-hero .th-en{font-family:var(--font-display);font-size:10px;letter-spacing:.26em;color:var(--tc);}
 .team-hero h1{font-family:var(--font-serif);font-size:clamp(38px,5vw,60px);letter-spacing:.08em;line-height:1.1;margin:6px 0 8px;}
-.team-hero .motto{font-size:12px;color:var(--muted);letter-spacing:.12em;}
+.team-hero .motto{font-size:12px;color:var(--muted);letter-spacing:.12em;line-height:1.7;}
+.team-hero .motto-label{display:block;font-family:var(--font-display);font-size:8px;letter-spacing:.2em;color:var(--dim);margin-bottom:5px;}
+.team-hero .th-full{font-family:var(--font-serif);font-size:13px;color:var(--muted);letter-spacing:.05em;line-height:1.7;margin:4px 0 8px;max-width:720px;overflow-wrap:anywhere;}
 .team-hero .th-side{text-align:right;}
 .team-hero .th-side .rank{font-family:var(--font-display);font-size:58px;line-height:.9;font-weight:700;color:var(--tc);}
 .team-hero .th-side .rank small{font-size:11px;color:var(--dim);letter-spacing:.1em;display:block;margin-top:8px;}
@@ -630,17 +633,19 @@ tr:nth-child(3) .rank-num{color:#c08a5a;}
 .team-stat .v{font-family:var(--font-display);font-size:29px;font-weight:700;line-height:1;}
 .team-stat .l{font-size:9px;letter-spacing:.14em;color:var(--dim);margin-top:8px;}
 .team-stat .l span{display:block;font-family:var(--font-display);font-size:7px;letter-spacing:.16em;color:var(--dim);opacity:.72;margin-top:3px;}
-.roster-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
-.player-card{border:1px solid var(--line);background:rgba(16,19,25,.6);overflow:hidden;position:relative;transition:.25s;}
+.roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.player-card{border:1px solid var(--line);background:rgba(16,19,25,.6);overflow:hidden;position:relative;transition:.25s;display:grid;grid-template-columns:150px minmax(0,1fr);}
 .player-card:hover{border-color:color-mix(in srgb,var(--tc) 45%,var(--line));transform:translateY(-2px);}
-.player-card .avatar{aspect-ratio:4/4.4;overflow:hidden;position:relative;}
+.player-card .avatar{overflow:hidden;position:relative;min-height:210px;}
 .player-card .avatar img{width:100%;height:100%;object-fit:cover;transition:.4s;}
 .player-card:hover .avatar img{transform:scale(1.03);}
-.player-card .pc-body{padding:12px 14px 14px;position:relative;}
-.player-card .pc-body b{font-family:var(--font-serif);font-size:17px;letter-spacing:.06em;display:block;}
-.player-card .pc-body small{font-family:var(--font-display);font-size:8px;letter-spacing:.12em;color:var(--dim);}
+.player-card .pc-body{padding:16px 18px 16px;position:relative;display:flex;flex-direction:column;min-width:0;}
 .player-card .pc-role{position:absolute;top:10px;right:10px;z-index:2;font-family:var(--font-display);font-size:7px;letter-spacing:.13em;color:#0a0b0e;background:var(--tc);padding:2px 5px;}
-.player-card .pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;border-top:1px solid var(--line-soft);padding-top:8px;}
+.player-card .pc-name b{font-family:var(--font-serif);font-size:19px;letter-spacing:.06em;display:block;}
+.player-card .pc-name small{font-family:var(--font-display);font-size:8px;letter-spacing:.12em;color:var(--dim);}
+.player-card .pc-title{display:inline-flex;align-self:flex-start;margin-top:8px;border:1px solid color-mix(in srgb,var(--tc) 42%,var(--line));color:var(--tc);font-size:9px;letter-spacing:.12em;padding:3px 7px;line-height:1.35;}
+.player-card .pc-intro{font-size:11px;line-height:1.75;color:var(--muted);letter-spacing:.03em;margin:10px 0 0;overflow-wrap:anywhere;}
+.player-card .pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line-soft);}
 .player-card .pc-stats div{text-align:center;}
 .player-card .pc-stats b{font-family:var(--font-display);font-size:13px;font-weight:700;display:block;line-height:1;}
 .player-card .pc-stats span{font-size:7px;color:var(--dim);letter-spacing:.06em;display:block;margin-top:3px;}
@@ -978,7 +983,7 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
   .team-grid{grid-template-columns:repeat(4,1fr);gap:10px;}
   .team-card{padding:14px;min-height:222px;}
   .next-body{gap:18px;}
-  .roster-grid{grid-template-columns:repeat(4,1fr);}
+  .roster-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:920px){
   .header-nav{display:none;}
@@ -1104,11 +1109,18 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
   .team-hero .big-crest{width:80px;height:80px;}
   .team-hero h1{font-size:31px;}
   .team-hero .motto{font-size:10px;}
+  .team-hero .th-full{font-size:11px;line-height:1.6;letter-spacing:0;margin:3px 0 5px;}
   .team-stats{grid-template-columns:1fr 1fr;}
   .team-stat:nth-child(2){border-right:0;}
   .team-stat:nth-child(-n+2){border-bottom:1px solid var(--line);}
-  .roster-grid{grid-template-columns:1fr 1fr;gap:8px;}
-  .player-card .pc-body b{font-size:15px;}
+  .roster-grid{grid-template-columns:1fr;gap:10px;}
+  .player-card{grid-template-columns:112px minmax(0,1fr);}
+  .player-card .avatar{min-height:176px;}
+  .player-card .pc-body{padding:12px 12px 12px;}
+  .player-card .pc-name b{font-size:15px;}
+  .player-card .pc-title{font-size:8px;padding:2px 5px;margin-top:6px;}
+  .player-card .pc-intro{font-size:10px;line-height:1.65;margin-top:7px;}
+  .player-card .pc-role{font-size:6px;padding:2px 4px;}
   .footer-top{grid-template-columns:1fr;gap:24px;}
   .footer-links{justify-content:flex-start;gap:34px;}
   .footer-bottom{flex-direction:column;align-items:flex-start;gap:6px;}

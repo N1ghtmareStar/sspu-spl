@@ -830,7 +830,8 @@
         <div>
           <div class="th-en">${e(t.en)} / SEASON 02</div>
           <h1>${e(t.name)}</h1>
-          <div class="motto">“${e(t.motto || '向顶点，出手。')}”</div>
+          ${t.fullName ? `<div class="th-full">${e(t.fullName)}</div>` : ''}
+          <div class="motto"><span class="motto-label">队伍宣言 / TEAM STATEMENT</span>“${e(t.motto || '向顶点，出手。')}”</div>
         </div>
         <div class="th-side">
           <div class="rank">${SPL.hasResults(stage) && totals.rank ? String(totals.rank).padStart(2, '0') : '—'}</div>
@@ -854,7 +855,9 @@
           <div class="avatar"><img src="${e(p.avatar)}" alt="${e(p.name)}" loading="lazy"/></div>
           ${p.role === 'captain' ? '<span class="pc-role">CAPTAIN</span>' : ''}
           <div class="pc-body">
-            <b>${e(p.name)}</b><small>${e(p.en || '')}</small>
+            <div class="pc-name"><b>${e(p.name)}</b><small>${e(p.en || '')}</small></div>
+            ${p.title ? `<div class="pc-title">${e(p.title)}</div>` : ''}
+            ${p.intro ? `<p class="pc-intro">“${e(p.intro)}”</p>` : ''}
             <div class="pc-stats">
               <div><b class="${row.pt > 0 ? 'pos' : row.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(row.pt)}</b><span>PT</span></div>
               <div><b>${row.games}</b><span>半庄</span></div>

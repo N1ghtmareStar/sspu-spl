@@ -71,7 +71,9 @@ window.LEAGUE_DATA = {
           "handle": "down's_01",
           "avatar": "assets/players/t1p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "唐人街探案",
+          "intro": "我是区"
         },
         {
           "id": "t1p2",
@@ -80,7 +82,9 @@ window.LEAGUE_DATA = {
           "handle": "down's_02",
           "avatar": "assets/players/t1p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "",
+          "intro": "我是区*2"
         },
         {
           "id": "t1p3",
@@ -89,7 +93,9 @@ window.LEAGUE_DATA = {
           "handle": "down's_03",
           "avatar": "assets/players/t1p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "九莲店长007",
+          "intro": "只会吃1，选我准备享大福"
         },
         {
           "id": "t1p4",
@@ -98,7 +104,9 @@ window.LEAGUE_DATA = {
           "handle": "down's_04",
           "avatar": "assets/players/t1p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "泉泉子",
+          "intro": "你刚刚说了麻将？对吧？"
         }
       ],
       "logo": "assets/teams/t1.svg"
@@ -122,7 +130,9 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_01",
           "avatar": "assets/players/t2p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "病弱理事长",
+          "intro": "有些牌，这辈子必须胡。"
         },
         {
           "id": "t2p2",
@@ -131,7 +141,9 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_02",
           "avatar": "assets/players/t2p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "",
+          "intro": "最近喜欢的读物（）"
         },
         {
           "id": "t2p3",
@@ -140,7 +152,9 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_03",
           "avatar": "assets/players/t2p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "",
+          "intro": "纯眉笔一个（"
         },
         {
           "id": "t2p4",
@@ -149,7 +163,9 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_04",
           "avatar": "assets/players/t2p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "",
+          "intro": "有的牌，打出去才发现是宝牌"
         }
       ],
       "logo": "assets/teams/t2.svg"
@@ -173,7 +189,9 @@ window.LEAGUE_DATA = {
           "handle": "gamble_01",
           "avatar": "assets/players/t3p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "女仆芳芳",
+          "intro": "我LGB想干嘛就干嘛"
         },
         {
           "id": "t3p2",
@@ -182,7 +200,9 @@ window.LEAGUE_DATA = {
           "handle": "gamble_02",
           "avatar": "assets/players/t3p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "神的没边了",
+          "intro": "路边条"
         },
         {
           "id": "t3p3",
@@ -191,7 +211,9 @@ window.LEAGUE_DATA = {
           "handle": "gamble_03",
           "avatar": "assets/players/t3p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "摄像机部长",
+          "intro": "且慢！此人有底牌！"
         },
         {
           "id": "t3p4",
@@ -200,7 +222,9 @@ window.LEAGUE_DATA = {
           "handle": "gamble_04",
           "avatar": "assets/players/t3p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "",
+          "intro": "唐乐吟天下第一"
         }
       ],
       "logo": "assets/teams/t3.svg"
@@ -224,7 +248,9 @@ window.LEAGUE_DATA = {
           "handle": "celeste_01",
           "avatar": "assets/players/t4p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "蓝色水母头",
+          "intro": "别的都没用"
         },
         {
           "id": "t4p2",
@@ -233,7 +259,9 @@ window.LEAGUE_DATA = {
           "handle": "celeste_02",
           "avatar": "assets/players/t4p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "",
+          "intro": "费城啥了"
         },
         {
           "id": "t4p3",
@@ -242,7 +270,9 @@ window.LEAGUE_DATA = {
           "handle": "celeste_03",
           "avatar": "assets/players/t4p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "高马尾学姐",
+          "intro": "网友们"
         },
         {
           "id": "t4p4",
@@ -251,7 +281,9 @@ window.LEAGUE_DATA = {
           "handle": "celeste_04",
           "avatar": "assets/players/t4p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "了边没的神",
+          "intro": "遇事不决就断幺"
         }
       ],
       "logo": "assets/teams/t4.svg"
@@ -275,7 +307,9 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_01",
           "avatar": "assets/players/t5p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "力量型牌手",
+          "intro": "最近喜欢的人：111"
         },
         {
           "id": "t5p2",
@@ -284,7 +318,9 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_02",
           "avatar": "assets/players/t5p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "老边牧牌手",
+          "intro": "想要香吻就直说"
         },
         {
           "id": "t5p3",
@@ -293,7 +329,9 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_03",
           "avatar": "assets/players/t5p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "时尚橙发青年",
+          "intro": "领先不搏低危，我是PP的K"
         },
         {
           "id": "t5p4",
@@ -302,7 +340,9 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_04",
           "avatar": "assets/players/t5p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "",
+          "intro": "床好软好想睡觉呼呼"
         }
       ],
       "logo": "assets/teams/t5.svg"
@@ -326,7 +366,9 @@ window.LEAGUE_DATA = {
           "handle": "auspices_01",
           "avatar": "assets/players/t6p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "爆灯小学妹",
+          "intro": "还有人类吗"
         },
         {
           "id": "t6p2",
@@ -335,7 +377,9 @@ window.LEAGUE_DATA = {
           "handle": "auspices_02",
           "avatar": "assets/players/t6p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "飞行棋社长",
+          "intro": "凤桌唯一最强超绝五段"
         },
         {
           "id": "t6p3",
@@ -344,7 +388,9 @@ window.LEAGUE_DATA = {
           "handle": "auspices_03",
           "avatar": "assets/players/t6p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "御姐理事长",
+          "intro": "小花眼理事长大人花花的绪，一楼是笨蛋"
         },
         {
           "id": "t6p4",
@@ -353,7 +399,9 @@ window.LEAGUE_DATA = {
           "handle": "auspices_04",
           "avatar": "assets/players/t6p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "",
+          "intro": "没有什么是役满解决不了的，如果有，那就做双倍役满"
         }
       ],
       "logo": "assets/teams/t6.svg"
@@ -377,7 +425,9 @@ window.LEAGUE_DATA = {
           "handle": "gunship_01",
           "avatar": "assets/players/t7p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "金毛大小姐",
+          "intro": "点炮就召唤武装直升机群进行轰炸"
         },
         {
           "id": "t7p2",
@@ -386,7 +436,9 @@ window.LEAGUE_DATA = {
           "handle": "gunship_02",
           "avatar": "assets/players/t7p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "",
+          "intro": "好想打烤好想睡觉"
         },
         {
           "id": "t7p3",
@@ -395,7 +447,9 @@ window.LEAGUE_DATA = {
           "handle": "gunship_03",
           "avatar": "assets/players/t7p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "",
+          "intro": "忠犬八公，我永远支持黒い犬"
         },
         {
           "id": "t7p4",
@@ -404,7 +458,9 @@ window.LEAGUE_DATA = {
           "handle": "gunship_04",
           "avatar": "assets/players/t7p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "",
+          "intro": "胡不了牌，怕放炮？那就不按常理出牌！（随后点了个立一）"
         }
       ],
       "logo": "assets/teams/t7.svg"
@@ -428,7 +484,9 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_01",
           "avatar": "assets/players/t8p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "title": "风火轮狂人",
+          "intro": "是谁的姐姐？是我的姐姐！是谁的姐姐？是我的姐姐！二阶堂瑠美的小狗111"
         },
         {
           "id": "t8p2",
@@ -437,7 +495,9 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_02",
           "avatar": "assets/players/t8p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "title": "",
+          "intro": ""
         },
         {
           "id": "t8p3",
@@ -446,7 +506,9 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_03",
           "avatar": "assets/players/t8p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "title": "天才少年",
+          "intro": "AS Val突击步枪-烽火地带-6IDKV8S07QFIHDCKA2M9D"
         },
         {
           "id": "t8p4",
@@ -455,7 +517,9 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_04",
           "avatar": "assets/players/t8p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "title": "天胡主理人",
+          "intro": "你daddy曾经说过，你在雀魂就是个断幺"
         }
       ],
       "logo": "assets/teams/t8.svg"
