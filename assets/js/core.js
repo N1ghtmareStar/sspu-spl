@@ -701,7 +701,7 @@
     ['data.html', 'data', '数据', 'DATA'],
     ['teams.html', 'teams', '队伍', 'TEAMS'],
     ['handbook.html', 'handbook', '手册', 'RULEBOOK'],
-    ['archive.html', 'archive', '上届', 'ARCHIVE']
+    ['archive.html', 'archive', '往届记录', 'ARCHIVE']
   ];
 
   SPL.injectChrome = function () {
@@ -709,9 +709,9 @@
     const header = document.getElementById('site-header');
     if (header) {
       const links = NAV.map(([href, key, cn, en]) =>
-        `<a class="nav-link ${page === key ? 'is-active' : ''}" href="${href}">${cn}</a>`).join('');
+        `<a class="nav-link ${page === key || (page === 'archive-team' && key === 'archive') ? 'is-active' : ''}" href="${href}">${cn}</a>`).join('');
       const mobile = NAV.map(([href, key, cn, en]) =>
-        `<a href="${href}" class="${page === key ? 'is-active' : ''}">${cn}<span>${en}</span></a>`).join('');
+        `<a href="${href}" class="${page === key || (page === 'archive-team' && key === 'archive') ? 'is-active' : ''}">${cn}<span>${en}</span></a>`).join('');
       header.outerHTML = `<header class="site-header" id="site-header">
         <div class="header-inner">
           <a class="brand" href="index.html" aria-label="SSPU SP.League 首页">
@@ -751,7 +751,7 @@
                 <a href="schedule.html">赛程</a><a href="standings.html">积分榜</a><a href="data.html">选手数据</a>
               </div>
               <div class="footer-col"><h4>CLUBS</h4>
-                <a href="teams.html">参赛队伍</a><a href="handbook.html">赛事手册</a><a href="archive.html">上届档案</a><a href="records.html">上届牌谱</a><a href="admin.html">录分台</a>
+                <a href="teams.html">参赛队伍</a><a href="handbook.html">赛事手册</a><a href="archive.html">往届记录</a><a href="records.html">往届牌谱</a><a href="admin.html">录分台</a>
               </div>
               <div class="footer-col"><h4>CONNECT</h4>
                 <span>SSPU 麻雀部</span><span>上海 · 第二工业大学</span><span>MAHJONG SOUL</span>

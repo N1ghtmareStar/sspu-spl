@@ -4,7 +4,7 @@ root = r'C:\Users\疯狂窝瓜\Documents\deepseek-harness\default-workspace\sspu
 out = r'C:\Users\疯狂窝瓜\Documents\deepseek-harness\default-workspace\SSPU-SPL-Season02.zip'
 include = [
     'index.html', 'schedule.html', 'standings.html', 'data.html', 'teams.html',
-    'team.html', 'handbook.html', 'archive.html', 'records.html', 'admin.html',
+    'team.html', 'handbook.html', 'archive.html', 'archive-team.html', 'records.html', 'admin.html',
     'README.md', 'start.bat', 'robots.txt', '.nojekyll',
     'tools/build_data.py', 'tools/import_archive_csv.py',
 ]

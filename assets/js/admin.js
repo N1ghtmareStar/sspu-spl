@@ -16,7 +16,7 @@
     owner: 'N1ghtmareStar',
     repo: 'sspu-spl',
     branch: 'main',
-    pages: ['index.html', 'schedule.html', 'standings.html', 'data.html', 'teams.html', 'team.html', 'handbook.html', 'archive.html', 'records.html', 'admin.html']
+    pages: ['index.html', 'schedule.html', 'standings.html', 'data.html', 'teams.html', 'team.html', 'handbook.html', 'archive.html', 'archive-team.html', 'records.html', 'admin.html']
   };
 
   const stageLabel = s => SPL.stageName(s);

@@ -302,7 +302,7 @@
           <div class="cs-label"><span>DEFENDING CHAMPION</span><b>2025-26 / 第一届</b></div>
           <img src="${e(ch.logo)}" alt=""/>
           <div class="cs-name"><b>${e(ch.name)}</b><small>首届冠军 · 169.8 FINAL PT</small></div>
-          <span class="cs-link">查看上届档案 ${icon('arrow')}</span>
+          <span class="cs-link">查看往届记录 ${icon('arrow')}</span>
         </a>
       </div>`;
     })()}
@@ -903,13 +903,13 @@
     if (!t) return '';
     return `<tr>
       <td><span class="archive-rank ${r.rank === 1 ? 'is-first' : ''}">${String(r.rank).padStart(2, '0')}</span></td>
-      <td><a class="archive-team" href="team.html?id=${encodeURIComponent(t.id)}"><img src="${e(t.logo)}" alt=""/><span><b>${e(t.name)}</b><small>${e(t.en)}</small></span></a></td>
+      <td><a class="archive-team" href="archive-team.html?id=${encodeURIComponent(t.id)}"><img src="${e(t.logo)}" alt=""/><span><b>${e(t.name)}</b><small>${e(t.en)}</small></span></a></td>
       ${cols.map(c => `<td class="${c.cls || ''}">${c.value(r, t)}</td>`).join('')}
     </tr>`;
   }
 
   P.archive = function () {
-    SPL.setTitle('上届档案');
+    SPL.setTitle('往届记录');
     const app = document.getElementById('app');
     const A = window.SPL_ARCHIVE;
     if (!A) {
@@ -959,7 +959,7 @@
             return `<tr>
               <td><span class="archive-rank ${r.rank === 1 ? 'is-first' : ''}">${String(r.rank).padStart(2, '0')}</span></td>
               <td><span class="ap-name">${e(r.name)}${r.sub ? '<em class="ap-sub">替补</em>' : ''}</span></td>
-              <td>${t ? `<a class="ap-team" href="team.html?id=${encodeURIComponent(t.id)}"><i style="background:${e(t.color)}"></i>${e(t.name)}</a>` : e(r.teamName || '')}</td>
+              <td>${t ? `<a class="ap-team" href="archive-team.html?id=${encodeURIComponent(t.id)}"><i style="background:${e(t.color)}"></i>${e(t.name)}</a>` : e(r.teamName || '')}</td>
               <td>${r.games}</td><td>${r.firsts}</td><td>${r.seconds}</td><td>${r.thirds}</td><td>${r.fourths}</td>
               <td>${r.avgRank.toFixed(2)}</td>
               <td><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b></td>
@@ -1000,7 +1000,7 @@
         const t = team(r.team);
         if (!t) return '';
         const pt = Number(r[ptKey]) || 0;
-        return `<a class="archive-card" href="team.html?id=${encodeURIComponent(t.id)}" style="--tc:${e(t.color)}">
+        return `<a class="archive-card" href="archive-team.html?id=${encodeURIComponent(t.id)}" style="--tc:${e(t.color)}">
           <span class="ac-rank">${String(r.rank).padStart(2, '0')}</span>
           <img src="${e(t.logo)}" alt=""/>
           <span class="ac-team"><b>${e(t.name)}</b><small>${e(sub(r))}</small></span>
@@ -1013,7 +1013,7 @@
     ${SPL.pageHead({
       eyebrow: 'SSPU SP.LEAGUE / ARCHIVE',
       cn: 'ARCHIVE',
-      title: '上届',
+      title: '往届记录',
       sub: '第一届 SSPU SP.League「2025-26」已经落幕。唐诗麻将加冕首届冠军，小黑屋拿下常规赛 MVP。这里保存那个赛季的完整排名、选手数据、奖项与规则，作为第二届的起点。',
       meta: `<span class="chip">2025-26 SEASON</span><span class="chip">120 正赛半庄</span><span class="chip">首届冠军 · 唐诗麻将</span>`
     })}
@@ -1033,7 +1033,7 @@
         ${finalRows.map(r => {
           const t = team(r.team);
           if (!t) return '';
-          return `<a class="podium-card rank-${r.rank}" href="team.html?id=${encodeURIComponent(t.id)}" style="--tc:${e(t.color)}">
+          return `<a class="podium-card rank-${r.rank}" href="archive-team.html?id=${encodeURIComponent(t.id)}" style="--tc:${e(t.color)}">
             <span class="podium-rank">${String(r.rank).padStart(2, '0')}</span>
             <img src="${e(t.logo)}" alt=""/>
             <span class="podium-team"><b>${e(t.name)}</b><small>${e(r.award)} · ${SPL.fmtPt(r.final)} PT</small></span>
@@ -1105,13 +1105,13 @@
         </div>
       </div>
       <p class="rule-equivalence">两届沿用同一套 25,000 点返点与 45 / 5 / −15 / −35 马点，逐半庄 PT 完全一致；第二届沿用 6 队半决赛与 4 强决赛。</p>
-      <p class="dim" style="font-size:10px;line-height:1.9;margin-top:14px">上届排名与选手数据按 120 个正赛半庄牌谱重新统计；2025-12-21 的两局表演赛不计入。赛季奖项与冠军名单沿用赛事文档。第二届赛制与积分以本页右侧及《赛事手册》为准。</p>
+      <p class="dim" style="font-size:10px;line-height:1.9;margin-top:14px">往届排名与选手数据按 120 个正赛半庄牌谱重新统计；2025-12-21 的两局表演赛不计入。赛季奖项与冠军名单沿用赛事文档。第二届赛制与积分以本页右侧及《赛事手册》为准。</p>
       <div class="btn-row" style="margin-top:22px"><a class="btn btn-ghost" href="records.html">${icon('list')}查看 120 局牌谱记录</a></div>
     </div></div>
 
     <section class="closing-section"><div class="container wide"><div class="closing-inner reveal">
       <div class="eyebrow">SEASON 02 · THE NEXT CHAPTER</div>
-      <h2>看过上届，<em>再看今朝。</em></h2>
+      <h2>看过往届，<em>再看今朝。</em></h2>
       <p>冠军已经写进档案。第二届的牌桌，从 2027 年 1 月开始。</p>
       <div class="btn-row"><a class="btn btn-primary" href="schedule.html">${icon('calendar')}查看第二届赛程</a><a class="btn btn-ghost" href="teams.html">${icon('users')}认识八支队伍</a></div>
     </div></div></section>`;
@@ -1124,6 +1124,104 @@
     });
     SPL.reveal(app);
   };
+
+  P.archiveTeam = function () {
+    const app = document.getElementById('app');
+    const id = new URLSearchParams(location.search).get('id');
+    const A = window.SPL_ARCHIVE || {};
+    const S = window.SPL_ARCHIVE_STATS || null;
+    const t = (A.teams || {})[id];
+    if (!t) {
+      SPL.setTitle('往届队伍');
+      app.innerHTML = `<div class="container" style="padding:120px 0">${SPL.empty('找不到这支往届队伍', '链接可能已失效，或队伍编号有误。', '<a class="btn btn-sm" href="archive.html">返回往届记录</a>')}</div>`;
+      return;
+    }
+    SPL.setTitle(`${t.name} · 往届记录`);
+    const stageRows = stage => (S && S.stages && S.stages[stage] ? S.stages[stage].teams : []);
+    const pick = stage => stageRows(stage).find(r => r.team === id) || null;
+    const reg = pick('regular'), semi = pick('semifinal'), fin = pick('final');
+    const main = fin || semi || reg || { rank: '—', total: 0, pt: 0, games: 0, firsts: 0 };
+    const mainStage = fin ? '决赛' : semi ? '半决赛' : '常规赛';
+    const playerStats = {};
+    const regularPlayers = S && S.stages && S.stages.regular ? S.stages.regular.players : [];
+    regularPlayers.filter(r => r.team === id && !r.sub).forEach(r => {
+      playerStats[r.name] = { pt: Number(r.pt) || 0, games: Number(r.games) || 0, firsts: Number(r.firsts) || 0 };
+    });
+    const roster = (t.players || []).map(p => {
+      const st = playerStats[p.name] || { pt: 0, games: 0, firsts: 0 };
+      return `<div class="player-card" style="--tc:${e(t.color)}">
+        <div class="avatar"><img src="${e(p.avatar)}" alt="${e(p.name)}" loading="lazy"/></div>
+        ${p.role === 'captain' ? '<span class="pc-role">CAPTAIN</span>' : ''}
+        <div class="pc-body">
+          <div class="pc-name"><b>${e(p.name)}</b><small>${e(p.en || '')}</small></div>
+          ${p.title ? `<div class="pc-title"><span>称号</span>${e(p.title)}</div>` : ''}
+          ${p.intro ? `<p class="pc-intro"><span>个人介绍 / 参赛宣言</span>“${e(p.intro)}”</p>` : ''}
+          <div class="pc-stats">
+            <div><b class="${st.pt > 0 ? 'pos' : st.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(st.pt)}</b><span>常规赛 PT</span></div>
+            <div><b>${st.games}</b><span>半庄</span></div>
+            <div><b>${st.firsts}</b><span>一位</span></div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    const stageCard = (stage, label, en, row) => {
+      if (!row) return '';
+      return `<div class="archive-stage-card">
+        <div class="asc-head"><span>${label}</span><small>${en}</small></div>
+        <div class="asc-main"><b>${SPL.fmtPt(row.total != null ? row.total : row.pt)}</b><span>PT</span></div>
+        <div class="asc-meta"><span><b>${row.rank}</b>排名</span><span><b>${row.games}</b>半庄</span><span><b>${row.first != null ? row.first : row.firsts}</b>一位</span></div>
+      </div>`;
+    };
+    app.innerHTML = `
+    ${SPL.pageHead({
+      eyebrow: 'SSPU SP.LEAGUE / ARCHIVE / ' + (t.en || ''),
+      cn: 'FIRST EDITION',
+      title: t.name,
+      sub: '第一届 SSPU SP.League「2025-26」参赛队伍。此页保留当届队名、队徽、选手与最终战绩，不代表第二届阵容。',
+      meta: `<span class="chip">2025-26 SEASON</span><span class="chip">${stageRows('regular').length} CLUBS</span><span class="chip">往届记录</span>`
+    })}
+    <section class="team-hero" style="--tc:${e(t.color)};--tc2:${e(t.color || '#d8b05f')}">
+      <div class="container wide">
+        <img class="big-crest" src="${e(t.logo)}" alt="${e(t.name)} 队徽"/>
+        <div>
+          <div class="th-en">${e(t.en || '')} / FIRST EDITION 2025-26</div>
+          <h1>${e(t.name)}</h1>
+          ${t.fullName ? `<div class="th-full">${e(t.fullName)}</div>` : ''}
+          <div class="motto"><span class="motto-label">队伍宣言 / TEAM STATEMENT</span>“${e(t.motto || '向顶点，出手。')}”</div>
+        </div>
+        <div class="th-side">
+          <div class="rank">${main.rank !== '—' ? String(main.rank).padStart(2, '0') : '—'}</div>
+          <small>${mainStage}排名 · ${SPL.fmtPt(main.total != null ? main.total : main.pt)} PT</small>
+        </div>
+      </div>
+      <div class="container wide">
+        <div class="team-stats">
+          <div class="team-stat"><div class="v">${SPL.fmtPt(main.total != null ? main.total : main.pt)}</div><div class="l">最终积分<span>TOTAL PT</span></div></div>
+          <div class="team-stat"><div class="v">${main.games}</div><div class="l">${mainStage}半庄<span>HALVES</span></div></div>
+          <div class="team-stat"><div class="v">${main.first != null ? main.first : (main.firsts || 0)}</div><div class="l">一位次数<span>FIRST PLACES</span></div></div>
+          <div class="team-stat"><div class="v">${(t.players || []).length}</div><div class="l">登记选手<span>PLAYERS</span></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="page-section"><div class="container wide">
+      <div class="archive-hist-note">${icon('info')} 这是第一届的历史队伍页面。第二届同名队伍、选手与队徽均未确定；返回 <a href="teams.html">本届队伍</a> 查看当前占位名单。</div>
+      <div class="archive-stage-grid">
+        ${stageCard('regular', '常规赛', 'REGULAR SEASON', reg)}
+        ${stageCard('semifinal', '半决赛', 'SEMIFINAL', semi)}
+        ${stageCard('final', '决赛', 'GRAND FINAL', fin)}
+      </div>
+    </div></div>
+    <div class="page-section tight"><div class="container wide">
+      <div class="section-head"><h2><small>ROSTER / 阵容</small>当届四名登记选手</h2><span class="kicker">${e(t.en || '')}</span></div>
+      <p class="archive-source">阵容数字为常规赛 42 个半庄；阶段团队累计见上方三张卡片。${id === 't6' ? '决赛替补松饼咖啡的 2 局已计入特级保护动物会的决赛总分，但不列入四名登记选手。' : ''}</p>
+      <div class="roster-grid">${roster || '<div class="empty-row">暂无阵容资料</div>'}</div>
+    </div></div>
+    <div class="page-section"><div class="container wide">
+      <div class="btn-row"><a class="btn btn-sm btn-ghost" href="archive.html">${icon('arrow')} 返回往届记录</a><a class="btn btn-sm btn-ghost" href="records.html">${icon('list')} 查看 120 局牌谱</a></div>
+    </div></div>`;
+    SPL.reveal(app);
+  };
+  P['archive-team'] = P.archiveTeam;
 
   /* ============================================================
      RECORDS (first-season game log)
@@ -1192,7 +1290,7 @@
       <div class="eyebrow">ARCHIVE · THE FIRST CHAPTER</div>
       <h2>每一局，<em>都有据可查。</em></h2>
       <p>第二届的牌谱会在每个比赛日后补进档案。</p>
-      <div class="btn-row"><a class="btn btn-primary" href="archive.html">${icon('arrow')}返回上届档案</a><a class="btn btn-ghost" href="handbook.html">${icon('list')}查看赛事手册</a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="archive.html">${icon('arrow')}返回往届记录</a><a class="btn btn-ghost" href="handbook.html">${icon('list')}查看赛事手册</a></div>
     </div></div></section>`;
 
     const list = document.getElementById('record-list');
