@@ -9,7 +9,7 @@ window.SPL_ARCHIVE = {
   "championRoster": ["灰流晴", "花花", "'007", "泉泉子"],
   "teams": {
     "t1": {
-      "name": "唐诗麻将", "en": "DOWN'S MAHJONG", "color": "#D9B05F", "logo": "assets/archive/t1.svg",
+      "name": "唐诗麻将", "en": "DOWN'S MAHJONG", "color": "#D9B05F", "logo": "assets/archive/t1.png",
       "fullName": "「唐氏的麻将大作战」神人学弟想骗我放铳", "motto": "四条幸运的蛆",
       "players": [
         { "name": "灰流晴", "en": "HUI LIU QING", "title": "唐人街探案", "intro": "我是区", "role": "captain", "avatar": "assets/archive/players/t1p1.svg" },
@@ -19,7 +19,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t2": {
-      "name": "雨音叙事部", "en": "AMAOTO JYOJIBU", "color": "#5B8CFF", "logo": "assets/archive/t2.svg",
+      "name": "雨音叙事部", "en": "AMAOTO JYOJIBU", "color": "#5B8CFF", "logo": "assets/archive/t2.png",
       "fullName": "「雨音妨害写作进度」叙事部", "motto": "沈もう心最寄り 繰り返したソリロクィー 結局も踏み切れぬ人生なのよ",
       "players": [
         { "name": "小黑屋", "en": "KURO", "title": "病弱理事长", "intro": "有些牌，这辈子必须胡。", "role": "captain", "avatar": "assets/archive/players/t2p1.svg" },
@@ -29,7 +29,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t3": {
-      "name": "女仆战争", "en": "GAMBLE MAID WAR", "color": "#F05D8F", "logo": "assets/archive/t3.svg",
+      "name": "女仆战争", "en": "GAMBLE MAID WAR", "color": "#F05D8F", "logo": "assets/archive/t3.png",
       "fullName": "「女仆装与味觉战争」调停部队", "motto": "Gamble Gamble Gamble",
       "players": [
         { "name": "芳芳", "en": "FANG FANG", "title": "女仆芳芳", "intro": "我LGB想干嘛就干嘛", "role": "captain", "avatar": "assets/archive/players/t3p1.svg" },
@@ -39,7 +39,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t4": {
-      "name": "蔚蓝超算", "en": "CELESTE SC", "color": "#38BDF8", "logo": "assets/archive/t4.svg",
+      "name": "蔚蓝超算", "en": "CELESTE SC", "color": "#38BDF8", "logo": "assets/archive/t4.png",
       "fullName": "「蔚蓝的解算深度」研究室", "motto": "牌桌万物，皆为参数",
       "players": [
         { "name": "云迪娅", "en": "YUN DI YA", "title": "蓝色水母头", "intro": "别的都没用", "role": "captain", "avatar": "assets/archive/players/t4p1.svg" },
@@ -49,7 +49,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t5": {
-      "name": "陷阱老字号", "en": "TSUNODA'S TRAP", "color": "#FF6B35", "logo": "assets/archive/t5.svg",
+      "name": "陷阱老字号", "en": "TSUNODA'S TRAP", "color": "#FF6B35", "logo": "assets/archive/t5.png",
       "fullName": "「专业掉陷阱30年」老字号", "motto": "这尼玛也太假了呀 又掉进猫粮的陷阱了呀",
       "players": [
         { "name": "幻想梦魇星", "en": "NIGHTMARE", "title": "力量型牌手", "intro": "最近喜欢的人：111", "role": "captain", "avatar": "assets/archive/players/t5p1.svg" },
@@ -59,7 +59,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t6": {
-      "name": "特级保护动物会", "en": "AUSPICES GARDEN", "color": "#2FBF8F", "logo": "assets/archive/t6.svg",
+      "name": "特级保护动物会", "en": "AUSPICES GARDEN", "color": "#2FBF8F", "logo": "assets/archive/t6.png",
       "fullName": "「被日到最后一组筋是日常」特级保护动物协会（鸭子其实不是特级保护动物）",
       "motto": "壊れたままで 進んで行く 世界の中，それでもふたりで 息をしている",
       "players": [
@@ -70,7 +70,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t7": {
-      "name": "武装直升机家族", "en": "GUNSHIP FAMILY", "color": "#9B6BFF", "logo": "assets/archive/t7.svg",
+      "name": "武装直升机家族", "en": "GUNSHIP FAMILY", "color": "#9B6BFF", "logo": "assets/archive/t7.png",
       "fullName": "「家有五百架武装直升机」战略指挥部", "motto": "坐拥间桐樱两大战神水龙敬枫间澪以及hsj克星3445领域大神，不知道怎么输",
       "players": [
         { "name": "居云", "en": "JU YUN", "title": "", "intro": "点炮就召唤武装直升机群进行轰炸", "role": "captain", "avatar": "assets/archive/players/t7p1.svg" },
@@ -80,7 +80,7 @@ window.SPL_ARCHIVE = {
       ]
     },
     "t8": {
-      "name": "三叉戟", "en": "RUMIPUPPY TRIDENT", "color": "#E5484D", "logo": "assets/archive/t8.svg",
+      "name": "三叉戟", "en": "RUMIPUPPY TRIDENT", "color": "#E5484D", "logo": "assets/archive/t8.png",
       "fullName": "「三叉戟但是戟把会」发光", "motto": "戟把位大作战！",
       "players": [
         { "name": "漪漪漪", "en": "YI YI YI", "title": "风火轮狂人", "intro": "是谁的姐姐？是我的姐姐！是谁的姐姐？是我的姐姐！二阶堂瑠美的小狗111", "role": "captain", "avatar": "assets/archive/players/t8p1.svg" },

@@ -92,7 +92,7 @@ window.LEAGUE_DATA = {
 
 ### 方式三：往届记录
 
-`data/archive.js` 保存第一届的冠军、四支决赛队、六强、常规赛八队、队伍历史身份（队名、队徽、四名选手、称号与介绍）与奖项；`archive.html` 和 `archive-team.html` 只读这份数据，不参与本届积分计算。修改往届档案只需编辑该文件，不会影响 `data/league.js`。
+`data/archive.js` 保存第一届的冠军、四支决赛队、六强、常规赛八队、队伍历史身份（队名、队徽、四名选手、称号与介绍）与奖项；`archive.html` 和 `archive-team.html` 只读这份数据，不参与本届积分计算。修改往届档案只需编辑该文件，不会影响 `data/league.js`。`assets/archive/t1..t8.png` 是从赛事文档内嵌图片导出的 384px 队徽，替代了早期的临时 SVG 徽章。
 
 `data/archive-stats.js` 保存 120 个正赛半庄的完整统计：常规赛 84 局、半决赛 24 局、决赛 12 局，包含每队与每名选手的场次、顺位、PT 和平均顺位。`archive.html` 的“逐半庄选手数据”直接读取这份文件，按常规赛 / 半决赛 / 决赛切换；`archive-team.html` 用同一份文件生成每支队伍的历史详情页。
 

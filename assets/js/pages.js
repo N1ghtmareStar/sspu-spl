@@ -294,7 +294,7 @@
       const ch = teams.find(t => t.name === m.previousChampion) || (m.previousChampionName ? {
         name: m.previousChampionName,
         color: m.previousChampionColor || '#D9B05F',
-        logo: m.previousChampionLogo || 'assets/archive/t1.svg'
+        logo: m.previousChampionLogo || 'assets/archive/t1.png'
       } : null);
       if (!ch) return '';
       return `<div class="container wide" style="padding-top:0;padding-bottom:10px">

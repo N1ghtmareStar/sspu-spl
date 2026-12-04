@@ -410,7 +410,7 @@ meta = dict(
     teamCount=8, playerCount=4, minGames=0,
     leagueId="460732", rosterSource="第二届队伍与选手待定（颜色占位）",
     previousEdition="第一届", previousChampion="唐诗麻将",
-    previousChampionName="唐诗麻将", previousChampionColor="#D9B05F", previousChampionLogo="assets/archive/t1.svg",
+    previousChampionName="唐诗麻将", previousChampionColor="#D9B05F", previousChampionLogo="assets/archive/t1.png",
     bilibiliName="SSPU麻雀部", liveName="土浦高校",
     opening="2027-01-07T19:30:00+08:00",
     finalDate="2027-03-28T14:00:00+08:00",

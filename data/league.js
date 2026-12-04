@@ -42,7 +42,7 @@ window.LEAGUE_DATA = {
     "previousChampion": "唐诗麻将",
     "previousChampionName": "唐诗麻将",
     "previousChampionColor": "#D9B05F",
-    "previousChampionLogo": "assets/archive/t1.svg",
+    "previousChampionLogo": "assets/archive/t1.png",
     "bilibiliName": "SSPU麻雀部",
     "liveName": "土浦高校",
     "opening": "2027-01-07T19:30:00+08:00",
