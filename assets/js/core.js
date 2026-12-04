@@ -478,12 +478,14 @@
           const p = SPL.playerMap[seat.playerId];
           if (!p) return;
           if (!stats[seat.playerId]) {
-            stats[seat.playerId] = { player: p, team: SPL.teamMap[seat.teamId] || SPL.teamMap[p.teamId], pt: 0, games: 0, firsts: 0, seconds: 0, thirds: 0, fourths: 0, scores: [] };
+            stats[seat.playerId] = { player: p, team: SPL.teamMap[seat.teamId] || SPL.teamMap[p.teamId], pt: 0, raw: 0, games: 0, firsts: 0, seconds: 0, thirds: 0, fourths: 0, scores: [] };
           }
           const st = stats[seat.playerId];
+          const score = Number(seat.score);
           st.pt += pt;
+          st.raw += Number.isFinite(score) ? (score - (SPL.meta.returnPoints || 25000)) / 1000 : 0;
           st.games += 1;
-          st.scores.push(Number(seat.score));
+          st.scores.push(score);
           if (rank === 1) st.firsts += 1;
           else if (rank === 2) st.seconds += 1;
           else if (rank === 3) st.thirds += 1;
@@ -495,6 +497,7 @@
       const g = st.games;
       return Object.assign(st, {
         pt: round1(st.pt),
+        raw: round1(st.raw),
         winRate: safeDiv(st.firsts, g),
         rentaiRate: safeDiv(st.firsts + st.seconds, g),
         avoidRate: safeDiv(g - st.fourths, g),
@@ -508,6 +511,7 @@
     rows.forEach((r, i) => {
       if (prev == null || Math.abs(r.pt - prev) > 1e-9) rank = i + 1;
       r.rank = rank;
+      r.position = i + 1;
       prev = r.pt;
     });
     return rows;

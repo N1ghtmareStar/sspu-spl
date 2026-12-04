@@ -169,7 +169,7 @@
     const snap = `<div class="snap-table reveal">
       <div class="snap-row head"><span>#</span><span>队伍</span><span class="snap-g">场次</span><span style="text-align:right">PT</span><span style="text-align:right">近 5</span></div>
       ${snapRows.map(r => `<a class="snap-row" href="team.html?id=${encodeURIComponent(r.team.id)}">
-        <span class="snap-rank">${snapHasGames ? String(r.rank).padStart(2, '0') : '—'}</span>
+        <span class="snap-rank">${snapHasGames ? String(r.position).padStart(2, '0') : '—'}</span>
         <span class="team-cell"><img src="${e(r.team.logo)}" alt=""/><span class="names"><b>${e(r.team.name)}</b><small>${e(r.team.en)}</small></span></span>
         <span class="snap-g">${r.games || 0}</span>
         <span class="snap-pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</span>
@@ -512,59 +512,90 @@
       `<button class="stage-tab ${active === k ? 'is-active' : ''}" data-${type}-tab="${k}">${stageLabel(k)}</button>`).join('')}</div>`;
   }
 
+  function teamExpected(stage) {
+    if (stage === 'regular') return (meta().regularMatchDays || 21) * (meta().halvesPerDay || 2);
+    if (stage === 'semifinal') return meta().semifinalHalves || 16;
+    return meta().finalHalves || 12;
+  }
+
+  function gapText(v) {
+    return v == null ? '—' : (v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
+  }
+
   function teamStandingsTable(rows, stage) {
     const isNonReg = stage !== 'regular';
     if (!rows.length) {
       return SPL.empty(stage === 'final' ? '决赛席位待定' : '暂无积分数据', stage === 'final' ? '半决赛结束后，前四名将进入决赛。' : '录入第一场赛果后，积分榜会自动更新。');
     }
-    const cut = stage === 'semifinal' ? 4 : 0;
+    const cut = stage === 'regular' ? (meta().advanceFromRegular || 6) : stage === 'semifinal' ? (meta().advanceFromSemifinal || 4) : 0;
     const anyGames = rows.some(r => r.games > 0);
-    return `<div class="stand-table-wrap team-stand-wrap"><table class="stand-table">
-      <thead><tr><th>#</th><th>队伍</th><th class="c col-g">场次</th>${isNonReg ? '<th class="r col-base">继承</th>' : ''}<th class="c col-first">一位</th><th class="c col-fourth">四位</th><th class="r col-pt">积分</th><th class="r col-form">近 5 半庄</th></tr></thead>
+    const expected = teamExpected(stage);
+    const gaps = rows.map((r, i) => {
+      const gap = anyGames && i > 0 ? rows[i - 1].pt - r.pt : null;
+      let cutGap = null;
+      if (cut && anyGames && rows.length > cut) {
+        const line = rows[cut - 1].pt;
+        cutGap = r.pt - line;
+      }
+      return { gap, cutGap };
+    });
+    const colCount = 10 + (isNonReg ? 1 : 0);
+    return `<div class="stand-table-wrap team-stand-wrap"><table class="stand-table team-table">
+      <thead><tr><th>顺位</th><th>队伍</th><th class="r">总积分</th><th class="c">对局数</th>${isNonReg ? '<th class="r">继承</th>' : ''}<th class="c">1位</th><th class="c">2位</th><th class="c">3位</th><th class="c">4位</th><th class="r">积分差</th><th class="r">晋级线差</th></tr></thead>
       <tbody>
         ${rows.map((r, i) => {
           const delta = SPL.rankDelta(stage, r.team.id);
           return `<tr class="${cut && i === cut - 1 ? 'is-cut' : ''}">
-            <td><span class="rank-cell"><span class="rank-num">${anyGames ? String(r.rank).padStart(2, '0') : '—'}</span>${anyGames && delta ? `<span class="rank-delta ${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '▲' : '▼'}${Math.abs(delta)}</span>` : (anyGames ? '<span class="rank-delta flat">—</span>' : '')}</span></td>
+            <td><span class="rank-cell"><span class="rank-num">${anyGames ? String(r.position).padStart(2, '0') : '—'}</span>${anyGames && delta ? `<span class="rank-delta ${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '▲' : '▼'}${Math.abs(delta)}</span>` : (anyGames ? '<span class="rank-delta flat">—</span>' : '')}</span></td>
             <td><a class="stand-team" href="team.html?id=${encodeURIComponent(r.team.id)}"><img src="${e(r.team.logo)}" alt=""/><span><b>${e(r.team.name)}${r.isChampion ? '<span class="champion-tag">CHAMPION</span>' : ''}</b><small>${e(r.team.en)}</small></span></a></td>
-            <td class="games">${r.games}</td>
+            <td class="pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</td>
+            <td class="games">${r.games}/${expected}</td>
             ${isNonReg ? `<td class="base">${SPL.fmtPt(r.base)}</td>` : ''}
             <td class="pcell">${r.firsts}</td>
+            <td class="pcell">${r.seconds}</td>
+            <td class="pcell">${r.thirds}</td>
             <td class="pcell">${r.fourths}</td>
-            <td class="pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</td>
-            <td><div class="form-dots">${SPL.formDots(r.form)}</div></td>
-          </tr>${cut && i === cut - 1 ? `<tr><td colspan="${isNonReg ? 8 : 7}" class="cut-label">FINAL LINE / 前四名晋级决赛</td></tr>` : ''}`;
+            <td class="num-cell">${gapText(gaps[i].gap)}</td>
+            <td class="num-cell ${gaps[i].cutGap != null && gaps[i].cutGap < 0 ? 'neg' : ''}">${gapText(gaps[i].cutGap)}</td>
+          </tr>${cut && anyGames && i === cut - 1 ? `<tr><td colspan="${colCount}" class="cut-label">${stage === 'regular' ? '晋级线 / 前六名进入半决赛' : '晋级线 / 前四名进入决赛'}</td></tr>` : ''}`;
         }).join('')}
       </tbody>
     </table></div>
-    <div class="mobile-stand">${rows.map(r => `<a class="ms-row" href="team.html?id=${encodeURIComponent(r.team.id)}">
-      <span class="ms-rank">${anyGames ? String(r.rank).padStart(2, '0') : '—'}</span>
+    <div class="mobile-stand">${rows.map((r, i) => `<a class="ms-row" href="team.html?id=${encodeURIComponent(r.team.id)}">
+      <span class="ms-rank">${anyGames ? String(r.position).padStart(2, '0') : '—'}</span>
       <img src="${e(r.team.logo)}" alt=""/>
-      <span class="ms-team"><b>${e(r.team.name)}${r.isChampion ? ' <em>CHAMPION</em>' : ''}</b><small>${e(r.team.en)} · ${r.games} 半庄</small></span>
+      <span class="ms-team"><b>${e(r.team.name)}${r.isChampion ? ' <em>CHAMPION</em>' : ''}</b><small>${e(r.team.en)} · ${r.games}/${expected} 半庄 · ${r.firsts} 一位 / ${r.fourths} 四位</small><small class="ms-gap">积分差 ${gapText(gaps[i].gap)} · 晋级线 ${gapText(gaps[i].cutGap)}</small></span>
       <span class="ms-right"><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b><span class="form-dots">${SPL.formDots(r.form, 3)}</span></span>
     </a>`).join('')}</div>`;
   }
 
   function playerStandingsTable(rows) {
     if (!rows.length) return SPL.empty('暂无个人数据', '赛果录入后，个人积分榜会随半庄结算自动生成。');
-    return `<div class="stand-table-wrap player-stand-wrap"><table class="stand-table player-table">
-      <thead><tr><th>#</th><th>选手</th><th>队伍</th><th class="c">场次</th><th class="r">总 PT</th><th class="c">一位</th><th class="r">连对率</th><th class="r">平均顺位</th></tr></thead>
+    return `<div class="stand-table-wrap player-stand-wrap"><table class="stand-table player-table s2-player-table">
+      <thead><tr><th>顺位</th><th>选手</th><th>队伍</th><th class="r">总积分</th><th class="r">素点</th><th class="c">对局数</th><th class="r">平均顺位</th><th class="c">1位</th><th class="c">2位</th><th class="c">3位</th><th class="c">4位</th><th class="r">Top率</th><th class="r">连对率</th><th class="r">避四率</th><th class="r">最高得点</th></tr></thead>
       <tbody>${rows.map(r => `<tr>
-        <td><span class="rank-cell"><span class="rank-num">${String(r.rank).padStart(2, '0')}</span></span></td>
+        <td><span class="rank-cell"><span class="rank-num">${String(r.position).padStart(2, '0')}</span></span></td>
         <td><a class="player-name" href="team.html?id=${encodeURIComponent(r.team.id)}"><img src="${e(r.player.avatar)}" alt="" loading="lazy"/><span><b>${e(r.player.name)}${r.player.role === 'captain' ? '<span class="cap">C</span>' : ''}</b><small>${e(r.player.en || '')}</small></span></a></td>
         <td><a class="stand-team" href="team.html?id=${encodeURIComponent(r.team.id)}" style="min-width:0"><span><b style="font-size:11px">${e(r.team.short)}</b><small>${e(r.team.en.split(' ')[0])}</small></span></a></td>
-        <td class="games">${r.games}</td>
         <td class="pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</td>
-        <td class="pcell">${r.firsts}</td>
-        <td class="pcell">${pct(r.rentaiRate)}</td>
+        <td class="num-cell">${r.raw > 0 ? '+' : ''}${r.raw.toFixed(1)}</td>
+        <td class="pcell">${r.games}</td>
         <td class="pcell">${r.avgRank.toFixed(2)}</td>
+        <td class="pcell">${r.firsts}</td>
+        <td class="pcell">${r.seconds}</td>
+        <td class="pcell">${r.thirds}</td>
+        <td class="pcell">${r.fourths}</td>
+        <td class="pcell">${pct(r.winRate)}</td>
+        <td class="pcell">${pct(r.rentaiRate)}</td>
+        <td class="pcell">${pct(r.avoidRate)}</td>
+        <td class="num-cell">${r.best != null ? r.best.toLocaleString('en-US') : '—'}</td>
       </tr>`).join('')}</tbody>
     </table></div>
     <div class="mobile-stand">${rows.map(r => `<a class="ms-row" href="team.html?id=${encodeURIComponent(r.team.id)}">
-      <span class="ms-rank">${String(r.rank).padStart(2, '0')}</span>
+      <span class="ms-rank">${String(r.position).padStart(2, '0')}</span>
       <img class="ms-avatar" src="${e(r.player.avatar)}" alt=""/>
-      <span class="ms-team"><b>${e(r.player.name)}</b><small>${e(r.team.short)} · ${r.games} 半庄 · 连对 ${pct(r.rentaiRate)}</small></span>
-      <span class="ms-right"><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b><span class="dim tiny">${r.firsts} 一位</span></span>
+      <span class="ms-team"><b>${e(r.player.name)}</b><small>${e(r.team.short)} · ${r.games} 半庄 · 素点 ${r.raw > 0 ? '+' : ''}${r.raw.toFixed(1)}</small><small class="ms-gap">Top ${pct(r.winRate)} · 连对 ${pct(r.rentaiRate)} · 最高 ${r.best != null ? r.best.toLocaleString('en-US') : '—'}</small></span>
+      <span class="ms-right"><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b><span class="dim tiny">平均 ${r.avgRank.toFixed(2)}</span></span>
     </a>`).join('')}</div>`;
   }
 
@@ -598,6 +629,11 @@
   P.standings = function () {
     SPL.setTitle('积分榜');
     const app = document.getElementById('app');
+    const params = new URLSearchParams(location.search);
+    const requestedStage = params.get('stage');
+    const requestedView = params.get('view');
+    if (['regular', 'semifinal', 'final'].includes(requestedStage)) state.standingsStage = requestedStage;
+    if (requestedView === 'player' || requestedView === 'team') state.standingsView = requestedView;
     const stage = state.standingsStage || SPL.currentStage();
     const view = state.standingsView || 'team';
     const rows = SPL.teamStandings(stage);
@@ -626,7 +662,7 @@
         <button class="view-tab ${view === 'team' ? 'is-active' : ''}" data-view-tab="team">队伍积分榜</button>
         <button class="view-tab ${view === 'player' ? 'is-active' : ''}" data-view-tab="player">个人积分榜</button>
       </div>
-      <p class="stand-note">${e(note)}${view === 'player' ? ' 个人榜统计该阶段每名选手全部出场半庄的 PT 之和。' : ''}</p>
+      <p class="stand-note">${e(note)}${view === 'player' ? ' 个人榜统计该阶段每名选手全部出场半庄；素点为（点数 − 25000）÷ 1000 的累计，Top 率为一位率，连对率为一 / 二位率，避四率为非四位率。' : ' 场次为该阶段队伍半庄数；积分差为与上一名的差距，晋级线差为与晋级线的差距。'}</p>
       ${view === 'team' ? teamStandingsTable(rows, stage) : playerStandingsTable(playerRows)}
       ${!rows.some(r => r.games > 0) ? '<p class="dim" style="font-size:11px;margin-top:10px;color:var(--gold-soft)">尚未录入任何半庄，名次与数据将在首个比赛日后更新。</p>' : ''}
       <p class="dim" style="font-size:10px;margin-top:10px;line-height:1.8">同分时依次比较：一位数 → 二位数 → 直接对局 PT → 队伍名称。常规赛积分与淘汰赛继承均保留 1 位小数。${meta().minGames ? ` 每名选手常规赛至少出场 ${meta().minGames} 个半庄。` : ''}</p>
@@ -752,14 +788,14 @@
       <div class="stand-table-wrap data-team-wrap" style="margin-top:18px"><table class="stand-table">
         <thead><tr><th>#</th><th>队伍</th><th class="c">场次</th><th class="c">一位</th><th class="c">二位</th><th class="c">三位</th><th class="c">四位</th><th class="r">PT</th></tr></thead>
         <tbody>${teamRows.map(r => `<tr>
-          <td><span class="rank-cell"><span class="rank-num">${String(r.rank).padStart(2, '0')}</span></span></td>
+          <td><span class="rank-cell"><span class="rank-num">${String(r.position).padStart(2, '0')}</span></span></td>
           <td><a class="stand-team" href="team.html?id=${encodeURIComponent(r.team.id)}"><img src="${e(r.team.logo)}" alt=""/><span><b>${e(r.team.name)}</b><small>${e(r.team.en)}</small></span></a></td>
           <td class="pcell">${r.games}</td><td class="pcell">${r.firsts}</td><td class="pcell">${r.seconds}</td><td class="pcell">${r.thirds}</td><td class="pcell">${r.fourths}</td>
           <td class="pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</td>
         </tr>`).join('')}</tbody>
       </table></div>
       <div class="mobile-stand" style="margin-top:18px">${teamRows.map(r => `<a class="ms-row" href="team.html?id=${encodeURIComponent(r.team.id)}">
-        <span class="ms-rank">${String(r.rank).padStart(2, '0')}</span>
+        <span class="ms-rank">${String(r.position).padStart(2, '0')}</span>
         <img src="${e(r.team.logo)}" alt=""/>
         <span class="ms-team"><b>${e(r.team.name)}</b><small>${r.games} 半庄 · ${r.firsts} 一位 · ${r.fourths} 四位</small></span>
         <span class="ms-right"><b class="${SPL.ptClass(r.pt)}">${SPL.fmtPt(r.pt)}</b></span>
