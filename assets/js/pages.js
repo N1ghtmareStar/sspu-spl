@@ -914,6 +914,59 @@
     }
     const champ = team(A.champion);
     const championRoster = (A.championRoster || []).join(' · ') || (champ ? champ.players.map(p => p.name).join(' · ') : '');
+    const S = window.SPL_ARCHIVE_STATS || null;
+    const regByTeam = S ? Object.fromEntries(S.stages.regular.teams.map(r => [r.team, r])) : {};
+    const finalAwards = new Map((A.final || []).map(r => [r.team, r.award]));
+    const semiAwards = new Map((A.semi || []).map(r => [r.team, r.award]));
+    const regularRows = S ? S.stages.regular.teams.map(r => ({ ...r, award: finalAwards.get(r.team) || '' })) : A.regular;
+    const semiRows = S ? S.stages.semifinal.teams.map(r => ({
+      ...r,
+      regular: regByTeam[r.team] ? regByTeam[r.team].pt : 0,
+      semi: r.total,
+      award: semiAwards.get(r.team) || ''
+    })) : A.semi;
+    const finalRows = S ? S.stages.final.teams.map(r => {
+      const semi = S.stages.semifinal.teams.find(x => x.team === r.team);
+      return {
+        ...r,
+        regular: regByTeam[r.team] ? regByTeam[r.team].pt : 0,
+        semi: semi ? semi.total : 0,
+        final: r.total,
+        award: finalAwards.get(r.team) || ''
+      };
+    }) : A.final;
+    const stageMeta = [
+      { key: 'regular', label: '常规赛', sub: '84 HALVES' },
+      { key: 'semifinal', label: '半决赛', sub: '24 HALVES' },
+      { key: 'final', label: '决赛', sub: '12 HALVES' }
+    ];
+    const playerTable = stage => {
+      const rows = S && S.stages[stage] ? S.stages[stage].players : [];
+      return `<div class="archive-player-panel" data-archive-player-panel="${stage}" ${stage === 'regular' ? '' : 'hidden'}>
+        <div class="archive-table-wrap"><table class="archive-table archive-player-table">
+          <thead><tr><th>#</th><th>选手</th><th>队伍</th><th>场次</th><th>一位</th><th>二位</th><th>三位</th><th>四位</th><th>平均顺位</th><th>PT</th></tr></thead>
+          <tbody>${rows.map(r => {
+            const t = team(r.team);
+            return `<tr>
+              <td><span class="archive-rank ${r.rank === 1 ? 'is-first' : ''}">${String(r.rank).padStart(2, '0')}</span></td>
+              <td><span class="ap-name">${e(r.name)}${r.sub ? '<em class="ap-sub">替补</em>' : ''}</span></td>
+              <td>${t ? `<a class="ap-team" href="team.html?id=${encodeURIComponent(t.id)}"><i style="background:${e(t.color)}"></i>${e(t.name)}</a>` : e(r.teamName || '')}</td>
+              <td>${r.games}</td><td>${r.firsts}</td><td>${r.seconds}</td><td>${r.thirds}</td><td>${r.fourths}</td>
+              <td>${r.avgRank.toFixed(2)}</td>
+              <td><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b></td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table></div>
+        <div class="archive-player-cards">${rows.map(r => {
+          const t = team(r.team);
+          return `<div class="archive-pcard" style="--tc:${e(t ? t.color : 'var(--line)')}">
+            <span class="apc-rank">${String(r.rank).padStart(2, '0')}</span>
+            <span class="apc-main"><b>${e(r.name)}${r.sub ? '<em>替补</em>' : ''}</b><small>${e(t ? t.name : r.teamName || '')} · ${r.games} 场 · ${r.firsts} 一位</small></span>
+            <span class="apc-pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</span>
+          </div>`;
+        }).join('')}</div>
+      </div>`;
+    };
     const finalCols = [
       { value: r => SPL.fmtPt(r.regular) },
       { value: r => SPL.fmtPt(r.semi) },
@@ -952,8 +1005,8 @@
       eyebrow: 'SSPU SP.LEAGUE / ARCHIVE',
       cn: 'ARCHIVE',
       title: '上届',
-      sub: '第一届 SSPU SP.League「2025-26」已经落幕。唐诗麻将加冕首届冠军，小黑屋拿下常规赛 MVP。这里保存那个赛季的最终排名、奖项与规则，作为第二届的起点。',
-      meta: `<span class="chip">2025-26 SEASON</span><span class="chip">8 CLUBS</span><span class="chip">首届冠军 · 唐诗麻将</span>`
+      sub: '第一届 SSPU SP.League「2025-26」已经落幕。唐诗麻将加冕首届冠军，小黑屋拿下常规赛 MVP。这里保存那个赛季的完整排名、选手数据、奖项与规则，作为第二届的起点。',
+      meta: `<span class="chip">2025-26 SEASON</span><span class="chip">120 正赛半庄</span><span class="chip">首届冠军 · 唐诗麻将</span>`
     })}
 
     <div class="page-section"><div class="container wide">
@@ -965,10 +1018,10 @@
           <p>${e(championRoster)}</p>
           <div class="archive-motto">“${e(champ ? champ.motto : '四条幸运的蛆')}”</div>
         </div>
-        <div class="archive-champion-score"><b>${(Number(A.final[0] && A.final[0].final) || 169.7).toFixed(1)}</b><span>FINAL PT</span><small>决赛第一</small></div>
+        <div class="archive-champion-score"><b>${(Number(finalRows[0] && finalRows[0].final) || 169.7).toFixed(1)}</b><span>FINAL PT</span><small>决赛第一</small></div>
       </div>
       <div class="archive-podium reveal">
-        ${A.final.map(r => {
+        ${finalRows.map(r => {
           const t = team(r.team);
           if (!t) return '';
           return `<a class="podium-card rank-${r.rank}" href="team.html?id=${encodeURIComponent(t.id)}" style="--tc:${e(t.color)}">
@@ -984,24 +1037,32 @@
       <div class="section-head"><h2><small>FINAL / 决赛</small>最终四强</h2><span class="kicker">FINAL STANDINGS</span></div>
       <div class="archive-table-wrap"><table class="archive-table">
         <thead><tr><th>#</th><th>队伍</th><th>常规赛</th><th>半决赛</th><th>决赛</th><th>结果</th></tr></thead>
-        <tbody>${A.final.map(r => archiveTeamRow(r, finalCols)).join('')}</tbody>
-      </table></div>${archiveCards(A.final, 'final', r => r.award)}
+        <tbody>${finalRows.map(r => archiveTeamRow(r, finalCols)).join('')}</tbody>
+      </table></div>${archiveCards(finalRows, 'final', r => r.award)}
     </div></div>
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>SEMIFINAL / 半决赛</small>六强</h2><span class="kicker">SEMIFINAL STANDINGS</span></div>
       <div class="archive-table-wrap"><table class="archive-table">
         <thead><tr><th>#</th><th>队伍</th><th>常规赛</th><th>半决赛</th><th>结果</th></tr></thead>
-        <tbody>${A.semi.map(r => archiveTeamRow(r, semiCols)).join('')}</tbody>
-      </table></div>${archiveCards(A.semi, 'semi', r => r.award)}
+        <tbody>${semiRows.map(r => archiveTeamRow(r, semiCols)).join('')}</tbody>
+      </table></div>${archiveCards(semiRows, 'semi', r => r.award)}
     </div></div>
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>REGULAR / 常规赛</small>八队最终排名</h2><span class="kicker">42 HALVES EACH</span></div>
       <div class="archive-table-wrap"><table class="archive-table archive-regular">
         <thead><tr><th>#</th><th>队伍</th><th>场次</th><th>一位</th><th>二位</th><th>三位</th><th>四位</th><th>PT</th></tr></thead>
-        <tbody>${A.regular.map(r => archiveTeamRow(r, regularCols)).join('')}</tbody>
-      </table></div>${archiveCards(A.regular, 'pt', r => `${r.games} 场 · ${r.first} 一位`)}
+        <tbody>${regularRows.map(r => archiveTeamRow(r, regularCols)).join('')}</tbody>
+      </table></div>${archiveCards(regularRows, 'pt', r => `${r.games} 场 · ${r.first} 一位`)}
+    </div></div>
+
+    <div class="page-section"><div class="container wide">
+      <div class="section-head"><h2><small>PLAYERS / 选手</small>逐半庄选手数据</h2><span class="kicker">120 OFFICIAL HALVES</span></div>
+      <p class="archive-source">按 120 个正赛半庄统计。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。</p>
+      <div class="archive-player-tabs">${stageMeta.map((s, i) => `<button type="button" class="archive-player-tab ${i === 0 ? 'is-active' : ''}" data-archive-player-tab="${s.key}">${s.label}<span>${s.sub}</span></button>`).join('')}</div>
+      ${stageMeta.map(s => playerTable(s.key)).join('')}
+      <div class="btn-row" style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="records.html">${icon('list')}查看 120 局逐局牌谱</a></div>
     </div></div>
 
     <div class="page-section"><div class="container wide">
@@ -1035,7 +1096,7 @@
         </div>
       </div>
       <p class="rule-equivalence">两届沿用同一套 25,000 点返点与 45 / 5 / −15 / −35 马点，逐半庄 PT 完全一致；第二届沿用 6 队半决赛与 4 强决赛。</p>
-      <p class="dim" style="font-size:10px;line-height:1.9;margin-top:14px">上届数据来自第一届赛事文档；第二届赛制与积分以本页右侧及《赛事手册》为准。赛制细则仍可能在赛前调整。</p>
+      <p class="dim" style="font-size:10px;line-height:1.9;margin-top:14px">上届排名与选手数据按 120 个正赛半庄牌谱重新统计；2025-12-21 的两局表演赛不计入。赛季奖项与冠军名单沿用赛事文档。第二届赛制与积分以本页右侧及《赛事手册》为准。</p>
       <div class="btn-row" style="margin-top:22px"><a class="btn btn-ghost" href="records.html">${icon('list')}查看 120 局牌谱记录</a></div>
     </div></div>
 
@@ -1045,6 +1106,13 @@
       <p>冠军已经写进档案。第二届的牌桌，从 2027 年 1 月开始。</p>
       <div class="btn-row"><a class="btn btn-primary" href="schedule.html">${icon('calendar')}查看第二届赛程</a><a class="btn btn-ghost" href="teams.html">${icon('users')}认识八支队伍</a></div>
     </div></div></section>`;
+    app.querySelectorAll('[data-archive-player-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const stage = btn.dataset.archivePlayerTab;
+        app.querySelectorAll('[data-archive-player-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+        app.querySelectorAll('[data-archive-player-panel]').forEach(p => { p.hidden = p.dataset.archivePlayerPanel !== stage; });
+      });
+    });
     SPL.reveal(app);
   };
 
@@ -1071,7 +1139,7 @@
       ['regular', '常规赛', G.stageCounts.regular || 0],
       ['semifinal', '半决赛', G.stageCounts.semifinal || 0],
       ['final', '决赛', G.stageCounts.final || 0],
-      ['extra', '额外', G.stageCounts.extra || 0]
+      ['extra', '表演赛', G.stageCounts.extra || 0]
     ];
     let stage = 'all';
 
@@ -1087,7 +1155,7 @@
       eyebrow: 'SSPU SP.LEAGUE / MATCH LOG',
       cn: 'MATCH LOG',
       title: '牌谱记录',
-      sub: '第一届 SSPU SP.League「2025-26」逐局牌谱。120 个正赛半庄，按常规赛、半决赛、决赛归档；另有 2 局额外对局不计入正式排名。',
+      sub: '第一届 SSPU SP.League「2025-26」逐局牌谱。120 个正赛半庄，按常规赛、半决赛、决赛归档；另有 2 局表演赛不计入正式排名。',
       meta: `<span class="chip">2025-26 SEASON</span><span class="chip">120 正赛半庄</span><span class="chip">8 队 / 32 人</span>`
     })}
 
@@ -1098,7 +1166,7 @@
         <div class="record-kpi"><small>SEMIFINAL / 半决赛</small><b>${G.stageCounts.semifinal}</b><span>6 队 · 每队 16 半庄</span></div>
         <div class="record-kpi"><small>FINAL / 决赛</small><b>${G.stageCounts.final}</b><span>4 队 · 每队 12 半庄</span></div>
       </div>
-      <p class="record-source">来源：${e(G.source)} · 共 ${G.games.length} 局（${G.officialGames} 局正赛 + ${G.extraGames} 局额外对局）。决赛中松饼咖啡作为特级保护动物会替补出场 2 局，其点数已按队伍计入档案总分。档案总分仍以赛事文档为准。</p>
+      <p class="record-source">来源：${e(G.source)} · 共 ${G.games.length} 局（${G.officialGames} 局正赛 + ${G.extraGames} 局表演赛）。表演赛为 2025-12-21 的两局，不计入正赛与排名。决赛中松饼咖啡作为特级保护动物会替补出场 2 局，其点数已按队伍计入档案总分。</p>
     </div></div>
 
     <div class="page-section"><div class="container wide">

@@ -60,7 +60,7 @@ ROSTER = [
 # but his PT is included in the official final total, so keep him on t6.
 GUEST = {24283033: ("t6", "特级保护动物会", "松饼咖啡")}
 
-stage_names = {"regular": "常规赛", "semifinal": "半决赛", "final": "决赛", "extra": "额外对局"}
+stage_names = {"regular": "常规赛", "semifinal": "半决赛", "final": "决赛", "extra": "表演赛"}
 
 
 def stage_of(date: str) -> str:
@@ -140,6 +140,98 @@ def main() -> int:
         game["half"] = per_day[game["date"]]
 
     stages = Counter(g["stage"] for g in games)
+
+    def aggregate(stage):
+        teams = {}
+        players = {}
+
+        def team_row(team, team_name):
+            return teams.setdefault(team, {
+                "team": team, "teamName": team_name, "games": 0, "pt": 0.0,
+                "first": 0, "second": 0, "third": 0, "fourth": 0,
+            })
+
+        for game in games:
+            if game["stage"] != stage or not game["official"]:
+                continue
+            for seat in game["seats"]:
+                if not seat["team"]:
+                    continue
+                tr = team_row(seat["team"], seat["teamName"])
+                tr["games"] += 1
+                tr["pt"] += seat["pt"]
+                tr[("first", "second", "third", "fourth")[seat["rank"] - 1]] += 1
+
+                key = seat["playerId"]
+                pr = players.setdefault(key, {
+                    "playerId": key, "name": seat["name"], "team": seat["team"],
+                    "teamName": seat["teamName"], "sub": seat["sub"],
+                    "games": 0, "pt": 0.0, "firsts": 0, "seconds": 0,
+                    "thirds": 0, "fourths": 0, "rankSum": 0, "best": -10**9,
+                })
+                pr["games"] += 1
+                pr["pt"] += seat["pt"]
+                pr["rankSum"] += seat["rank"]
+                pr["best"] = max(pr["best"], seat["score"])
+                pr[("firsts", "seconds", "thirds", "fourths")[seat["rank"] - 1]] += 1
+
+        team_rows = sorted(teams.values(), key=lambda r: (-round(r["pt"], 1), r["team"]))
+        for i, row in enumerate(team_rows, 1):
+            row["rank"] = i
+            row["ptRaw"] = round(row["pt"], 4)
+            row["pt"] = round(row["pt"], 1)
+            row["totalRaw"] = row["ptRaw"]
+            row["total"] = row["pt"]
+
+        player_rows = []
+        for row in players.values():
+            row["pt"] = round(row["pt"], 1)
+            row["avgRank"] = round(row["rankSum"] / row["games"], 2) if row["games"] else 0
+            row.pop("rankSum", None)
+            player_rows.append(row)
+        player_rows.sort(key=lambda r: (-r["pt"], r["games"], r["name"]))
+        for i, row in enumerate(player_rows, 1):
+            row["rank"] = i
+        return {"teams": team_rows, "players": player_rows}
+
+    archive_stages = {stage: aggregate(stage) for stage in ("regular", "semifinal", "final")}
+    regular_raw = {r["team"]: r["totalRaw"] for r in archive_stages["regular"]["teams"]}
+    for row in archive_stages["semifinal"]["teams"]:
+        row["totalRaw"] = round(regular_raw.get(row["team"], 0) * 0.5 + row["ptRaw"], 4)
+        row["total"] = round(row["totalRaw"], 1)
+    semi_raw = {r["team"]: r["totalRaw"] for r in archive_stages["semifinal"]["teams"]}
+    for row in archive_stages["final"]["teams"]:
+        row["totalRaw"] = round(semi_raw.get(row["team"], 0) * 0.5 + row["ptRaw"], 4)
+        row["total"] = round(row["totalRaw"], 1)
+    archive_stages["semifinal"]["teams"].sort(key=lambda r: (-r["total"], r["team"]))
+    archive_stages["final"]["teams"].sort(key=lambda r: (-r["total"], r["team"]))
+    for stage in ("semifinal", "final"):
+        for i, row in enumerate(archive_stages[stage]["teams"], 1):
+            row["rank"] = i
+    archive_payload = {
+        "source": "第一届 SSPU SP.League 牌谱记录",
+        "sourceFile": csv_path.name,
+        "edition": "第一届",
+        "season": "2025-26",
+        "officialGames": sum(1 for g in games if g["official"]),
+        "exhibitionGames": stages["extra"],
+        "exhibitionDates": sorted({g["date"] for g in games if g["stage"] == "extra"}),
+        "stageCounts": {k: stages[k] for k in ("regular", "semifinal", "final", "extra")},
+        "stages": archive_stages,
+    }
+    stats_out = OUT.parent / "archive-stats.js"
+    stats_out.write_text(
+        "/* 第一届 SSPU SP.League（2025-26）完整数据。\n"
+        "   由 tools/import_archive_csv.py 根据赛事牌谱 CSV 生成，勿手改。\n"
+        "   表演赛（最早两个半庄）不计入正赛与排名。 */\n"
+        "window.SPL_ARCHIVE_STATS = " + json.dumps(archive_payload, ensure_ascii=False, indent=1) + ";\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    print(f"wrote {stats_out} ({stats_out.stat().st_size} bytes)")
+    for stage, data in archive_stages.items():
+        print(stage, "teams", [(r["team"], r["pt"], r["games"]) for r in data["teams"]])
+
     payload = {
         "source": "第一届 SSPU SP.League 牌谱记录",
         "sourceFile": csv_path.name,

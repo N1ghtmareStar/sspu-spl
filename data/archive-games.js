@@ -20,7 +20,7 @@ window.SPL_ARCHIVE_GAMES = {
    "start": "2025-12-21 19:05:21",
    "end": "2025-12-21 19:51:54",
    "stage": "extra",
-   "stageName": "额外对局",
+   "stageName": "表演赛",
    "official": false,
    "seats": [
     {
@@ -78,7 +78,7 @@ window.SPL_ARCHIVE_GAMES = {
    "start": "2025-12-21 19:55:27",
    "end": "2025-12-21 20:23:49",
    "stage": "extra",
-   "stageName": "额外对局",
+   "stageName": "表演赛",
    "official": false,
    "seats": [
     {
