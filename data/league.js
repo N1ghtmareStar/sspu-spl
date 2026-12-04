@@ -1,5 +1,5 @@
 /* 第二届 SSPU SP.League — 赛事数据
-   由录分台导出 · 2026/12/4 17:28:18
+   由录分台导出 · 2026/12/4 17:29:26
    替换 data/league.js 后刷新页面生效。 */
 window.LEAGUE_DATA = {
   "meta": {
