@@ -802,6 +802,11 @@ details.faq p{margin:10px 0 0;font-size:12px;color:var(--muted);}
 .progress-row b{margin-left:auto;font-family:var(--font-display);font-size:8px;font-weight:400;}
 .export-btns{display:flex;flex-direction:column;gap:7px;}
 .export-btns .btn{width:100%;justify-content:flex-start;}
+.publish-box{display:flex;flex-direction:column;gap:8px;}
+.publish-box input{width:100%;background:#0a0c11;border:1px solid var(--line);padding:9px 10px;font-size:11px;color:var(--ink);outline:none;min-width:0;}
+.publish-box input:focus{border-color:var(--gold);}
+.publish-box .btn{width:100%;justify-content:center;}
+.publish-commit{font-size:10px;color:var(--gold);border-bottom:1px solid rgba(216,176,95,.3);width:fit-content;}
 .admin-tabs{display:flex;gap:0;border:1px solid var(--line);margin-bottom:16px;width:fit-content;}
 .admin-tab{background:none;border:0;border-right:1px solid var(--line);padding:9px 16px;font-size:10px;letter-spacing:.1em;color:var(--muted);}
 .admin-tab:last-child{border-right:0;}

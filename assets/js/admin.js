@@ -9,14 +9,31 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
-  const state = { dayId: null, table: null, tab: 'record', message: '', dirty: false };
+  const state = { dayId: null, table: null, tab: 'record', message: '', dirty: false, token: '', publishing: false };
   let data = null;
+
+  const PUBLISH = {
+    owner: 'N1ghtmareStar',
+    repo: 'sspu-spl',
+    branch: 'main',
+    pages: ['index.html', 'schedule.html', 'standings.html', 'data.html', 'teams.html', 'team.html', 'handbook.html', 'archive.html', 'records.html', 'admin.html']
+  };
 
   const stageLabel = s => SPL.stageName(s);
   const halfCount = entry => entry.stage === 'regular'
     ? (entry.halves || SPL.meta.halvesPerDay || 2)
     : (entry.halves || (entry.stage === 'semifinal' ? (SPL.meta.semifinalHalves || 16) : (SPL.meta.finalHalves || 12)));
   const resultKey = (dayId, table) => `${dayId}-t${table}`;
+
+  // 点数允许直接输 5 位；只输 3 位时自动补两个 0（如 417 -> 41700）。
+  function normalizeScore(raw) {
+    let v = String(raw == null ? '' : raw).trim().replace(/[^\d-]/g, '');
+    if (!v) return '';
+    const negative = v.startsWith('-');
+    v = v.replace(/-/g, '');
+    if (/^\d{3}$/.test(v)) v += '00';
+    return (negative ? '-' : '') + v;
+  }
 
   function firstIncomplete() {
     for (const entry of SPL.schedule) {
@@ -40,7 +57,7 @@
   function saveDraft(silent) {
     data = SPL.cleanData();
     SPL.draft.write(data);
-    if (!silent) { state.message = '已保存到浏览器本地草稿。导出 league.js 后才会更新公开站点。'; state.dirty = false; }
+    if (!silent) { state.message = '已保存到浏览器本地草稿。可在右侧直接发布到线上，或导出备份。'; state.dirty = false; }
     render();
   }
 
@@ -48,6 +65,129 @@
     state.message = msg;
     state.bad = !!bad;
   }
+
+  /* ---------- direct publish ---------- */
+  function toBase64(text) {
+    const bytes = new TextEncoder().encode(text);
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function cleanToken(raw) {
+    return String(raw == null ? '' : raw)
+      .trim()
+      .replace(/^Bearer\s+/i, '')
+      .replace(/["']/g, '')
+      .replace(/\s+/g, '');
+  }
+
+  async function ghApi(path, token, options) {    const res = await fetch(`https://api.github.com/repos/${PUBLISH.owner}/${PUBLISH.repo}${path}`, {
+      cache: 'no-store',
+      ...options,
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+        ...(options && options.headers ? options.headers : {})
+      }
+    });
+    let body = null;
+    try { body = await res.json(); } catch (err) { body = null; }
+    if (!res.ok) {
+      const msg = body && body.message ? body.message : `GitHub API HTTP ${res.status}`;
+      const err = new Error(msg);
+      err.status = res.status;
+      throw err;
+    }
+    return body;
+  }
+
+  async function createBlob(text, token) {
+    const blob = await ghApi('/git/blobs', token, {
+      method: 'POST',
+      body: JSON.stringify({ content: toBase64(text), encoding: 'base64' })
+    });
+    return blob.sha;
+  }
+
+  async function publishData(explicitToken) {
+    if (state.publishing) return;
+    const input = document.getElementById('gh-token');
+    const token = cleanToken(explicitToken) || cleanToken(input && input.value) || cleanToken(state.token);
+    if (!token) {
+      setMessage('发布需要 GitHub Token：请先在右侧「发布到线上」填写，或重新登录后再试。', true);
+      render();
+      return;
+    }
+    state.token = token;
+    state.publishing = true;
+    state.bad = false;
+    state.commitUrl = '';
+    state.message = '正在读取页面并提交到 GitHub…';
+    render();
+
+    try {
+      const version = 'p' + Date.now().toString(36);
+      const pages = await Promise.all(PUBLISH.pages.map(async path => {
+        const res = await fetch(path + '?publish=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) throw new Error(`读取 ${path} 失败（HTTP ${res.status}）`);
+        return [path, (await res.text()).replace(/data\/league\.js\?v=[^"']+/g, `data/league.js?v=${version}`)];
+      }));
+
+      const ref = await ghApi(`/git/ref/heads/${PUBLISH.branch}`, token);
+      const head = ref.object.sha;
+      const headCommit = await ghApi(`/git/commits/${head}`, token);
+
+      const entries = [];
+      entries.push(['data/league.js', await createBlob(SPL.exportData(SPL.cleanData()), token)]);
+      for (const [path, html] of pages) entries.push([path, await createBlob(html, token)]);
+
+      const tree = await ghApi('/git/trees', token, {
+        method: 'POST',
+        body: JSON.stringify({
+          base_tree: headCommit.tree.sha,
+          tree: entries.map(([path, sha]) => ({ path, mode: '100644', type: 'blob', sha }))
+        })
+      });
+      const commit = await ghApi('/git/commits', token, {
+        method: 'POST',
+        body: JSON.stringify({
+          message: 'Update league data from recorder',
+          tree: tree.sha,
+          parents: [head]
+        })
+      });
+      await ghApi(`/git/refs/heads/${PUBLISH.branch}`, token, {
+        method: 'PATCH',
+        body: JSON.stringify({ sha: commit.sha, force: false })
+      });
+
+      state.publishing = false;
+      state.dirty = false;
+      state.commitUrl = `https://github.com/${PUBLISH.owner}/${PUBLISH.repo}/commit/${commit.sha}`;
+      setMessage('已发布到 GitHub：数据与页面缓存版本已更新。GitHub Pages 通常 1 分钟内完成部署。');
+      render();
+    } catch (err) {
+      state.publishing = false;
+      let hint = '';
+      if (err.status === 401) {
+        state.token = '';
+        hint = '（Token 本身无效、已过期或复制不完整；请重新生成并粘贴完整的 Token）';
+      } else if (err.status === 403) {
+        hint = '（Token 没有该仓库的 Contents 读写权限）';
+      } else if (err.status === 404) {
+        hint = '（仓库不存在，或 Token 没有该仓库权限）';
+      }
+      setMessage('发布失败：' + err.message + hint, true);
+      render();
+    }
+  }
+
 
   /* ---------- record panel ---------- */
   function halfBox(entry, tb, teams, hi, existing) {
@@ -61,7 +201,7 @@
           <option value="">选择选手</option>
           ${t.players.map(p => `<option value="${e(p.id)}" ${seat && seat.playerId === p.id ? 'selected' : ''}>${e(p.name)}${p.role === 'captain' ? ' · C' : ''}</option>`).join('')}
         </select>
-        <input class="score" data-score type="number" inputmode="numeric" step="100" min="-100000" max="100000" placeholder="点数" value="${seat && Number.isFinite(Number(seat.score)) ? Number(seat.score) : ''}" aria-label="${e(t.name)} 点数"/>
+        <input class="score" data-score type="text" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="5位 / 3位点数" title="可输入5位点数；只输入3位时自动补两个0" value="${seat && Number.isFinite(Number(seat.score)) ? Number(seat.score) : ''}" aria-label="${e(t.name)} 点数"/>
         <span class="pt-preview dim" data-pt>—</span>
       </div>`;
     }).join('');
@@ -70,7 +210,7 @@
       ${rows}
       <div style="padding:8px 10px;display:flex;gap:8px;align-items:center;border-top:1px solid var(--line-soft)">
         <button class="btn btn-sm btn-ghost" data-fill="${hi}" type="button">均分 25,000</button>
-        <span class="dim" style="font-size:9px">点数合计必须为 100,000；同分自动平分马点。</span>
+        <span class="dim" style="font-size:9px">合计须为 100,000；三位数自动补两个 0；同分平分马点。</span>
       </div>
     </div>`;
   }
@@ -101,12 +241,13 @@
         <div class="dim" style="font-size:10px;margin-bottom:4px">${e(entry.date)} ${e(entry.time)} · ${e(entry.slot || '')} · ${e(SPL.meta.venue)} · ${halfCount(entry)} 个半庄</div>
         <div id="halves">${halves}</div>
         <div class="admin-actions">
-          <button class="btn btn-primary" id="save-result" type="button">${icon('check')}保存本桌</button>
+          <button class="btn btn-primary" id="save-publish" type="button" ${state.publishing ? 'disabled' : ''}>${icon('upload')}${state.publishing ? '发布中…' : '保存并发布'}</button>
+          <button class="btn btn-ghost" id="save-result" type="button">${icon('check')}仅保存本地</button>
           <button class="btn btn-ghost" id="next-table" type="button">下一桌 ${icon('arrow')}</button>
           <span class="spacer"></span>
           <span class="save-state" id="save-state">${state.dirty ? '有未保存修改' : '尚未修改'}</span>
         </div>
-        <p class="dim" style="font-size:9px;margin-top:10px;line-height:1.8">保存只写入当前浏览器的 localStorage；公开站点需要导出 <code style="color:var(--gold)">league.js</code> 并替换 <code style="color:var(--gold)">data/league.js</code>。</p>
+        <p class="dim" style="font-size:9px;margin-top:10px;line-height:1.8">「保存并发布」会直接提交 <code style="color:var(--gold)">data/league.js</code> 到 GitHub，并同步更新页面缓存版本；只需首次在右侧填写 Token。</p>
       </div>
     </div>`;
   }
@@ -135,6 +276,16 @@
         <h3>PROGRESS / 录入进度</h3>
         <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:10px"><span class="num" style="font-size:34px;color:var(--gold)">${done}</span><span class="dim" style="font-size:10px">/ ${total} 桌</span></div>
         <div class="progress-list">${progressHtml()}</div>
+      </div>
+      <div class="side-panel">
+        <h3>PUBLISH / 发布到线上</h3>
+        <div class="publish-box">
+          <div class="tiny dim">仓库：${e(PUBLISH.owner + '/' + PUBLISH.repo)} · ${e(PUBLISH.branch)}</div>
+          <input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="${state.token ? '已设置，可重新输入替换' : 'GitHub Token（仅当前页面）'}"/>
+          <button class="btn btn-sm btn-primary" id="publish-site" type="button" ${state.publishing ? 'disabled' : ''}>${icon('upload')}${state.publishing ? '发布中…' : '发布到 GitHub'}</button>
+          <div class="tiny dim" style="line-height:1.75">Token 需要该仓库的 <b>Contents: Read and write</b> 权限。只保存在当前页面内存，刷新即失效；提交后 Pages 约 1 分钟自动部署。</div>
+          ${state.commitUrl ? `<a class="publish-commit" href="${e(state.commitUrl)}" target="_blank" rel="noopener">查看本次提交 →</a>` : ''}
+        </div>
       </div>
       <div class="side-panel">
         <h3>EXPORT / 导出</h3>
@@ -191,11 +342,11 @@
     const who = window.SPL_ADMIN && SPL_ADMIN.current ? SPL_ADMIN.current() : null;
     app.innerHTML = `<div class="admin-main"><div class="container wide">
       <div class="admin-head">
-        <div><div class="eyebrow">SSPU SP.LEAGUE / SEASON 02</div><h1>RECORDER<span style="color:var(--gold)">.</span></h1><p>赛务组本地录分台。录入点数、自动计算 PT、导出正式数据文件；所有修改先保存在浏览器本地。</p></div>
+        <div><div class="eyebrow">SSPU SP.LEAGUE / SEASON 02</div><h1>RECORDER<span style="color:var(--gold)">.</span></h1><p>赛务组录分台。录入点数、自动计算 PT，保存后可直接发布到线上。</p></div>
         <div><div class="admin-account">${icon('users')}${who ? '已登录 · ' + e(who.name) : '管理员模式'}</div><div class="btn-row"><a class="btn btn-sm btn-ghost" href="index.html">${icon('home')}返回首页</a><a class="btn btn-sm btn-ghost" href="index.html?preview=1" target="_blank">${icon('eye')}预览前台</a><button class="btn btn-sm btn-ghost" data-admin-logout type="button">退出</button></div></div>
       </div>
       ${state.message ? `<div class="admin-warning" style="${state.bad ? 'border-color:rgba(229,72,77,.35);color:#ff9a9d;background:rgba(229,72,77,.06)' : ''}">${icon(state.bad ? 'alert' : 'info')}<span>${e(state.message)}</span></div>` : ''}
-      <div class="admin-warning">${icon('alert')}<span>本工具不会把成绩上传到公网；所有修改先保存在当前浏览器。完成录入后，请点击「导出 league.js」，用导出的文件替换站点 <b>data/league.js</b>，公开页面才会更新。</span></div>
+      <div class="admin-warning">${icon('alert')}<span>录入后可直接「保存并发布」到 GitHub，无需再导出文件；保存仍会先写入当前浏览器，发布失败不会丢数据。首次发布需在右侧填写一次 GitHub Token。</span></div>
       <div class="admin-tabs">
         <button class="admin-tab ${state.tab === 'record' ? 'is-active' : ''}" data-admin-tab="record">录分</button>
         <button class="admin-tab ${state.tab === 'roster' ? 'is-active' : ''}" data-admin-tab="roster">阵容与设置</button>
@@ -226,6 +377,20 @@
       el.addEventListener('input', () => { state.dirty = true; markDirty(); updateAllPreviews(); });
       el.addEventListener('change', () => { state.dirty = true; markDirty(); updateAllPreviews(); });
     });
+    $$('[data-score]').forEach(inp => {
+      const normalize = () => {
+        const v = normalizeScore(inp.value);
+        if (v !== inp.value) {
+          inp.value = v;
+          state.dirty = true;
+          markDirty();
+        }
+        updateAllPreviews();
+      };
+      inp.addEventListener('blur', normalize);
+      inp.addEventListener('change', normalize);
+      inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } });
+    });
     $$('[data-fill]').forEach(btn => btn.addEventListener('click', () => {
       const box = btn.closest('.half-box');
       box.querySelectorAll('[data-score]').forEach(inp => { inp.value = 25000; });
@@ -233,6 +398,20 @@
     }));
     const save = document.getElementById('save-result');
     if (save) save.addEventListener('click', () => saveResult(entry, tb));
+    const savePublish = document.getElementById('save-publish');
+    if (savePublish) savePublish.addEventListener('click', () => {
+      const tokenInput = document.getElementById('gh-token');
+      if (tokenInput && tokenInput.value.trim()) state.token = cleanToken(tokenInput.value);
+      saveResult(entry, tb, true);
+    });
+    const publish = document.getElementById('publish-site');
+    if (publish) publish.addEventListener('click', () => {
+      const tokenInput = document.getElementById('gh-token');
+      if (tokenInput && tokenInput.value.trim()) state.token = cleanToken(tokenInput.value);
+      if (!state.token) { setMessage('请先在右侧填写 GitHub Token。', true); render(); return; }
+      if (state.dirty) saveResult(entry, tb, true);
+      else publishData();
+    });
     const next = document.getElementById('next-table');
     if (next) next.addEventListener('click', () => {
       const all = [];
@@ -291,10 +470,11 @@
     return {
       seats: $$('.entry-row', box).map(row => {
         const raw = row.querySelector('[data-score]').value;
+        const clean = normalizeScore(raw);
         return {
           teamId: row.dataset.team,
           playerId: row.querySelector('[data-player]').value,
-          score: raw === '' ? null : Number(raw)
+          score: clean === '' ? null : Number(clean)
         };
       })
     };
@@ -323,9 +503,10 @@
     });
   }
 
-  function saveResult(entry, tb) {
+  function saveResult(entry, tb, publishAfter) {
     const teams = SPL.tableTeamIds(entry, tb);
     if (teams.length !== 4) { setMessage('该桌阵容尚未确定，无法保存。', true); render(); return; }
+    $$('[data-score]').forEach(inp => { inp.value = normalizeScore(inp.value); });
     const boxes = $$('.half-box');
     const halves = [];
     for (const box of boxes) {
@@ -343,8 +524,11 @@
     data = SPL.cleanData();
     SPL.draft.write(data);
     state.dirty = false;
-    setMessage(`已保存 ${entry.label} · TABLE ${tb.no}，共 ${halves.length} 个半庄。请记得导出 league.js。`);
+    setMessage(publishAfter
+      ? `已保存 ${entry.label} · TABLE ${tb.no}，正在发布到 GitHub…`
+      : `已保存 ${entry.label} · TABLE ${tb.no}，共 ${halves.length} 个半庄。`);
     render();
+    if (publishAfter) publishData();
   }
 
   function saveRosterAndMeta() {
@@ -370,7 +554,7 @@
     if (finalDate) SPL.meta.finalDate = finalDate.value.trim();
     data = SPL.cleanData();
     SPL.draft.write(data);
-    state.message = '阵容与赛事设置已保存到本地草稿。导出 league.js 后生效。';
+    state.message = '阵容与赛事设置已保存到本地草稿。可直接发布到线上。';
     render();
   }
 

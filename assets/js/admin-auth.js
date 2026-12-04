@@ -14,8 +14,8 @@
     {
       user: 'sspu',
       name: '赛事负责人',
-      salt: 'e19f745a32058797',
-      hash: '577a7576766814708e11d88ed5d3dfb7877b5d9c656ca5ca04c4a1ff55d8ba23'
+      salt: 'd72d817019199e5c',
+      hash: '4fab8cfd4a54c9b39f92a628bab15c9b411e21b4a3bafcbe1706e44213d4acaf'
     },
     {
       user: 'deepseek',

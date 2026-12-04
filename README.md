@@ -33,19 +33,19 @@ python -m http.server 8765 --bind 127.0.0.1
 | 赛事手册 | `handbook.html` | 赛制、积分公式、比赛日流程、换人、同分、FAQ |
 | 上届档案 | `archive.html` | 第一届最终排名、六强、常规赛八队排名、赛季奖项、两届规则对照 |
 | 上届牌谱 | `records.html` | 第一届 120 个正赛半庄的逐局点数、选手与牌谱链接，可按阶段筛选 |
-| 录分台 | `admin.html` | 管理员登录后使用：本地录分、自动算 PT、导出 `league.js` / JSON、导入、预览、阵容编辑 |
+| 录分台 | `admin.html` | 管理员登录后使用：录分、自动算 PT、保存并直接发布到 GitHub、导出 `league.js` / JSON、导入、预览、阵容编辑 |
 
 ## 数据更新
 
 ### 方式一：录分台（推荐给赛事组）
 
-1. 打开 `admin.html`。
+1. 打开 `admin.html` 并登录。
 2. 选择比赛日与桌号，填写每名选手的点数（四人合计 100,000），选择出场选手。
-3. 「保存本桌」→ 本地草稿写入浏览器 `localStorage`。
-4. 全部录完后点「导出 league.js」，用导出的文件覆盖 `data/league.js`。
-5. 刷新公开页面即可看到更新。
+3. 「保存并发布」会先把成绩写入浏览器草稿，再直接提交 `data/league.js` 与页面缓存版本到 GitHub；GitHub Pages 通常 1 分钟内自动部署，不需要再导出文件替换。
+4. 首次发布时，在右侧「发布到线上」填写一个 GitHub Fine-grained token：只给 `N1ghtmareStar/sspu-spl` 仓库的 **Contents: Read and write** 权限。Token 只保存在当前页面内存，刷新即失效，不会写入仓库或 `localStorage`。
+5. 不想发布时可点「仅保存本地」；侧栏仍保留「导出 league.js / JSON」作为备份。
 
-录分台只把草稿保存在当前浏览器，不会自动上传。换电脑、换浏览器或清理浏览器数据前，务必先导出 `league.js` 或 JSON。
+> 发布使用 GitHub API 直接创建一次提交；如果 GitHub 账号启用了组织 SSO，Token 还需要授权该组织。Token 泄露等同仓库写权限泄露，请只在自己的可信浏览器中使用，发现异常立即在 GitHub 设置中撤销。
 
 ### 方式二：直接编辑 `data/league.js`
 
