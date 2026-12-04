@@ -2,7 +2,7 @@
 
 第二届上海第二工业大学麻雀联赛（SSPU Student Mahjong League）的赛事官方网站。公开站点是纯静态页面，无后端、无外部 CDN，可直接部署到 GitHub Pages、Netlify、Vercel 或任意静态服务器。
 
-> **当前状态：筹备版。** 第二届队伍、选手、队长与队徽仍在筹备；页面暂以上届 8 队 32 人信息占位，最终名单公布后统一替换。淘汰赛半庄数已沿用上届（半决赛每队 16 个、决赛每队 12 个），常规赛与淘汰赛日期已定档（2027-01-07 至 2027-03-28）。「筹备版 / PRE-SEASON」标记保留给赛制细则与名单替换。
+> **当前状态：筹备版。** 第二届队伍与选手名单尚未确定，当前用八支颜色队占位：金队、蓝队、粉队、青队、橙队、绿队、紫队、红队；每队四名选手暂以「颜色队 + 编号」占位，队徽与头像为临时生成。最终名单公布后统一替换队名、队徽与选手资料。淘汰赛半庄数已沿用上届（半决赛每队 16 个、决赛每队 12 个），常规赛与淘汰赛日期已定档（2027-01-07 至 2027-03-28）。「筹备版 / PRE-SEASON」标记保留给赛制细则与名单替换。
 >
 > 第一届 SSPU SP.League（2025–26）的最终排名、奖项与规则对照，已整理在 `archive.html`；完整逐局牌谱在 `records.html`。
 
@@ -52,15 +52,15 @@ python -m http.server 8765 --bind 127.0.0.1
 文件结构：
 
 ```js
-window.SPL_DATA = {
+window.LEAGUE_DATA = {
   meta: { season: 2, year: 2027, dates: "2027.01 — 2027.03", venue: "雀魂 · 比赛场", ... },
   teams: [
     {
-      id: "t1", name: "唐诗麻将", short: "唐诗", en: "DOWN'S MAHJONG",
-      fullName: "「唐氏的麻将大作战」神人学弟想骗我放铳", color: "#d9b05f", color2: "#6b521f",
-      motto: "四条幸运的蛆", logo: "assets/teams/t1.svg",
+      id: "t1", name: "金队", short: "金队", en: "TEAM GOLD",
+      fullName: "", color: "#D9B05F", color2: "#352006",
+      motto: "队伍资料待公布", logo: "assets/teams/t1.svg",
       players: [
-        { id: "t1p1", name: "灰流晴", en: "HUI LIU QING", title: "唐人街探案", intro: "我是区", avatar: "assets/players/t1p1.svg", role: "captain" }
+        { id: "t1p1", name: "金队1", en: "JIN 1", avatar: "assets/players/t1p1.svg", role: "captain" }
       ]
     }
   ],
@@ -171,7 +171,7 @@ python -c "import hashlib,secrets; s=secrets.token_hex(8); p=input('new password
 
 ## 已知限制 / 后续
 
-- `data/league.js` 当前 8 队 / 32 名选手沿用第一届信息，仅用于版式占位（`meta.rosterSource` 标记为“第二届名单筹备中”）；最终名单确定后，请用录分台的“阵容与设置”或 `tools/build_data.py` 统一替换队名、选手、队长与队徽。
+- `data/league.js` 当前 8 队 / 32 名选手使用颜色占位：金队、蓝队、粉队、青队、橙队、绿队、紫队、红队，每队选手为「颜色队 + 编号」；`meta.rosterSource` 标记为“第二届队伍与选手待定（颜色占位）”。最终名单确定后，请用录分台的“阵容与设置”或 `tools/build_data.py` 统一替换队名、选手、队长、队徽、称号与介绍。
 - `data/archive.js` 是上届独立档案，不参与本届计算；上届冠军为唐诗麻将，奖项与完整排名见 `archive.html`。
 - 赛事手册中「最低出场半庄」「迟到罚则」「比赛场房间设置」等条目仍按筹备口径撰写；第一届的 6 半庄最低出场、25,000 返点等只作为档案对照，不自动套用到本届。
 - 录分台有客户端管理员入口（账号 `sspu` / `deepseek`），但 GitHub Pages 是静态托管，没有服务端鉴权；该入口只能挡住普通访问，不能当作真正的安全边界。需要强权限时使用 Cloudflare Access 或后端登录。

@@ -291,13 +291,17 @@
     </section>
 
     ${(function () {
-      const ch = teams.find(t => t.name === m.previousChampion);
+      const ch = teams.find(t => t.name === m.previousChampion) || (m.previousChampionName ? {
+        name: m.previousChampionName,
+        color: m.previousChampionColor || '#D9B05F',
+        logo: m.previousChampionLogo || 'assets/archive/t1.svg'
+      } : null);
       if (!ch) return '';
       return `<div class="container wide" style="padding-top:0;padding-bottom:10px">
         <a class="champion-strip reveal" href="archive.html" style="--tc:${e(ch.color)}">
           <div class="cs-label"><span>DEFENDING CHAMPION</span><b>2025-26 / 第一届</b></div>
           <img src="${e(ch.logo)}" alt=""/>
-          <div class="cs-name"><b>${e(ch.name)}</b><small>首届冠军 · 169.7 FINAL PT</small></div>
+          <div class="cs-name"><b>${e(ch.name)}</b><small>首届冠军 · 169.8 FINAL PT</small></div>
           <span class="cs-link">查看上届档案 ${icon('arrow')}</span>
         </a>
       </div>`;
@@ -791,12 +795,12 @@
       eyebrow: 'SSPU SP.LEAGUE / SEASON 02',
       cn: 'CLUBS',
       title: '参赛队伍',
-      sub: '八支队伍，三十二名选手。每队每个比赛日派出两名选手，分坐两桌；半庄之间可以换人，阵容深度也是赛季的一部分。',
-      meta: `<span class="chip">8 CLUBS</span><span class="chip">32 PLAYERS</span><span class="chip draft">阵容筹备版</span>`
+      sub: '第二届队伍与选手名单仍在筹备。当前以八种颜色队名占位，保留完整版式与数据结构；最终名单公布后统一替换。',
+      meta: `<span class="chip">8 CLUBS</span><span class="chip">32 PLAYERS</span><span class="chip draft">阵容待定</span>`
     })}
     <div class="page-section"><div class="container wide">
       <div class="teams-intro">
-        <p>第二届队伍名称、选手名单、队长与队徽仍在筹备；当前页面暂以上届信息占位，待最终名单公布后统一替换。点击任意队伍，可先查看版式与数据结构。</p>
+        <p>第二届队伍名称、选手名单、队长与队徽尚未确定。当前用金队、蓝队、粉队、青队、橙队、绿队、紫队、红队八支颜色队占位；点击任意队伍可先查看版式与数据结构。</p>
         <div class="right"><b>08</b>CLUBS / ONE CHAMPION</div>
       </div>
       <div class="team-grid">${SPL.teams.map(teamCard).join('')}</div>
@@ -894,8 +898,8 @@
   /* ============================================================
      ARCHIVE / FIRST EDITION
      ============================================================ */
-  function archiveTeamRow(r, cols) {
-    const t = team(r.team);
+  function archiveTeamRow(r, cols, teamFn = team) {
+    const t = teamFn(r.team);
     if (!t) return '';
     return `<tr>
       <td><span class="archive-rank ${r.rank === 1 ? 'is-first' : ''}">${String(r.rank).padStart(2, '0')}</span></td>
@@ -912,6 +916,11 @@
       app.innerHTML = `<div class="container" style="padding:120px 0">${SPL.empty('档案尚未加载', '请刷新页面重试。', '<a class="btn btn-sm" href="index.html">返回首页</a>')}</div>`;
       return;
     }
+    const historicTeams = A.teams || {};
+    const team = id => {
+      const base = SPL.teamMap[id] || {};
+      return { ...base, ...(historicTeams[id] || {}) };
+    };
     const champ = team(A.champion);
     const championRoster = (A.championRoster || []).join(' · ') || (champ ? champ.players.map(p => p.name).join(' · ') : '');
     const S = window.SPL_ARCHIVE_STATS || null;
@@ -1037,7 +1046,7 @@
       <div class="section-head"><h2><small>FINAL / 决赛</small>最终四强</h2><span class="kicker">FINAL STANDINGS</span></div>
       <div class="archive-table-wrap"><table class="archive-table">
         <thead><tr><th>#</th><th>队伍</th><th>常规赛</th><th>半决赛</th><th>决赛</th><th>结果</th></tr></thead>
-        <tbody>${finalRows.map(r => archiveTeamRow(r, finalCols)).join('')}</tbody>
+        <tbody>${finalRows.map(r => archiveTeamRow(r, finalCols, team)).join('')}</tbody>
       </table></div>${archiveCards(finalRows, 'final', r => r.award)}
     </div></div>
 
@@ -1045,7 +1054,7 @@
       <div class="section-head"><h2><small>SEMIFINAL / 半决赛</small>六强</h2><span class="kicker">SEMIFINAL STANDINGS</span></div>
       <div class="archive-table-wrap"><table class="archive-table">
         <thead><tr><th>#</th><th>队伍</th><th>常规赛</th><th>半决赛</th><th>结果</th></tr></thead>
-        <tbody>${semiRows.map(r => archiveTeamRow(r, semiCols)).join('')}</tbody>
+        <tbody>${semiRows.map(r => archiveTeamRow(r, semiCols, team)).join('')}</tbody>
       </table></div>${archiveCards(semiRows, 'semi', r => r.award)}
     </div></div>
 
@@ -1053,7 +1062,7 @@
       <div class="section-head"><h2><small>REGULAR / 常规赛</small>八队最终排名</h2><span class="kicker">42 HALVES EACH</span></div>
       <div class="archive-table-wrap"><table class="archive-table archive-regular">
         <thead><tr><th>#</th><th>队伍</th><th>场次</th><th>一位</th><th>二位</th><th>三位</th><th>四位</th><th>PT</th></tr></thead>
-        <tbody>${regularRows.map(r => archiveTeamRow(r, regularCols)).join('')}</tbody>
+        <tbody>${regularRows.map(r => archiveTeamRow(r, regularCols, team)).join('')}</tbody>
       </table></div>${archiveCards(regularRows, 'pt', r => `${r.games} 场 · ${r.first} 一位`)}
     </div></div>
 

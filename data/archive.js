@@ -7,6 +7,16 @@ window.SPL_ARCHIVE = {
   "dates": "2025–26",
   "champion": "t1",
   "championRoster": ["灰流晴", "花花", "'007", "泉泉子"],
+  "teams": {
+    "t1": { "name": "唐诗麻将", "en": "DOWN'S MAHJONG", "color": "#D9B05F", "logo": "assets/archive/t1.svg", "motto": "四条幸运的蛆" },
+    "t2": { "name": "雨音叙事部", "en": "AMAOTO JYOJIBU", "color": "#5B8CFF", "logo": "assets/archive/t2.svg" },
+    "t3": { "name": "女仆战争", "en": "GAMBLE MAID WAR", "color": "#F05D8F", "logo": "assets/archive/t3.svg" },
+    "t4": { "name": "蔚蓝超算", "en": "CELESTE SC", "color": "#38BDF8", "logo": "assets/archive/t4.svg" },
+    "t5": { "name": "陷阱老字号", "en": "TSUNODA'S TRAP", "color": "#FF6B35", "logo": "assets/archive/t5.svg" },
+    "t6": { "name": "特级保护动物会", "en": "AUSPICES GARDEN", "color": "#2FBF8F", "logo": "assets/archive/t6.svg" },
+    "t7": { "name": "武装直升机家族", "en": "GUNSHIP FAMILY", "color": "#9B6BFF", "logo": "assets/archive/t7.svg" },
+    "t8": { "name": "三叉戟", "en": "RUMIPUPPY TRIDENT", "color": "#E5484D", "logo": "assets/archive/t8.svg" }
+  },
   "final": [
     { "rank": 1, "team": "t1", "regular": 292.0, "semi": 159.5, "final": 169.8, "award": "冠军" },
     { "rank": 2, "team": "t6", "regular": -31.5, "semi": 61.0, "final": 127.0, "award": "亚军" },

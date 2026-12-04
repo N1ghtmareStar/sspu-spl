@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="特级保护动物会">
+<defs>
+  <radialGradient id="bg" cx="28%" cy="18%" r="95%"><stop offset="0" stop-color="#062B20"/><stop offset="1" stop-color="#07080b"/></radialGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FBF8F" stop-opacity=".22"/><stop offset=".6" stop-color="#2FBF8F" stop-opacity="0"/></linearGradient>
+</defs>
+<style>:root{--c:#2FBF8F}</style>
+<rect width="240" height="240" fill="url(#bg)"/>
+<rect width="240" height="240" fill="url(#sheen)"/>
+<g opacity=".22" stroke="#2FBF8F" stroke-width=".5">
+  <path d="M0 48h240M0 96h240M0 144h240M0 192h240M48 0v240M96 0v240M144 0v240M192 0v240"/>
+</g>
+<path d="M120 14 218 68v104l-98 54-98-54V68z" fill="none" stroke="#2FBF8F" stroke-width="1.4" opacity=".8"/>
+<path d="M120 26 206 74v92l-86 48-86-48V74z" fill="none" stroke="#2FBF8F" stroke-width=".6" opacity=".35"/>
+<circle cx="132" cy="108" r="58" fill="none" stroke="var(--c)" stroke-width="3"/><circle cx="158" cy="88" r="58" fill="none" stroke="var(--c)" stroke-width="2" opacity=".5"/><path d="M52 196h136" stroke="var(--c)" stroke-width="1" opacity=".5"/>
+<text x="120" y="150" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, sans-serif" font-size="92" font-weight="700" fill="#2FBF8F" opacity=".92">A</text>
+<text x="120" y="180" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="13" letter-spacing="6" fill="#f4f0e6">特级</text>
+<text x="120" y="211" text-anchor="middle" font-family="Bahnschrift, Arial, sans-serif" font-size="7.5" letter-spacing="3.4" fill="#2FBF8F" opacity=".85">AUSPICES GARDEN</text>
+</svg>
