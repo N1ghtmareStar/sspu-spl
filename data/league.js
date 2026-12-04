@@ -1,5 +1,6 @@
 /* 第二届 SSPU SP.League — 赛事数据
-   修改此文件即可更新网站；建议先备份。 */
+   由录分台导出 · 2026/12/4 17:28:18
+   替换 data/league.js 后刷新页面生效。 */
 window.LEAGUE_DATA = {
   "meta": {
     "name": "SSPU SP.League",
@@ -36,12 +37,6 @@ window.LEAGUE_DATA = {
     "teamCount": 8,
     "playerCount": 4,
     "minGames": 0,
-    "leagueId": "460732",
-    "rosterSource": "第二届名单筹备中",
-    "previousEdition": "第一届",
-    "previousChampion": "唐诗麻将",
-    "bilibiliName": "SSPU麻雀部",
-    "liveName": "土浦高校",
     "opening": "2027-01-07T19:30:00+08:00",
     "finalDate": "2027-03-28T14:00:00+08:00",
     "links": {
@@ -49,7 +44,13 @@ window.LEAGUE_DATA = {
       "bilibili": "",
       "contact": ""
     },
-    "notes": "第二届队伍、选手、队长与队徽仍在筹备；当前名单为上届信息，仅作版式占位，公布后统一替换。"
+    "notes": "第二届队伍、选手、队长与队徽仍在筹备；当前名单为上届信息，仅作版式占位，公布后统一替换。",
+    "leagueId": "460732",
+    "rosterSource": "第二届名单筹备中",
+    "previousEdition": "第一届",
+    "previousChampion": "唐诗麻将",
+    "bilibiliName": "SSPU麻雀部",
+    "liveName": "土浦高校"
   },
   "teams": [
     {
@@ -71,7 +72,8 @@ window.LEAGUE_DATA = {
           "handle": "down's_01",
           "avatar": "assets/players/t1p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t1"
         },
         {
           "id": "t1p2",
@@ -80,7 +82,8 @@ window.LEAGUE_DATA = {
           "handle": "down's_02",
           "avatar": "assets/players/t1p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t1"
         },
         {
           "id": "t1p3",
@@ -89,7 +92,8 @@ window.LEAGUE_DATA = {
           "handle": "down's_03",
           "avatar": "assets/players/t1p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t1"
         },
         {
           "id": "t1p4",
@@ -98,7 +102,8 @@ window.LEAGUE_DATA = {
           "handle": "down's_04",
           "avatar": "assets/players/t1p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t1"
         }
       ],
       "logo": "assets/teams/t1.svg"
@@ -122,7 +127,8 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_01",
           "avatar": "assets/players/t2p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t2"
         },
         {
           "id": "t2p2",
@@ -131,7 +137,8 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_02",
           "avatar": "assets/players/t2p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t2"
         },
         {
           "id": "t2p3",
@@ -140,7 +147,8 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_03",
           "avatar": "assets/players/t2p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t2"
         },
         {
           "id": "t2p4",
@@ -149,7 +157,8 @@ window.LEAGUE_DATA = {
           "handle": "amaoto_04",
           "avatar": "assets/players/t2p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t2"
         }
       ],
       "logo": "assets/teams/t2.svg"
@@ -173,7 +182,8 @@ window.LEAGUE_DATA = {
           "handle": "gamble_01",
           "avatar": "assets/players/t3p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t3"
         },
         {
           "id": "t3p2",
@@ -182,7 +192,8 @@ window.LEAGUE_DATA = {
           "handle": "gamble_02",
           "avatar": "assets/players/t3p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t3"
         },
         {
           "id": "t3p3",
@@ -191,7 +202,8 @@ window.LEAGUE_DATA = {
           "handle": "gamble_03",
           "avatar": "assets/players/t3p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t3"
         },
         {
           "id": "t3p4",
@@ -200,7 +212,8 @@ window.LEAGUE_DATA = {
           "handle": "gamble_04",
           "avatar": "assets/players/t3p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t3"
         }
       ],
       "logo": "assets/teams/t3.svg"
@@ -224,7 +237,8 @@ window.LEAGUE_DATA = {
           "handle": "celeste_01",
           "avatar": "assets/players/t4p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t4"
         },
         {
           "id": "t4p2",
@@ -233,7 +247,8 @@ window.LEAGUE_DATA = {
           "handle": "celeste_02",
           "avatar": "assets/players/t4p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t4"
         },
         {
           "id": "t4p3",
@@ -242,7 +257,8 @@ window.LEAGUE_DATA = {
           "handle": "celeste_03",
           "avatar": "assets/players/t4p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t4"
         },
         {
           "id": "t4p4",
@@ -251,7 +267,8 @@ window.LEAGUE_DATA = {
           "handle": "celeste_04",
           "avatar": "assets/players/t4p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t4"
         }
       ],
       "logo": "assets/teams/t4.svg"
@@ -275,7 +292,8 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_01",
           "avatar": "assets/players/t5p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t5"
         },
         {
           "id": "t5p2",
@@ -284,7 +302,8 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_02",
           "avatar": "assets/players/t5p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t5"
         },
         {
           "id": "t5p3",
@@ -293,7 +312,8 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_03",
           "avatar": "assets/players/t5p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t5"
         },
         {
           "id": "t5p4",
@@ -302,7 +322,8 @@ window.LEAGUE_DATA = {
           "handle": "tsunoda's_04",
           "avatar": "assets/players/t5p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t5"
         }
       ],
       "logo": "assets/teams/t5.svg"
@@ -326,7 +347,8 @@ window.LEAGUE_DATA = {
           "handle": "auspices_01",
           "avatar": "assets/players/t6p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t6"
         },
         {
           "id": "t6p2",
@@ -335,7 +357,8 @@ window.LEAGUE_DATA = {
           "handle": "auspices_02",
           "avatar": "assets/players/t6p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t6"
         },
         {
           "id": "t6p3",
@@ -344,7 +367,8 @@ window.LEAGUE_DATA = {
           "handle": "auspices_03",
           "avatar": "assets/players/t6p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t6"
         },
         {
           "id": "t6p4",
@@ -353,7 +377,8 @@ window.LEAGUE_DATA = {
           "handle": "auspices_04",
           "avatar": "assets/players/t6p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t6"
         }
       ],
       "logo": "assets/teams/t6.svg"
@@ -377,7 +402,8 @@ window.LEAGUE_DATA = {
           "handle": "gunship_01",
           "avatar": "assets/players/t7p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t7"
         },
         {
           "id": "t7p2",
@@ -386,7 +412,8 @@ window.LEAGUE_DATA = {
           "handle": "gunship_02",
           "avatar": "assets/players/t7p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t7"
         },
         {
           "id": "t7p3",
@@ -395,7 +422,8 @@ window.LEAGUE_DATA = {
           "handle": "gunship_03",
           "avatar": "assets/players/t7p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t7"
         },
         {
           "id": "t7p4",
@@ -404,7 +432,8 @@ window.LEAGUE_DATA = {
           "handle": "gunship_04",
           "avatar": "assets/players/t7p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t7"
         }
       ],
       "logo": "assets/teams/t7.svg"
@@ -428,7 +457,8 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_01",
           "avatar": "assets/players/t8p1.svg",
           "role": "captain",
-          "number": "01"
+          "number": "01",
+          "teamId": "t8"
         },
         {
           "id": "t8p2",
@@ -437,7 +467,8 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_02",
           "avatar": "assets/players/t8p2.svg",
           "role": "",
-          "number": "02"
+          "number": "02",
+          "teamId": "t8"
         },
         {
           "id": "t8p3",
@@ -446,7 +477,8 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_03",
           "avatar": "assets/players/t8p3.svg",
           "role": "",
-          "number": "03"
+          "number": "03",
+          "teamId": "t8"
         },
         {
           "id": "t8p4",
@@ -455,7 +487,8 @@ window.LEAGUE_DATA = {
           "handle": "rumipuppy_04",
           "avatar": "assets/players/t8p4.svg",
           "role": "",
-          "number": "04"
+          "number": "04",
+          "teamId": "t8"
         }
       ],
       "logo": "assets/teams/t8.svg"
@@ -480,8 +513,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -490,8 +522,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t6",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -513,8 +544,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t6",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -523,8 +553,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t5",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -546,8 +575,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t5",
             "t6"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -556,8 +584,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -579,8 +606,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t6",
             "t7"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -589,8 +615,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -612,8 +637,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t5",
             "t6"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -622,8 +646,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -645,8 +668,7 @@ window.LEAGUE_DATA = {
             "t6",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -655,8 +677,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t3",
             "t4"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -678,8 +699,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t6",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -688,8 +708,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -711,8 +730,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t5",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -721,8 +739,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t6",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -744,8 +761,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -754,8 +770,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t6"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -777,8 +792,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t7"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -787,8 +801,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t6",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -810,8 +823,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t3",
             "t4"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -820,8 +832,7 @@ window.LEAGUE_DATA = {
             "t6",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -843,8 +854,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t5",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -853,8 +863,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t6",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -876,8 +885,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -886,8 +894,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t6"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -909,8 +916,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -919,8 +925,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t5",
             "t6"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -942,8 +947,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t3",
             "t4"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -952,8 +956,7 @@ window.LEAGUE_DATA = {
             "t6",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -975,8 +978,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t6",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -985,8 +987,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t5",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -1008,8 +1009,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -1018,8 +1018,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t6",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -1041,8 +1040,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t5",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -1051,8 +1049,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t6",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -1074,8 +1071,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t5",
             "t7"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -1084,8 +1080,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t6",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -1107,8 +1102,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t6"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -1117,8 +1111,7 @@ window.LEAGUE_DATA = {
             "t2",
             "t7",
             "t8"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -1140,8 +1133,7 @@ window.LEAGUE_DATA = {
             "t3",
             "t6",
             "t8"
-          ],
-          "halves": 2
+          ]
         },
         {
           "no": 2,
@@ -1150,8 +1142,7 @@ window.LEAGUE_DATA = {
             "t4",
             "t5",
             "t7"
-          ],
-          "halves": 2
+          ]
         }
       ]
     },
@@ -1168,25 +1159,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            1,
-            3,
-            6,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            4,
-            6,
-            3,
-            1
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1203,25 +1180,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            5,
-            6,
-            2,
-            1
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            6,
-            5
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1238,47 +1201,19 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            2,
-            4,
-            1,
-            3
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            3,
-            1,
-            4,
-            2
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 3,
-          "teams": [],
-          "seedIdx": [
-            6,
-            1,
-            4,
-            5
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 4,
-          "teams": [],
-          "seedIdx": [
-            5,
-            4,
-            1,
-            6
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1295,25 +1230,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            5,
-            2,
-            3,
-            6
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            6,
-            3,
-            2,
-            5
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1330,25 +1251,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            3,
-            2,
-            5,
-            1
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            5,
-            2,
-            3
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1365,47 +1272,19 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            2,
-            4,
-            6,
-            3
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            3,
-            6,
-            4,
-            2
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 3,
-          "teams": [],
-          "seedIdx": [
-            1,
-            5,
-            3,
-            6
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 4,
-          "teams": [],
-          "seedIdx": [
-            6,
-            3,
-            5,
-            1
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1422,25 +1301,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            6,
-            5,
-            2,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            4,
-            2,
-            5,
-            6
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1457,25 +1322,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            3,
-            1,
-            4,
-            5
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            5,
-            4,
-            1,
-            3
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1492,47 +1343,19 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            4,
-            3,
-            5,
-            2
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            2,
-            5,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 3,
-          "teams": [],
-          "seedIdx": [
-            4,
-            6,
-            1,
-            2
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 4,
-          "teams": [],
-          "seedIdx": [
-            2,
-            1,
-            6,
-            4
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1549,25 +1372,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1584,25 +1393,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1619,25 +1414,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1654,25 +1435,11 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     },
@@ -1689,51 +1456,80 @@ window.LEAGUE_DATA = {
       "tables": [
         {
           "no": 1,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 2,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 3,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         },
         {
           "no": 4,
-          "teams": [],
-          "seedIdx": [
-            1,
-            2,
-            3,
-            4
-          ],
-          "halves": 1
+          "teams": []
         }
       ]
     }
   ],
-  "results": [],
+  "results": [
+    {
+      "id": "d01-t1",
+      "dayId": "d01",
+      "stage": "regular",
+      "table": 1,
+      "halves": [
+        {
+          "seats": [
+            {
+              "teamId": "t1",
+              "playerId": "t1p1",
+              "score": 40000
+            },
+            {
+              "teamId": "t4",
+              "playerId": "t4p1",
+              "score": 30000
+            },
+            {
+              "teamId": "t5",
+              "playerId": "t5p1",
+              "score": 20000
+            },
+            {
+              "teamId": "t8",
+              "playerId": "t8p1",
+              "score": 10000
+            }
+          ]
+        },
+        {
+          "seats": [
+            {
+              "teamId": "t1",
+              "playerId": "t1p1",
+              "score": 40000
+            },
+            {
+              "teamId": "t4",
+              "playerId": "t4p1",
+              "score": 30000
+            },
+            {
+              "teamId": "t5",
+              "playerId": "t5p1",
+              "score": 20000
+            },
+            {
+              "teamId": "t8",
+              "playerId": "t8p1",
+              "score": 10000
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "penalties": []
 };
