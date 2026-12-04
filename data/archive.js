@@ -92,7 +92,7 @@ window.SPL_ARCHIVE = {
   },
   "final": [
     { "rank": 1, "team": "t1", "regular": 292.0, "semi": 159.5, "final": 169.8, "award": "冠军" },
-    { "rank": 2, "team": "t6", "regular": -31.5, "semi": 61.0, "final": 127.0, "award": "亚军" },
+    { "rank": 2, "team": "t6", "regular": -21.5, "semi": 66.0, "final": 129.5, "award": "亚军" },
     { "rank": 3, "team": "t3", "regular": 139.1, "semi": 82.8, "final": 60.2, "award": "季军" },
     { "rank": 4, "team": "t4", "regular": 93.0, "semi": 160.6, "final": -125.0, "award": "殿军" }
   ],
@@ -100,7 +100,7 @@ window.SPL_ARCHIVE = {
     { "rank": 1, "team": "t4", "regular": 93.0, "semi": 160.6, "award": "决赛" },
     { "rank": 2, "team": "t1", "regular": 292.0, "semi": 159.5, "award": "决赛" },
     { "rank": 3, "team": "t3", "regular": 139.1, "semi": 82.8, "award": "决赛" },
-    { "rank": 4, "team": "t6", "regular": -31.5, "semi": 61.0, "award": "决赛" },
+    { "rank": 4, "team": "t6", "regular": -21.5, "semi": 66.0, "award": "决赛" },
     { "rank": 5, "team": "t2", "regular": 207.6, "semi": 26.9, "award": "止步" },
     { "rank": 6, "team": "t5", "regular": 84.0, "semi": -98.7, "award": "止步" }
   ],
@@ -110,8 +110,8 @@ window.SPL_ARCHIVE = {
     { "rank": 3, "team": "t3", "pt": 139.1, "games": 42, "first": 11, "second": 10, "third": 13, "fourth": 8 },
     { "rank": 4, "team": "t4", "pt": 93.0, "games": 42, "first": 6, "second": 20, "third": 10, "fourth": 6 },
     { "rank": 5, "team": "t5", "pt": 84.0, "games": 42, "first": 10, "second": 12, "third": 9, "fourth": 11 },
-    { "rank": 6, "team": "t6", "pt": -31.5, "games": 42, "first": 14, "second": 7, "third": 4, "fourth": 17 },
-    { "rank": 7, "team": "t7", "pt": -384.3, "games": 42, "first": 5, "second": 14, "third": 12, "fourth": 11 },
+    { "rank": 6, "team": "t6", "pt": -21.5, "games": 42, "first": 14, "second": 7, "third": 4, "fourth": 17 },
+    { "rank": 7, "team": "t7", "pt": -394.3, "games": 42, "first": 5, "second": 14, "third": 12, "fourth": 11 },
     { "rank": 8, "team": "t8", "pt": -399.9, "games": 42, "first": 10, "second": 5, "third": 12, "fourth": 15 }
   ],
   "awards": [

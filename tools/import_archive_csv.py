@@ -21,6 +21,17 @@ from pathlib import Path
 DEFAULT_CSV = r"C:\Users\疯狂窝瓜\Downloads\牌谱记录-赛事460732-第一届SSPU SP.League.csv"
 OUT = Path(__file__).resolve().parent.parent / "data" / "archive-games.js"
 
+# The CSV export and the official first-season workbook differ by 10 PT in
+# one regular-season game: 青里纱 has one extra second place and one fewer
+# third, while 居云 loses the corresponding 10 PT.  Keep the workbook's
+# official regular-season totals in the archive; records.html still shows
+# the raw replay rows exactly as exported.
+OFFICIAL_REGULAR_PLAYER_FIX = {
+    "青里纱": {"pt": 10.0, "seconds": 1, "thirds": -1, "avgRank": 3.57},
+    "居云": {"pt": -10.0},
+}
+OFFICIAL_REGULAR_TEAM_FIX = {"t6": 10.0, "t7": -10.0}
+
 # Mahjong Soul account IDs from the first-season registration sheet.
 ROSTER = [
     ("t1", "唐诗麻将", "灰流晴", 25327393),
@@ -166,14 +177,31 @@ def main() -> int:
                 pr = players.setdefault(key, {
                     "playerId": key, "name": seat["name"], "team": seat["team"],
                     "teamName": seat["teamName"], "sub": seat["sub"],
-                    "games": 0, "pt": 0.0, "firsts": 0, "seconds": 0,
+                    "games": 0, "pt": 0.0, "raw": 0.0, "firsts": 0, "seconds": 0,
                     "thirds": 0, "fourths": 0, "rankSum": 0, "best": -10**9,
                 })
                 pr["games"] += 1
                 pr["pt"] += seat["pt"]
+                pr["raw"] += (seat["score"] - 25000) / 1000
                 pr["rankSum"] += seat["rank"]
                 pr["best"] = max(pr["best"], seat["score"])
                 pr[("firsts", "seconds", "thirds", "fourths")[seat["rank"] - 1]] += 1
+
+        if stage == "regular":
+            for row in players.values():
+                fix = OFFICIAL_REGULAR_PLAYER_FIX.get(row["name"])
+                if not fix:
+                    continue
+                row["pt"] += fix.get("pt", 0)
+                row["firsts"] += fix.get("firsts", 0)
+                row["seconds"] += fix.get("seconds", 0)
+                row["thirds"] += fix.get("thirds", 0)
+                row["fourths"] += fix.get("fourths", 0)
+                if "avgRank" in fix:
+                    row["avgRank"] = fix["avgRank"]
+            for team_id, delta in OFFICIAL_REGULAR_TEAM_FIX.items():
+                if team_id in teams:
+                    teams[team_id]["pt"] += delta
 
         team_rows = sorted(teams.values(), key=lambda r: (-round(r["pt"], 1), r["team"]))
         for i, row in enumerate(team_rows, 1):
@@ -186,7 +214,16 @@ def main() -> int:
         player_rows = []
         for row in players.values():
             row["pt"] = round(row["pt"], 1)
+            row["raw"] = round(row["raw"], 1)
             row["avgRank"] = round(row["rankSum"] / row["games"], 2) if row["games"] else 0
+            if stage == "regular":
+                fix = OFFICIAL_REGULAR_PLAYER_FIX.get(row["name"], {})
+                if "avgRank" in fix:
+                    row["avgRank"] = fix["avgRank"]
+            row["topRate"] = round(row["firsts"] / row["games"] * 100, 2) if row["games"] else 0
+            row["rentaiRate"] = round((row["firsts"] + row["seconds"]) / row["games"] * 100, 2) if row["games"] else 0
+            row["avoidRate"] = round((row["games"] - row["fourths"]) / row["games"] * 100, 2) if row["games"] else 0
+            row["best"] = int(row["best"]) if row["games"] else 0
             row.pop("rankSum", None)
             player_rows.append(row)
         player_rows.sort(key=lambda r: (-r["pt"], r["games"], r["name"]))
@@ -208,6 +245,15 @@ def main() -> int:
     for stage in ("semifinal", "final"):
         for i, row in enumerate(archive_stages[stage]["teams"], 1):
             row["rank"] = i
+    for stage in ("regular", "semifinal", "final"):
+        rows = archive_stages[stage]["teams"]
+        cut = {"regular": 6, "semifinal": 4, "final": None}[stage]
+        for i, row in enumerate(rows):
+            row["gap"] = None if i == 0 else round(rows[i - 1]["total"] - row["total"], 1)
+            row["cutGap"] = None
+            if cut is not None and len(rows) > cut:
+                ref = rows[cut] if i < cut else rows[cut - 1]
+                row["cutGap"] = round(row["total"] - ref["total"], 1)
     archive_payload = {
         "source": "第一届 SSPU SP.League 牌谱记录",
         "sourceFile": csv_path.name,

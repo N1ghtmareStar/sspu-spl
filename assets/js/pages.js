@@ -949,20 +949,27 @@
       { key: 'semifinal', label: '半决赛', sub: '24 HALVES' },
       { key: 'final', label: '决赛', sub: '12 HALVES' }
     ];
+    const one = n => (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
     const playerTable = stage => {
       const rows = S && S.stages[stage] ? S.stages[stage].players : [];
+      const one = n => (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
+      const pct = n => `${(Number(n) || 0).toFixed(2)}%`;
       return `<div class="archive-player-panel" data-archive-player-panel="${stage}" ${stage === 'regular' ? '' : 'hidden'}>
         <div class="archive-table-wrap"><table class="archive-table archive-player-table">
-          <thead><tr><th>#</th><th>选手</th><th>队伍</th><th>场次</th><th>一位</th><th>二位</th><th>三位</th><th>四位</th><th>平均顺位</th><th>PT</th></tr></thead>
+          <thead><tr><th>顺位</th><th>所属队伍</th><th>选手名</th><th>总积分</th><th>素点</th><th>对局数</th><th>平均顺位</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>Top率</th><th>连对率</th><th>避四率</th><th>最高得点</th></tr></thead>
           <tbody>${rows.map(r => {
             const t = team(r.team);
             return `<tr>
               <td><span class="archive-rank ${r.rank === 1 ? 'is-first' : ''}">${String(r.rank).padStart(2, '0')}</span></td>
-              <td><span class="ap-name">${e(r.name)}${r.sub ? '<em class="ap-sub">替补</em>' : ''}</span></td>
               <td>${t ? `<a class="ap-team" href="archive-team.html?id=${encodeURIComponent(t.id)}"><i style="background:${e(t.color)}"></i>${e(t.name)}</a>` : e(r.teamName || '')}</td>
-              <td>${r.games}</td><td>${r.firsts}</td><td>${r.seconds}</td><td>${r.thirds}</td><td>${r.fourths}</td>
+              <td><span class="ap-name">${e(r.name)}${r.sub ? '<em class="ap-sub">替补</em>' : ''}</span></td>
+              <td><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${one(r.pt)}</b></td>
+              <td class="${r.raw > 0 ? 'pos' : r.raw < 0 ? 'neg' : ''}">${one(r.raw)}</td>
+              <td>${r.games}</td>
               <td>${r.avgRank.toFixed(2)}</td>
-              <td><b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b></td>
+              <td>${r.firsts}</td><td>${r.seconds}</td><td>${r.thirds}</td><td>${r.fourths}</td>
+              <td>${pct(r.topRate)}</td><td>${pct(r.rentaiRate)}</td><td>${pct(r.avoidRate)}</td>
+              <td>${Number(r.best).toLocaleString('en-US')}</td>
             </tr>`;
           }).join('')}</tbody>
         </table></div>
@@ -970,8 +977,8 @@
           const t = team(r.team);
           return `<div class="archive-pcard" style="--tc:${e(t ? t.color : 'var(--line)')}">
             <span class="apc-rank">${String(r.rank).padStart(2, '0')}</span>
-            <span class="apc-main"><b>${e(r.name)}${r.sub ? '<em>替补</em>' : ''}</b><small>${e(t ? t.name : r.teamName || '')} · ${r.games} 场 · ${r.firsts} 一位</small></span>
-            <span class="apc-pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</span>
+            <span class="apc-main"><b>${e(r.name)}${r.sub ? '<em>替补</em>' : ''}</b><small>${e(t ? t.name : r.teamName || '')} · ${r.games} 场 · ${r.firsts} 一位 · Top ${(Number(r.topRate) || 0).toFixed(1)}%</small><small class="apc-meta">素点 ${one(r.raw)} · 平均顺位 ${r.avgRank.toFixed(2)} · 最高 ${Number(r.best).toLocaleString('en-US')}</small></span>
+            <span class="apc-pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${one(r.pt)}</span>
           </div>`;
         }).join('')}</div>
       </div>`;
@@ -988,12 +995,14 @@
       { value: r => `<span class="archive-award ${r.award === '决赛' ? 'is-finalist' : ''}">${e(r.award)}</span>` }
     ];
     const regularCols = [
-      { value: r => r.games },
+      { value: r => `<b class="${(r.total != null ? r.total : r.pt) > 0 ? 'pos' : (r.total != null ? r.total : r.pt) < 0 ? 'neg' : ''}">${one(r.total != null ? r.total : r.pt)}</b>`, cls: 'archive-strong' },
+      { value: r => `${r.games}/42` },
       { value: r => r.first },
       { value: r => r.second },
       { value: r => r.third },
       { value: r => r.fourth },
-      { value: r => `<b class="${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${SPL.fmtPt(r.pt)}</b>`, cls: 'archive-strong' }
+      { value: r => r.gap == null ? '/' : one(r.gap) },
+      { value: r => r.cutGap == null ? '—' : `<span class="${r.cutGap < 0 ? 'neg' : ''}">${one(r.cutGap)}</span>` }
     ];
     const archiveCards = (rows, ptKey, sub) => `<div class="archive-cards">
       ${rows.map(r => {
@@ -1061,14 +1070,14 @@
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>REGULAR / 常规赛</small>八队最终排名</h2><span class="kicker">42 HALVES EACH</span></div>
       <div class="archive-table-wrap"><table class="archive-table archive-regular">
-        <thead><tr><th>#</th><th>队伍</th><th>场次</th><th>一位</th><th>二位</th><th>三位</th><th>四位</th><th>PT</th></tr></thead>
+        <thead><tr><th>顺位</th><th>队伍</th><th>总积分</th><th>对局数</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>积分差</th><th>晋级线差</th></tr></thead>
         <tbody>${regularRows.map(r => archiveTeamRow(r, regularCols, team)).join('')}</tbody>
       </table></div>${archiveCards(regularRows, 'pt', r => `${r.games} 场 · ${r.first} 一位`)}
     </div></div>
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>PLAYERS / 选手</small>逐半庄选手数据</h2><span class="kicker">120 OFFICIAL HALVES</span></div>
-      <p class="archive-source">按 120 个正赛半庄统计。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。</p>
+      <p class="archive-source">按 120 个正赛半庄的官方统计口径。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。</p>
       <div class="archive-player-tabs">${stageMeta.map((s, i) => `<button type="button" class="archive-player-tab ${i === 0 ? 'is-active' : ''}" data-archive-player-tab="${s.key}">${s.label}<span>${s.sub}</span></button>`).join('')}</div>
       ${stageMeta.map(s => playerTable(s.key)).join('')}
       <div class="btn-row" style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="records.html">${icon('list')}查看 120 局逐局牌谱</a></div>

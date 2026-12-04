@@ -32,7 +32,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 1,
      "ptRaw": 292.0,
      "totalRaw": 292.0,
-     "total": 292.0
+     "total": 292.0,
+     "gap": null,
+     "cutGap": 686.3
     },
     {
      "team": "t2",
@@ -46,7 +48,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 2,
      "ptRaw": 207.6,
      "totalRaw": 207.6,
-     "total": 207.6
+     "total": 207.6,
+     "gap": 84.4,
+     "cutGap": 601.9
     },
     {
      "team": "t3",
@@ -60,7 +64,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 3,
      "ptRaw": 139.1,
      "totalRaw": 139.1,
-     "total": 139.1
+     "total": 139.1,
+     "gap": 68.5,
+     "cutGap": 533.4
     },
     {
      "team": "t4",
@@ -74,7 +80,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 4,
      "ptRaw": 93.0,
      "totalRaw": 93.0,
-     "total": 93.0
+     "total": 93.0,
+     "gap": 46.1,
+     "cutGap": 487.3
     },
     {
      "team": "t5",
@@ -88,35 +96,41 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 5,
      "ptRaw": 84.0,
      "totalRaw": 84.0,
-     "total": 84.0
+     "total": 84.0,
+     "gap": 9.0,
+     "cutGap": 478.3
     },
     {
      "team": "t6",
      "teamName": "特级保护动物会",
      "games": 42,
-     "pt": -31.5,
+     "pt": -21.5,
      "first": 14,
      "second": 7,
      "third": 4,
      "fourth": 17,
      "rank": 6,
-     "ptRaw": -31.5,
-     "totalRaw": -31.5,
-     "total": -31.5
+     "ptRaw": -21.5,
+     "totalRaw": -21.5,
+     "total": -21.5,
+     "gap": 105.5,
+     "cutGap": 372.8
     },
     {
      "team": "t7",
      "teamName": "武装直升机家族",
      "games": 42,
-     "pt": -384.3,
+     "pt": -394.3,
      "first": 5,
      "second": 14,
      "third": 12,
      "fourth": 11,
      "rank": 7,
-     "ptRaw": -384.3,
-     "totalRaw": -384.3,
-     "total": -384.3
+     "ptRaw": -394.3,
+     "totalRaw": -394.3,
+     "total": -394.3,
+     "gap": 372.8,
+     "cutGap": -372.8
     },
     {
      "team": "t8",
@@ -130,7 +144,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 8,
      "ptRaw": -399.9,
      "totalRaw": -399.9,
-     "total": -399.9
+     "total": -399.9,
+     "gap": 5.6,
+     "cutGap": -378.4
     }
    ],
    "players": [
@@ -142,12 +158,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 13,
      "pt": 494.9,
+     "raw": 169.9,
      "firsts": 8,
      "seconds": 2,
      "thirds": 3,
      "fourths": 0,
      "best": 69500,
      "avgRank": 1.62,
+     "topRate": 61.54,
+     "rentaiRate": 76.92,
+     "avoidRate": 100.0,
      "rank": 1
     },
     {
@@ -158,12 +178,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 15,
      "pt": 439.8,
+     "raw": 144.8,
      "firsts": 10,
      "seconds": 0,
      "thirds": 1,
      "fourths": 4,
      "best": 71000,
      "avgRank": 1.93,
+     "topRate": 66.67,
+     "rentaiRate": 66.67,
+     "avoidRate": 73.33,
      "rank": 2
     },
     {
@@ -174,12 +198,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 15,
      "pt": 434.4,
+     "raw": 159.4,
      "firsts": 8,
      "seconds": 2,
      "thirds": 4,
      "fourths": 1,
      "best": 69500,
      "avgRank": 1.87,
+     "topRate": 53.33,
+     "rentaiRate": 66.67,
+     "avoidRate": 93.33,
      "rank": 3
     },
     {
@@ -190,12 +218,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 8,
      "pt": 196.6,
+     "raw": 36.6,
      "firsts": 4,
      "seconds": 3,
      "thirds": 0,
      "fourths": 1,
      "best": 52200,
      "avgRank": 1.75,
+     "topRate": 50.0,
+     "rentaiRate": 87.5,
+     "avoidRate": 87.5,
      "rank": 4
     },
     {
@@ -206,12 +238,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 15,
      "pt": 187.4,
+     "raw": 112.4,
      "firsts": 4,
      "seconds": 5,
      "thirds": 4,
      "fourths": 2,
      "best": 85400,
      "avgRank": 2.27,
+     "topRate": 26.67,
+     "rentaiRate": 60.0,
+     "avoidRate": 86.67,
      "rank": 5
     },
     {
@@ -222,12 +258,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": 185.1,
+     "raw": 55.1,
      "firsts": 3,
      "seconds": 2,
      "thirds": 1,
      "fourths": 0,
      "best": 49400,
      "avgRank": 1.67,
+     "topRate": 50.0,
+     "rentaiRate": 83.33,
+     "avoidRate": 100.0,
      "rank": 6
     },
     {
@@ -238,12 +278,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 9,
      "pt": 177.0,
+     "raw": 32.0,
      "firsts": 4,
      "seconds": 3,
      "thirds": 1,
      "fourths": 1,
      "best": 45700,
      "avgRank": 1.89,
+     "topRate": 44.44,
+     "rentaiRate": 77.78,
+     "avoidRate": 88.89,
      "rank": 7
     },
     {
@@ -254,12 +298,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 11,
      "pt": 96.9,
+     "raw": 1.9,
      "firsts": 5,
      "seconds": 1,
      "thirds": 2,
      "fourths": 3,
      "best": 49900,
      "avgRank": 2.27,
+     "topRate": 45.45,
+     "rentaiRate": 54.55,
+     "avoidRate": 72.73,
      "rank": 8
     },
     {
@@ -270,12 +318,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 10,
      "pt": 90.2,
+     "raw": 40.2,
      "firsts": 2,
      "seconds": 5,
      "thirds": 2,
      "fourths": 1,
      "best": 45200,
      "avgRank": 2.2,
+     "topRate": 20.0,
+     "rentaiRate": 70.0,
+     "avoidRate": 90.0,
      "rank": 9
     },
     {
@@ -286,12 +338,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 12,
      "pt": 89.6,
+     "raw": 49.6,
      "firsts": 3,
      "seconds": 4,
      "thirds": 3,
      "fourths": 2,
      "best": 56400,
      "avgRank": 2.33,
+     "topRate": 25.0,
+     "rentaiRate": 58.33,
+     "avoidRate": 83.33,
      "rank": 10
     },
     {
@@ -301,13 +357,17 @@ window.SPL_ARCHIVE_STATS = {
      "teamName": "武装直升机家族",
      "sub": false,
      "games": 12,
-     "pt": 74.7,
+     "pt": 64.7,
+     "raw": 34.7,
      "firsts": 2,
      "seconds": 6,
      "thirds": 3,
      "fourths": 1,
      "best": 44800,
      "avgRank": 2.25,
+     "topRate": 16.67,
+     "rentaiRate": 66.67,
+     "avoidRate": 91.67,
      "rank": 11
     },
     {
@@ -318,12 +378,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 11,
      "pt": 63.7,
+     "raw": 8.7,
      "firsts": 3,
      "seconds": 4,
      "thirds": 2,
      "fourths": 2,
      "best": 56700,
      "avgRank": 2.27,
+     "topRate": 27.27,
+     "rentaiRate": 63.64,
+     "avoidRate": 81.82,
      "rank": 12
     },
     {
@@ -334,12 +398,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 8,
      "pt": 63.0,
+     "raw": 23.0,
      "firsts": 2,
      "seconds": 3,
      "thirds": 2,
      "fourths": 1,
      "best": 44100,
      "avgRank": 2.25,
+     "topRate": 25.0,
+     "rentaiRate": 62.5,
+     "avoidRate": 87.5,
      "rank": 13
     },
     {
@@ -350,12 +418,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 7,
      "pt": 61.9,
+     "raw": 26.9,
      "firsts": 3,
      "seconds": 1,
      "thirds": 0,
      "fourths": 3,
      "best": 60900,
      "avgRank": 2.43,
+     "topRate": 42.86,
+     "rentaiRate": 57.14,
+     "avoidRate": 57.14,
      "rank": 14
     },
     {
@@ -366,12 +438,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 14,
      "pt": 50.1,
+     "raw": 40.1,
      "firsts": 1,
      "seconds": 9,
      "thirds": 3,
      "fourths": 1,
      "best": 39600,
      "avgRank": 2.29,
+     "topRate": 7.14,
+     "rentaiRate": 71.43,
+     "avoidRate": 92.86,
      "rank": 15
     },
     {
@@ -382,12 +458,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 14,
      "pt": 14.8,
+     "raw": 4.8,
      "firsts": 3,
      "seconds": 6,
      "thirds": 1,
      "fourths": 4,
      "best": 48300,
      "avgRank": 2.43,
+     "topRate": 21.43,
+     "rentaiRate": 64.29,
+     "avoidRate": 71.43,
      "rank": 16
     },
     {
@@ -398,12 +478,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 14,
      "pt": -44.9,
+     "raw": -14.9,
      "firsts": 3,
      "seconds": 2,
      "thirds": 7,
      "fourths": 2,
      "best": 56900,
      "avgRank": 2.57,
+     "topRate": 21.43,
+     "rentaiRate": 35.71,
+     "avoidRate": 85.71,
      "rank": 17
     },
     {
@@ -414,12 +498,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 10,
      "pt": -45.2,
+     "raw": 4.8,
      "firsts": 1,
      "seconds": 3,
      "thirds": 5,
      "fourths": 1,
      "best": 40500,
      "avgRank": 2.6,
+     "topRate": 10.0,
+     "rentaiRate": 40.0,
+     "avoidRate": 90.0,
      "rank": 18
     },
     {
@@ -430,12 +518,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 14,
      "pt": -76.9,
+     "raw": -26.9,
      "firsts": 3,
      "seconds": 3,
      "thirds": 4,
      "fourths": 4,
      "best": 55100,
      "avgRank": 2.64,
+     "topRate": 21.43,
+     "rentaiRate": 42.86,
+     "avoidRate": 71.43,
      "rank": 19
     },
     {
@@ -446,12 +538,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 12,
      "pt": -84.4,
+     "raw": -4.4,
      "firsts": 2,
      "seconds": 3,
      "thirds": 3,
      "fourths": 4,
      "best": 45600,
      "avgRank": 2.75,
+     "topRate": 16.67,
+     "rentaiRate": 41.67,
+     "avoidRate": 66.67,
      "rank": 20
     },
     {
@@ -462,12 +558,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -88.4,
+     "raw": -18.4,
      "firsts": 0,
      "seconds": 3,
      "thirds": 1,
      "fourths": 2,
      "best": 30900,
      "avgRank": 2.83,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 66.67,
      "rank": 21
     },
     {
@@ -478,12 +578,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 8,
      "pt": -119.8,
+     "raw": -39.8,
      "firsts": 0,
      "seconds": 4,
      "thirds": 2,
      "fourths": 2,
      "best": 45300,
      "avgRank": 2.75,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 75.0,
      "rank": 22
     },
     {
@@ -494,12 +598,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 7,
      "pt": -123.1,
+     "raw": -58.1,
      "firsts": 1,
      "seconds": 2,
      "thirds": 1,
      "fourths": 3,
      "best": 39800,
      "avgRank": 2.86,
+     "topRate": 14.29,
+     "rentaiRate": 42.86,
+     "avoidRate": 57.14,
      "rank": 23
     },
     {
@@ -510,12 +618,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 10,
      "pt": -127.0,
+     "raw": -37.0,
      "firsts": 1,
      "seconds": 3,
      "thirds": 3,
      "fourths": 3,
      "best": 56300,
      "avgRank": 2.8,
+     "topRate": 10.0,
+     "rentaiRate": 40.0,
+     "avoidRate": 70.0,
      "rank": 24
     },
     {
@@ -526,12 +638,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -136.9,
+     "raw": -46.9,
      "firsts": 0,
      "seconds": 2,
      "thirds": 2,
      "fourths": 2,
      "best": 29600,
      "avgRank": 3.0,
+     "topRate": 0.0,
+     "rentaiRate": 33.33,
+     "avoidRate": 66.67,
      "rank": 25
     },
     {
@@ -542,12 +658,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -144.9,
+     "raw": -54.9,
      "firsts": 1,
      "seconds": 1,
      "thirds": 0,
      "fourths": 4,
      "best": 40500,
      "avgRank": 3.17,
+     "topRate": 16.67,
+     "rentaiRate": 33.33,
+     "avoidRate": 33.33,
      "rank": 26
     },
     {
@@ -558,12 +678,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -152.2,
+     "raw": -82.2,
      "firsts": 1,
      "seconds": 1,
      "thirds": 1,
      "fourths": 3,
      "best": 38100,
      "avgRank": 3.0,
+     "topRate": 16.67,
+     "rentaiRate": 33.33,
+     "avoidRate": 50.0,
      "rank": 27
     },
     {
@@ -574,12 +698,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 12,
      "pt": -198.8,
+     "raw": -58.8,
      "firsts": 2,
      "seconds": 0,
      "thirds": 6,
      "fourths": 4,
      "best": 57700,
      "avgRank": 3.0,
+     "topRate": 16.67,
+     "rentaiRate": 16.67,
+     "avoidRate": 66.67,
      "rank": 28
     },
     {
@@ -590,12 +718,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 10,
      "pt": -254.8,
+     "raw": -104.8,
      "firsts": 1,
      "seconds": 1,
      "thirds": 4,
      "fourths": 4,
      "best": 56000,
      "avgRank": 3.1,
+     "topRate": 10.0,
+     "rentaiRate": 20.0,
+     "avoidRate": 60.0,
      "rank": 29
     },
     {
@@ -606,12 +738,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 14,
      "pt": -321.5,
+     "raw": -111.5,
      "firsts": 2,
      "seconds": 0,
      "thirds": 6,
      "fourths": 6,
      "best": 41000,
      "avgRank": 3.14,
+     "topRate": 14.29,
+     "rentaiRate": 14.29,
+     "avoidRate": 57.14,
      "rank": 30
     },
     {
@@ -621,13 +757,17 @@ window.SPL_ARCHIVE_STATS = {
      "teamName": "特级保护动物会",
      "sub": false,
      "games": 7,
-     "pt": -341.2,
+     "pt": -331.2,
+     "raw": -136.2,
      "firsts": 0,
-     "seconds": 0,
-     "thirds": 2,
+     "seconds": 1,
+     "thirds": 1,
      "fourths": 5,
      "best": 23600,
-     "avgRank": 3.71,
+     "avgRank": 3.57,
+     "topRate": 0.0,
+     "rentaiRate": 14.29,
+     "avoidRate": 28.57,
      "rank": 31
     },
     {
@@ -638,12 +778,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 14,
      "pt": -460.1,
+     "raw": -150.1,
      "firsts": 1,
      "seconds": 0,
      "thirds": 5,
      "fourths": 8,
      "best": 51200,
      "avgRank": 3.43,
+     "topRate": 7.14,
+     "rentaiRate": 7.14,
+     "avoidRate": 42.86,
      "rank": 32
     }
    ]
@@ -662,7 +806,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 1,
      "ptRaw": 114.1,
      "totalRaw": 160.6,
-     "total": 160.6
+     "total": 160.6,
+     "gap": null,
+     "cutGap": 133.7
     },
     {
      "team": "t1",
@@ -676,7 +822,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 2,
      "ptRaw": 13.5,
      "totalRaw": 159.5,
-     "total": 159.5
+     "total": 159.5,
+     "gap": 1.1,
+     "cutGap": 132.6
     },
     {
      "team": "t3",
@@ -690,7 +838,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 3,
      "ptRaw": 13.2,
      "totalRaw": 82.75,
-     "total": 82.8
+     "total": 82.8,
+     "gap": 76.7,
+     "cutGap": 55.9
     },
     {
      "team": "t6",
@@ -703,8 +853,10 @@ window.SPL_ARCHIVE_STATS = {
      "fourth": 5,
      "rank": 4,
      "ptRaw": 76.8,
-     "totalRaw": 61.05,
-     "total": 61.0
+     "totalRaw": 66.05,
+     "total": 66.0,
+     "gap": 16.8,
+     "cutGap": 39.1
     },
     {
      "team": "t2",
@@ -718,7 +870,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 5,
      "ptRaw": -76.9,
      "totalRaw": 26.9,
-     "total": 26.9
+     "total": 26.9,
+     "gap": 39.1,
+     "cutGap": -39.1
     },
     {
      "team": "t5",
@@ -732,7 +886,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 6,
      "ptRaw": -140.7,
      "totalRaw": -98.7,
-     "total": -98.7
+     "total": -98.7,
+     "gap": 125.6,
+     "cutGap": -164.7
     }
    ],
    "players": [
@@ -744,12 +900,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": 207.0,
+     "raw": 57.0,
      "firsts": 3,
      "seconds": 3,
      "thirds": 0,
      "fourths": 0,
      "best": 41900,
      "avgRank": 1.5,
+     "topRate": 50.0,
+     "rentaiRate": 100.0,
+     "avoidRate": 100.0,
      "rank": 1
     },
     {
@@ -760,12 +920,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": 180.1,
+     "raw": 50.1,
      "firsts": 3,
      "seconds": 2,
      "thirds": 1,
      "fourths": 0,
      "best": 54400,
      "avgRank": 1.67,
+     "topRate": 50.0,
+     "rentaiRate": 83.33,
+     "avoidRate": 100.0,
      "rank": 2
     },
     {
@@ -776,12 +940,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 62.5,
+     "raw": 32.5,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 0,
      "best": 58700,
      "avgRank": 2.0,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 3
     },
     {
@@ -792,12 +960,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": 61.1,
+     "raw": 11.1,
      "firsts": 2,
      "seconds": 1,
      "thirds": 3,
      "fourths": 0,
      "best": 42900,
      "avgRank": 2.17,
+     "topRate": 33.33,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 4
     },
     {
@@ -808,12 +980,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": 57.7,
+     "raw": 27.7,
      "firsts": 3,
      "seconds": 0,
      "thirds": 0,
      "fourths": 3,
      "best": 48400,
      "avgRank": 2.5,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 50.0,
      "rank": 5
     },
     {
@@ -824,12 +1000,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": 54.2,
+     "raw": 14.2,
      "firsts": 2,
      "seconds": 0,
      "thirds": 1,
      "fourths": 1,
      "best": 44200,
      "avgRank": 2.25,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 75.0,
      "rank": 6
     },
     {
@@ -840,12 +1020,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 22.8,
+     "raw": 12.8,
      "firsts": 0,
      "seconds": 2,
      "thirds": 0,
      "fourths": 0,
      "best": 38600,
      "avgRank": 2.0,
+     "topRate": 0.0,
+     "rentaiRate": 100.0,
+     "avoidRate": 100.0,
      "rank": 7
     },
     {
@@ -856,12 +1040,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": 15.5,
+     "raw": 25.5,
      "firsts": 1,
      "seconds": 2,
      "thirds": 2,
      "fourths": 1,
      "best": 67100,
      "avgRank": 2.5,
+     "topRate": 16.67,
+     "rentaiRate": 50.0,
+     "avoidRate": 83.33,
      "rank": 8
     },
     {
@@ -872,12 +1060,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 9.1,
+     "raw": -0.9,
      "firsts": 1,
      "seconds": 0,
      "thirds": 0,
      "fourths": 1,
      "best": 43000,
      "avgRank": 2.5,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 50.0,
      "rank": 9
     },
     {
@@ -888,12 +1080,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 4.5,
+     "raw": -5.5,
      "firsts": 1,
      "seconds": 0,
      "thirds": 0,
      "fourths": 1,
      "best": 39300,
      "avgRank": 2.5,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 50.0,
      "rank": 10
     },
     {
@@ -904,12 +1100,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -0.7,
+     "raw": -10.7,
      "firsts": 1,
      "seconds": 2,
      "thirds": 3,
      "fourths": 0,
      "best": 36300,
      "avgRank": 2.33,
+     "topRate": 16.67,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 11
     },
     {
@@ -920,12 +1120,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -3.3,
+     "raw": 6.7,
      "firsts": 0,
      "seconds": 1,
      "thirds": 1,
      "fourths": 0,
      "best": 32300,
      "avgRank": 2.5,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 12
     },
     {
@@ -936,12 +1140,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -6.6,
+     "raw": -6.6,
      "firsts": 1,
      "seconds": 1,
      "thirds": 1,
      "fourths": 1,
      "best": 41800,
      "avgRank": 2.5,
+     "topRate": 25.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 75.0,
      "rank": 13
     },
     {
@@ -952,12 +1160,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -15.5,
+     "raw": -15.5,
      "firsts": 1,
      "seconds": 1,
      "thirds": 1,
      "fourths": 1,
      "best": 33800,
      "avgRank": 2.5,
+     "topRate": 25.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 75.0,
      "rank": 14
     },
     {
@@ -968,12 +1180,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -19.9,
+     "raw": -9.9,
      "firsts": 0,
      "seconds": 1,
      "thirds": 1,
      "fourths": 0,
      "best": 21400,
      "avgRank": 2.5,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 15
     },
     {
@@ -984,12 +1200,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -20.9,
+     "raw": -0.9,
      "firsts": 0,
      "seconds": 2,
      "thirds": 2,
      "fourths": 0,
      "best": 32700,
      "avgRank": 2.5,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 16
     },
     {
@@ -1000,12 +1220,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -42.2,
+     "raw": -52.2,
      "firsts": 2,
      "seconds": 1,
      "thirds": 1,
      "fourths": 2,
      "best": 46200,
      "avgRank": 2.5,
+     "topRate": 33.33,
+     "rentaiRate": 50.0,
+     "avoidRate": 66.67,
      "rank": 17
     },
     {
@@ -1016,12 +1240,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -50.4,
+     "raw": -10.4,
      "firsts": 0,
      "seconds": 1,
      "thirds": 3,
      "fourths": 0,
      "best": 30800,
      "avgRank": 2.75,
+     "topRate": 0.0,
+     "rentaiRate": 25.0,
+     "avoidRate": 100.0,
      "rank": 18
     },
     {
@@ -1032,12 +1260,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -58.5,
+     "raw": -8.5,
      "firsts": 1,
      "seconds": 1,
      "thirds": 2,
      "fourths": 2,
      "best": 41100,
      "avgRank": 2.83,
+     "topRate": 16.67,
+     "rentaiRate": 33.33,
+     "avoidRate": 66.67,
      "rank": 19
     },
     {
@@ -1048,12 +1280,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -78.2,
+     "raw": -28.2,
      "firsts": 0,
      "seconds": 0,
      "thirds": 1,
      "fourths": 1,
      "best": 10900,
      "avgRank": 3.5,
+     "topRate": 0.0,
+     "rentaiRate": 0.0,
+     "avoidRate": 50.0,
      "rank": 20
     },
     {
@@ -1064,12 +1300,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -85.8,
+     "raw": -25.8,
      "firsts": 0,
      "seconds": 2,
      "thirds": 0,
      "fourths": 2,
      "best": 39000,
      "avgRank": 3.0,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 50.0,
      "rank": 21
     },
     {
@@ -1080,12 +1320,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -92.5,
+     "raw": -22.5,
      "firsts": 0,
      "seconds": 0,
      "thirds": 0,
      "fourths": 2,
      "best": 14300,
      "avgRank": 4.0,
+     "topRate": 0.0,
+     "rentaiRate": 0.0,
+     "avoidRate": 0.0,
      "rank": 22
     },
     {
@@ -1096,12 +1340,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 6,
      "pt": -95.7,
+     "raw": -5.7,
      "firsts": 1,
      "seconds": 1,
      "thirds": 0,
      "fourths": 4,
      "best": 74700,
      "avgRank": 3.17,
+     "topRate": 16.67,
+     "rentaiRate": 33.33,
+     "avoidRate": 33.33,
      "rank": 23
     },
     {
@@ -1112,12 +1360,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -104.3,
+     "raw": -34.3,
      "firsts": 0,
      "seconds": 0,
      "thirds": 0,
      "fourths": 2,
      "best": 9300,
      "avgRank": 4.0,
+     "topRate": 0.0,
+     "rentaiRate": 0.0,
+     "avoidRate": 0.0,
      "rank": 24
     }
    ]
@@ -1136,7 +1388,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 1,
      "ptRaw": 90.0,
      "totalRaw": 169.75,
-     "total": 169.8
+     "total": 169.8,
+     "gap": null,
+     "cutGap": null
     },
     {
      "team": "t6",
@@ -1149,8 +1403,10 @@ window.SPL_ARCHIVE_STATS = {
      "fourth": 3,
      "rank": 2,
      "ptRaw": 96.5,
-     "totalRaw": 127.025,
-     "total": 127.0
+     "totalRaw": 129.525,
+     "total": 129.5,
+     "gap": 40.3,
+     "cutGap": null
     },
     {
      "team": "t3",
@@ -1164,7 +1420,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 3,
      "ptRaw": 18.8,
      "totalRaw": 60.175,
-     "total": 60.2
+     "total": 60.2,
+     "gap": 69.3,
+     "cutGap": null
     },
     {
      "team": "t4",
@@ -1178,7 +1436,9 @@ window.SPL_ARCHIVE_STATS = {
      "rank": 4,
      "ptRaw": -205.3,
      "totalRaw": -125.0,
-     "total": -125.0
+     "total": -125.0,
+     "gap": 185.2,
+     "cutGap": null
     }
    ],
    "players": [
@@ -1190,12 +1450,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 3,
      "pt": 113.8,
+     "raw": 58.8,
      "firsts": 1,
      "seconds": 2,
      "thirds": 0,
      "fourths": 0,
      "best": 51100,
      "avgRank": 1.67,
+     "topRate": 33.33,
+     "rentaiRate": 100.0,
+     "avoidRate": 100.0,
      "rank": 1
     },
     {
@@ -1206,12 +1470,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 98.4,
+     "raw": 48.4,
      "firsts": 1,
      "seconds": 1,
      "thirds": 0,
      "fourths": 0,
      "best": 54300,
      "avgRank": 1.5,
+     "topRate": 50.0,
+     "rentaiRate": 100.0,
+     "avoidRate": 100.0,
      "rank": 2
     },
     {
@@ -1222,12 +1490,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": 81.5,
+     "raw": 21.5,
      "firsts": 2,
      "seconds": 1,
      "thirds": 0,
      "fourths": 1,
      "best": 41700,
      "avgRank": 2.0,
+     "topRate": 50.0,
+     "rentaiRate": 75.0,
+     "avoidRate": 75.0,
      "rank": 3
     },
     {
@@ -1238,12 +1510,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 59.7,
+     "raw": 29.7,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 0,
      "best": 54900,
      "avgRank": 2.0,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 4
     },
     {
@@ -1254,12 +1530,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": 46.7,
+     "raw": 16.7,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 0,
      "best": 47700,
      "avgRank": 2.0,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 5
     },
     {
@@ -1270,12 +1550,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": true,
      "games": 2,
      "pt": 35.3,
+     "raw": 5.3,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 0,
      "best": 47800,
      "avgRank": 2.0,
+     "topRate": 50.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 6
     },
     {
@@ -1286,12 +1570,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": 29.1,
+     "raw": 9.1,
      "firsts": 1,
      "seconds": 1,
      "thirds": 2,
      "fourths": 0,
      "best": 40900,
      "avgRank": 2.25,
+     "topRate": 25.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 7
     },
     {
@@ -1302,12 +1590,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": 17.7,
+     "raw": -2.3,
      "firsts": 1,
      "seconds": 2,
      "thirds": 0,
      "fourths": 1,
      "best": 35600,
      "avgRank": 2.25,
+     "topRate": 25.0,
+     "rentaiRate": 75.0,
+     "avoidRate": 75.0,
      "rank": 8
     },
     {
@@ -1318,12 +1610,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 3,
      "pt": 10.7,
+     "raw": 15.7,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 1,
      "best": 54800,
      "avgRank": 2.67,
+     "topRate": 33.33,
+     "rentaiRate": 33.33,
+     "avoidRate": 66.67,
      "rank": 9
     },
     {
@@ -1334,12 +1630,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 3,
      "pt": -2.2,
+     "raw": 2.8,
      "firsts": 0,
      "seconds": 2,
      "thirds": 1,
      "fourths": 0,
      "best": 31000,
      "avgRank": 2.33,
+     "topRate": 0.0,
+     "rentaiRate": 66.67,
+     "avoidRate": 100.0,
      "rank": 10
     },
     {
@@ -1350,12 +1650,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 3,
      "pt": -10.9,
+     "raw": -5.9,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 1,
      "best": 40300,
      "avgRank": 2.67,
+     "topRate": 33.33,
+     "rentaiRate": 33.33,
+     "avoidRate": 66.67,
      "rank": 11
     },
     {
@@ -1366,12 +1670,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -16.9,
+     "raw": 3.1,
      "firsts": 0,
      "seconds": 2,
      "thirds": 2,
      "fourths": 0,
      "best": 41300,
      "avgRank": 2.5,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 12
     },
     {
@@ -1382,12 +1690,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -20.4,
+     "raw": -10.4,
      "firsts": 0,
      "seconds": 1,
      "thirds": 1,
      "fourths": 0,
      "best": 29800,
      "avgRank": 2.5,
+     "topRate": 0.0,
+     "rentaiRate": 50.0,
+     "avoidRate": 100.0,
      "rank": 13
     },
     {
@@ -1398,12 +1710,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 4,
      "pt": -89.4,
+     "raw": -49.4,
      "firsts": 1,
      "seconds": 0,
      "thirds": 1,
      "fourths": 2,
      "best": 42000,
      "avgRank": 3.0,
+     "topRate": 25.0,
+     "rentaiRate": 25.0,
+     "avoidRate": 50.0,
      "rank": 14
     },
     {
@@ -1414,12 +1730,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -101.4,
+     "raw": -31.4,
      "firsts": 0,
      "seconds": 0,
      "thirds": 0,
      "fourths": 2,
      "best": 10700,
      "avgRank": 4.0,
+     "topRate": 0.0,
+     "rentaiRate": 0.0,
+     "avoidRate": 0.0,
      "rank": 15
     },
     {
@@ -1430,12 +1750,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -113.2,
+     "raw": -43.2,
      "firsts": 0,
      "seconds": 0,
      "thirds": 0,
      "fourths": 2,
      "best": 5500,
      "avgRank": 4.0,
+     "topRate": 0.0,
+     "rentaiRate": 0.0,
+     "avoidRate": 0.0,
      "rank": 16
     },
     {
@@ -1446,12 +1770,16 @@ window.SPL_ARCHIVE_STATS = {
      "sub": false,
      "games": 2,
      "pt": -138.5,
+     "raw": -68.5,
      "firsts": 0,
      "seconds": 0,
      "thirds": 0,
      "fourths": 2,
      "best": -5300,
      "avgRank": 4.0,
+     "topRate": 0.0,
+     "rentaiRate": 0.0,
+     "avoidRate": 0.0,
      "rank": 17
     }
    ]
