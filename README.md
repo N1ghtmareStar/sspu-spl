@@ -104,7 +104,7 @@ python tools/import_archive_csv.py "C:\path\to\牌谱记录.csv"
 
 脚本按雀魂 ID 将账号映射到上届 32 人名单；`松饼咖啡` 是决赛中特级保护动物会的替补，脚本将其 2 局计入 t6。CSV 里另有 2 局 2025-12-21 的表演赛，保留在档案中但不计入正式排名。上届团队总分与选手排名以赛事文档的官方口径为准；120 个正赛半庄的逐局牌谱用于明细、复算与展示。如果重新导出 CSV，重新运行脚本即可。
 
-> 逐局记录与旧赛事文档存在一处 **10 PT** 的归属差（青里纱 / 居云 的一局记在特级还是武装）：CSV 逐局求和时特级常规赛为 −31.5、武装为 −384.3；官方文档为 −21.5 / −394.3。`archive.html` 与 `archive-team.html` 采用官方总分，并在 `tools/import_archive_csv.py` 中用 `OFFICIAL_REGULAR_PLAYER_FIX` 记录这处修正；`records.html` 只展示逐局原始记录，不重新计算总分。
+> 逐局记录与旧赛事文档存在一处 **10 PT** 的归属差（青里纱 / 居云 的一局）：雀魂后台在同分时默认按座次决定顺位，而 SPL 规则按同分顺位马点处理，所以导出的逐局 PT 与官方排列不同。CSV 逐局求和时特级常规赛为 −31.5、武装为 −384.3；官方文档为 −21.5 / −394.3。`archive.html` 与 `archive-team.html` 采用官方总分，并在 `tools/import_archive_csv.py` 中用 `OFFICIAL_REGULAR_PLAYER_FIX` 记录这处校正；`records.html` 只展示逐局原始记录，不重新计算总分。
 
 ## 管理员入口
 

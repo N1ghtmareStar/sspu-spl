@@ -1077,7 +1077,7 @@
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>PLAYERS / 选手</small>逐半庄选手数据</h2><span class="kicker">120 OFFICIAL HALVES</span></div>
-      <p class="archive-source">按 120 个正赛半庄的官方统计口径。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。</p>
+      <p class="archive-source">按 120 个正赛半庄的官方统计口径。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。青里纱 / 居云有一局同分，雀魂后台按座次、SPL 按同分顺位马点处理，榜单以官方数据为准（相差 10 PT）。</p>
       <div class="archive-player-tabs">${stageMeta.map((s, i) => `<button type="button" class="archive-player-tab ${i === 0 ? 'is-active' : ''}" data-archive-player-tab="${s.key}">${s.label}<span>${s.sub}</span></button>`).join('')}</div>
       ${stageMeta.map(s => playerTable(s.key)).join('')}
       <div class="btn-row" style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="records.html">${icon('list')}查看 120 局逐局牌谱</a></div>
@@ -1282,7 +1282,7 @@
         <div class="record-kpi"><small>SEMIFINAL / 半决赛</small><b>${G.stageCounts.semifinal}</b><span>6 队 · 每队 16 半庄</span></div>
         <div class="record-kpi"><small>FINAL / 决赛</small><b>${G.stageCounts.final}</b><span>4 队 · 每队 12 半庄</span></div>
       </div>
-      <p class="record-source">来源：${e(G.source)} · 共 ${G.games.length} 局（${G.officialGames} 局正赛 + ${G.extraGames} 局表演赛）。表演赛为 2025-12-21 的两局，不计入正赛与排名。决赛中松饼咖啡作为特级保护动物会替补出场 2 局，其点数已按队伍计入档案总分。</p>
+      <p class="record-source">来源：${e(G.source)} · 共 ${G.games.length} 局（${G.officialGames} 局正赛 + ${G.extraGames} 局表演赛）。表演赛为 2025-12-21 的两局，不计入正赛与排名。决赛中松饼咖啡作为特级保护动物会替补出场 2 局，其点数已按队伍计入档案总分。雀魂后台在同分时按座次排顺位，SPL 则按同分顺位马点处理；本页保留原始导出，档案榜单采用官方校正后的总分。</p>
     </div></div>
 
     <div class="page-section"><div class="container wide">

@@ -21,11 +21,11 @@ from pathlib import Path
 DEFAULT_CSV = r"C:\Users\疯狂窝瓜\Downloads\牌谱记录-赛事460732-第一届SSPU SP.League.csv"
 OUT = Path(__file__).resolve().parent.parent / "data" / "archive-games.js"
 
-# The CSV export and the official first-season workbook differ by 10 PT in
-# one regular-season game: 青里纱 has one extra second place and one fewer
-# third, while 居云 loses the corresponding 10 PT.  Keep the workbook's
-# official regular-season totals in the archive; records.html still shows
-# the raw replay rows exactly as exported.
+# The CSV export ranks same-score players by seat order, while SPL applies
+# its same-score uma/tie-break rule.  In one regular-season game this changes
+# the official distribution for 青里纱 / 居云 by 10 PT.  Keep the workbook's
+# official totals in the archive; records.html still shows the raw replay
+# rows exactly as exported by Mahjong Soul.
 OFFICIAL_REGULAR_PLAYER_FIX = {
     "青里纱": {"pt": 10.0, "seconds": 1, "thirds": -1, "avgRank": 3.57},
     "居云": {"pt": -10.0},
