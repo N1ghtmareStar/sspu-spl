@@ -1375,3 +1375,20 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
   .team-card{min-height:170px;}
   .hero-title{font-size:43px;}
 }
+/* League mark strips */
+.brand-band{display:flex;align-items:center;gap:20px;padding:16px 22px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(216,176,95,.06),rgba(255,255,255,.015) 55%,transparent);margin:0 0 2px}
+.brand-band img{width:92px;height:92px;flex:0 0 92px;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:5px;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.brand-band .bb-copy{min-width:0;flex:1}
+.brand-band .bb-copy span{display:block;font-family:var(--font-en);font-size:8px;letter-spacing:.18em;color:var(--gold);margin-bottom:4px}
+.brand-band .bb-copy b{display:block;font-family:var(--font-serif);font-size:18px;line-height:1.3;color:var(--ink);margin-bottom:3px}
+.brand-band .bb-copy p{margin:0;font-size:11px;line-height:1.7;color:var(--muted)}
+.brand-band .bb-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-en);font-size:9px;letter-spacing:.12em;color:var(--gold);border-bottom:1px solid rgba(216,176,95,.45);padding-bottom:3px;white-space:nowrap}
+.brand-band .bb-link:hover{color:var(--ink);border-color:var(--ink)}
+.brand-band .bb-link svg{width:12px;height:12px}
+@media(max-width:680px){
+  .brand-band{flex-wrap:wrap;gap:13px;padding:14px}
+  .brand-band img{width:64px;height:64px;flex-basis:64px;border-radius:10px;padding:4px}
+  .brand-band .bb-copy b{font-size:15px}
+  .brand-band .bb-copy p{font-size:10px;line-height:1.65}
+  .brand-band .bb-link{width:100%;justify-content:flex-start;font-size:8.5px;padding-top:2px}
+}

@@ -6,6 +6,7 @@ include = [
     'index.html', 'schedule.html', 'standings.html', 'data.html', 'teams.html',
     'team.html', 'handbook.html', 'archive.html', 'archive-team.html', 'records.html', 'admin.html',
     'README.md', 'start.bat', 'robots.txt', '.nojekyll',
+    '第二届SP.League赛事细则.docx',
     'tools/build_data.py', 'tools/import_archive_csv.py',
 ]
 for folder in ('assets', 'data'):

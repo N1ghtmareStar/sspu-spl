@@ -1079,6 +1079,18 @@
       meta: `<span class="chip">2025-26 SEASON</span><span class="chip">120 正赛半庄</span><span class="chip">首届冠军 · 唐诗麻将</span>`
     })}
 
+    <div class="page-section" style="padding-top:0"><div class="container wide">
+      <div class="brand-band reveal">
+        <img src="assets/archive/league-mark-2025-26.png" alt="第一届 SSPU SP.League 赛事图标"/>
+        <div class="bb-copy">
+          <span>FIRST EDITION / OFFICIAL LEAGUE MARK</span>
+          <b>第一届赛事图标</b>
+          <p>2025–26 赛季使用的 SP.League 赛事标识，随第一届档案一并保存。</p>
+        </div>
+        <a class="bb-link" href="records.html">查看 120 局牌谱 →</a>
+      </div>
+    </div></div>
+
     <div class="page-section"><div class="container wide">
       <div class="archive-champion reveal" style="--tc:${e(champ ? champ.color : '#D9B05F')}">
         <img src="${e(champ ? champ.logo : 'assets/teams/t1.svg')}" alt=""/>
