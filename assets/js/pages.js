@@ -980,6 +980,31 @@
         award: finalAwards.get(r.team) || ''
       };
     }) : A.final;
+    const prepareTeamRows = (rows, cut, gamesTotal) => {
+      rows.forEach(r => {
+        r._total = Number(r.total != null ? r.total : r.pt) || 0;
+        r.gamesTotal = gamesTotal;
+      });
+      rows.forEach((r, i) => {
+        r.gap = i === 0 ? null : rows[i - 1]._total - r._total;
+        r.cutGap = cut ? r._total - rows[cut - 1]._total : null;
+      });
+      return rows;
+    };
+    prepareTeamRows(semiRows, 4, 16);
+    prepareTeamRows(finalRows, 0, 12);
+    const teamStatCols = withAward => [
+      { value: r => `<b class="${r._total > 0 ? 'pos' : r._total < 0 ? 'neg' : ''}">${one(r._total)}</b>`, cls: 'archive-strong' },
+      { value: r => `${r.games}/${r.gamesTotal}` },
+      { value: r => r.first },
+      { value: r => r.second },
+      { value: r => r.third },
+      { value: r => r.fourth },
+      { value: r => r.gap == null ? '/' : one(r.gap) },
+      { value: r => r.cutGap == null ? '—' : `<span class="${r.cutGap < 0 ? 'neg' : ''}">${one(r.cutGap)}</span>` },
+      ...(withAward ? [{ value: r => `<span class="archive-award ${r.rank === 1 ? 'is-champion' : ''}">${e(r.award)}</span>` }] : [])
+    ];
+    const teamStatHead = withAward => `<thead><tr><th>顺位</th><th>队伍</th><th>总积分</th><th>对局数</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>积分差</th><th>晋级线差</th>${withAward ? '<th>结果</th>' : ''}</tr></thead>`;
     const stageMeta = [
       { key: 'regular', label: '常规赛', sub: '84 HALVES' },
       { key: 'semifinal', label: '半决赛', sub: '24 HALVES' },
@@ -1019,17 +1044,8 @@
         }).join('')}</div>
       </div>`;
     };
-    const finalCols = [
-      { value: r => SPL.fmtPt(r.regular) },
-      { value: r => SPL.fmtPt(r.semi) },
-      { value: (r) => `<b class="${r.final > 0 ? 'pos' : r.final < 0 ? 'neg' : ''}">${SPL.fmtPt(r.final)}</b>`, cls: 'archive-strong' },
-      { value: r => `<span class="archive-award ${r.rank === 1 ? 'is-champion' : ''}">${e(r.award)}</span>` }
-    ];
-    const semiCols = [
-      { value: r => SPL.fmtPt(r.regular) },
-      { value: r => `<b class="${r.semi > 0 ? 'pos' : r.semi < 0 ? 'neg' : ''}">${SPL.fmtPt(r.semi)}</b>`, cls: 'archive-strong' },
-      { value: r => `<span class="archive-award ${r.award === '决赛' ? 'is-finalist' : ''}">${e(r.award)}</span>` }
-    ];
+    const finalCols = teamStatCols(true);
+    const semiCols = teamStatCols(true);
     const regularCols = [
       { value: r => `<b class="${(r.total != null ? r.total : r.pt) > 0 ? 'pos' : (r.total != null ? r.total : r.pt) < 0 ? 'neg' : ''}">${one(r.total != null ? r.total : r.pt)}</b>`, cls: 'archive-strong' },
       { value: r => `${r.games}/42` },
@@ -1048,7 +1064,7 @@
         return `<a class="archive-card" href="archive-team.html?id=${encodeURIComponent(t.id)}" style="--tc:${e(t.color)}">
           <span class="ac-rank">${String(r.rank).padStart(2, '0')}</span>
           <img src="${e(t.logo)}" alt=""/>
-          <span class="ac-team"><b>${e(t.name)}</b><small>${e(sub(r))}</small></span>
+          <span class="ac-team"><b>${e(t.name)}</b><small>${e(sub(r))}</small><small class="ac-meta">${r.games}/${r.gamesTotal || 42} 半庄 · ${r.first} 一位 / ${r.fourth} 四位</small><small class="ac-meta">积分差 ${r.gap == null ? '/' : one(r.gap)} · 晋级线 ${r.cutGap == null ? '—' : one(r.cutGap)}</small></span>
           <span class="ac-pt ${pt > 0 ? 'pos' : pt < 0 ? 'neg' : ''}">${SPL.fmtPt(pt)}</span>
         </a>`;
       }).join('')}
@@ -1089,16 +1105,16 @@
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>FINAL / 决赛</small>最终四强</h2><span class="kicker">FINAL STANDINGS</span></div>
-      <div class="archive-table-wrap"><table class="archive-table">
-        <thead><tr><th>#</th><th>队伍</th><th>常规赛</th><th>半决赛</th><th>决赛</th><th>结果</th></tr></thead>
+      <div class="archive-table-wrap"><table class="archive-table archive-team-stats">
+        ${teamStatHead(true)}
         <tbody>${finalRows.map(r => archiveTeamRow(r, finalCols, team)).join('')}</tbody>
       </table></div>${archiveCards(finalRows, 'final', r => r.award)}
     </div></div>
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>SEMIFINAL / 半决赛</small>六强</h2><span class="kicker">SEMIFINAL STANDINGS</span></div>
-      <div class="archive-table-wrap"><table class="archive-table">
-        <thead><tr><th>#</th><th>队伍</th><th>常规赛</th><th>半决赛</th><th>结果</th></tr></thead>
+      <div class="archive-table-wrap"><table class="archive-table archive-team-stats">
+        ${teamStatHead(true)}
         <tbody>${semiRows.map(r => archiveTeamRow(r, semiCols, team)).join('')}</tbody>
       </table></div>${archiveCards(semiRows, 'semi', r => r.award)}
     </div></div>

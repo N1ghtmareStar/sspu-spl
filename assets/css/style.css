@@ -1028,6 +1028,18 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
 .archive-table.archive-regular th:nth-child(8){width:52px;}
 .archive-table.archive-regular th:nth-child(9){width:78px;}
 .archive-table.archive-regular th:nth-child(10){width:88px;}
+.archive-table.archive-team-stats{min-width:1000px;table-layout:auto;}
+.archive-table.archive-team-stats th:nth-child(1){width:52px;}
+.archive-table.archive-team-stats th:nth-child(2){width:220px;}
+.archive-table.archive-team-stats th:nth-child(3){width:78px;}
+.archive-table.archive-team-stats th:nth-child(4){width:72px;}
+.archive-table.archive-team-stats th:nth-child(5),
+.archive-table.archive-team-stats th:nth-child(6),
+.archive-table.archive-team-stats th:nth-child(7),
+.archive-table.archive-team-stats th:nth-child(8){width:48px;}
+.archive-table.archive-team-stats th:nth-child(9){width:78px;}
+.archive-table.archive-team-stats th:nth-child(10){width:88px;}
+.archive-table.archive-team-stats th:nth-child(11){width:80px;}
 .archive-rank{font-family:var(--font-display);font-size:14px;color:var(--dim);}
 .archive-rank.is-first{color:var(--gold);}
 .archive-team{display:flex;align-items:center;gap:10px;min-width:0;}
