@@ -960,6 +960,12 @@
     const champ = team(A.champion);
     const championRoster = (A.championRoster || []).join(' · ') || (champ ? champ.players.map(p => p.name).join(' · ') : '');
     const S = window.SPL_ARCHIVE_STATS || null;
+    const ADV = window.SPL_ARCHIVE_ADVANCED || null;
+    const advById = new Map((ADV && ADV.players ? ADV.players : []).map(p => [Number(p.playerId), p]));
+    const advRate = (r, key) => {
+      const a = advById.get(Number(r.playerId));
+      return a && Number.isFinite(Number(a[key])) ? `${Number(a[key]).toFixed(1)}%` : '—';
+    };
     const regByTeam = S ? Object.fromEntries(S.stages.regular.teams.map(r => [r.team, r])) : {};
     const finalAwards = new Map((A.final || []).map(r => [r.team, r.award]));
     const semiAwards = new Map((A.semi || []).map(r => [r.team, r.award]));
@@ -1015,9 +1021,10 @@
       const rows = S && S.stages[stage] ? S.stages[stage].players : [];
       const one = n => (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
       const pct = n => `${(Number(n) || 0).toFixed(2)}%`;
+      const rate = (r, key) => stage === 'regular' ? advRate(r, key) : '—';
       return `<div class="archive-player-panel" data-archive-player-panel="${stage}" ${stage === 'regular' ? '' : 'hidden'}>
         <div class="archive-table-wrap"><table class="archive-table archive-player-table">
-          <thead><tr><th>顺位</th><th>所属队伍</th><th>选手名</th><th>总积分</th><th>素点</th><th>对局数</th><th>平均顺位</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>Top率</th><th>连对率</th><th>避四率</th><th>最高得点</th></tr></thead>
+          <thead><tr><th>顺位</th><th>所属队伍</th><th>选手名</th><th>总积分</th><th>素点</th><th>对局数</th><th>平均顺位</th><th>1位</th><th>2位</th><th>3位</th><th>4位</th><th>Top率</th><th>和牌率</th><th>放铳率</th><th>立直率</th><th>副露率</th><th>连对率</th><th>避四率</th><th>最高得点</th></tr></thead>
           <tbody>${rows.map(r => {
             const t = team(r.team);
             return `<tr>
@@ -1029,7 +1036,7 @@
               <td>${r.games}</td>
               <td>${r.avgRank.toFixed(2)}</td>
               <td>${r.firsts}</td><td>${r.seconds}</td><td>${r.thirds}</td><td>${r.fourths}</td>
-              <td>${pct(r.topRate)}</td><td>${pct(r.rentaiRate)}</td><td>${pct(r.avoidRate)}</td>
+              <td>${pct(r.topRate)}</td><td>${rate(r, 'winsRate')}</td><td>${rate(r, 'dealinsRate')}</td><td>${rate(r, 'riichiRate')}</td><td>${rate(r, 'callsRate')}</td><td>${pct(r.rentaiRate)}</td><td>${pct(r.avoidRate)}</td>
               <td>${Number(r.best).toLocaleString('en-US')}</td>
             </tr>`;
           }).join('')}</tbody>
@@ -1038,7 +1045,7 @@
           const t = team(r.team);
           return `<div class="archive-pcard" style="--tc:${e(t ? t.color : 'var(--line)')}">
             <span class="apc-rank">${String(r.rank).padStart(2, '0')}</span>
-            <span class="apc-main"><b>${e(r.name)}${r.sub ? '<em>替补</em>' : ''}</b><small>${e(t ? t.name : r.teamName || '')} · ${r.games} 场 · ${r.firsts} 一位 · Top ${(Number(r.topRate) || 0).toFixed(1)}%</small><small class="apc-meta">素点 ${one(r.raw)} · 平均顺位 ${r.avgRank.toFixed(2)} · 最高 ${Number(r.best).toLocaleString('en-US')}</small></span>
+            <span class="apc-main"><b>${e(r.name)}${r.sub ? '<em>替补</em>' : ''}</b><small>${e(t ? t.name : r.teamName || '')} · ${r.games} 场 · ${r.firsts} 一位 · Top ${(Number(r.topRate) || 0).toFixed(1)}%</small><small class="apc-meta">素点 ${one(r.raw)} · 平均顺位 ${r.avgRank.toFixed(2)} · 最高 ${Number(r.best).toLocaleString('en-US')}</small><small class="apc-rates">和牌 ${rate(r, 'winsRate')} · 放铳 ${rate(r, 'dealinsRate')} · 立直 ${rate(r, 'riichiRate')} · 副露 ${rate(r, 'callsRate')}</small></span>
             <span class="apc-pt ${r.pt > 0 ? 'pos' : r.pt < 0 ? 'neg' : ''}">${one(r.pt)}</span>
           </div>`;
         }).join('')}</div>
@@ -1141,7 +1148,7 @@
 
     <div class="page-section"><div class="container wide">
       <div class="section-head"><h2><small>PLAYERS / 选手</small>逐半庄选手数据</h2><span class="kicker">120 OFFICIAL HALVES</span></div>
-      <p class="archive-source">按 120 个正赛半庄的官方统计口径。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。青里纱 / 居云有一局同分，雀魂后台按座次、SPL 按同分顺位马点处理，榜单以官方数据为准（相差 10 PT）。</p>
+      <p class="archive-source">按 120 个正赛半庄的官方统计口径。2025-12-21 的两局表演赛不计入排名；决赛中「松饼咖啡」作为特级保护动物会替补出场，已标注并计入队伍总分。队伍表为含 50% 阶段继承的总 PT，选手表为各阶段原始 PT。青里纱 / 居云有一局同分，雀魂后台按座次、SPL 按同分顺位马点处理，榜单以官方数据为准（相差 10 PT）。${ADV ? ` 和牌率 / 放铳率 / 立直率 / 副露率来自牌谱逐局解析，目前已完成 ${ADV.officialGames}/120 场正赛，未解析选手以 — 表示。` : ''}</p>
       <div class="archive-player-tabs">${stageMeta.map((s, i) => `<button type="button" class="archive-player-tab ${i === 0 ? 'is-active' : ''}" data-archive-player-tab="${s.key}">${s.label}<span>${s.sub}</span></button>`).join('')}</div>
       ${stageMeta.map(s => playerTable(s.key)).join('')}
       <div class="btn-row" style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="records.html">${icon('list')}查看 120 局逐局牌谱</a></div>

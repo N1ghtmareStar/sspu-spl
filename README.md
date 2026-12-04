@@ -103,6 +103,8 @@ window.LEAGUE_DATA = {
 
 `data/archive-stats.js` 保存 120 个正赛半庄的完整统计：常规赛 84 局、半决赛 24 局、决赛 12 局，包含每队与每名选手的场次、顺位、PT 和平均顺位。`archive.html` 的“逐半庄选手数据”直接读取这份文件，按常规赛 / 半决赛 / 决赛切换；`archive-team.html` 用同一份文件生成每支队伍的历史详情页。
 
+`data/archive-advanced-stats.js` 保存逐局牌谱解析出的和牌率、放铳率、立直率、副露率。当前样本仍在补齐（公开牌谱源有频率限制），页面上未解析的选手显示 `—`；抓取脚本为 `tools/fetch_archive_paipu.py`，汇总脚本为 `tools/aggregate_paipu.py`。
+
 `data/archive-games.js` 保存第一届 120 个正赛半庄（84 常规 + 24 半决赛 + 12 决赛）与 2 局表演赛，`records.html` 用这份数据渲染逐局牌谱。它由 `tools/import_archive_csv.py` 从赛事牌谱 CSV 生成：
 
 ```powershell

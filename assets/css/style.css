@@ -956,9 +956,10 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
 .archive-player-tab.is-active{border-color:rgba(217,176,95,.5);background:rgba(217,176,95,.1);color:var(--gold);}
 .archive-player-tab.is-active span{color:var(--gold);opacity:.7;}
 .archive-player-panel[hidden]{display:none;}
-.archive-player-table{min-width:1120px;table-layout:auto;}
+.archive-player-table{min-width:1200px;table-layout:auto;}
 .archive-player-table th,.archive-player-table td{white-space:nowrap;padding-left:10px;padding-right:10px;font-size:11px;}
 .archive-player-table th{font-size:8px;}
+.archive-player-table td{font-size:9px;}
 .archive-player-table th:nth-child(1){width:48px;}
 .archive-player-table th:nth-child(2){width:150px;}
 .archive-player-table th:nth-child(3){width:130px;}
@@ -1002,7 +1003,7 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
 .archive-table tbody tr:hover{background:rgba(255,255,255,.025);}
 .archive-table td:last-child{text-align:right;}
 .archive-table td.archive-strong{font-family:var(--font-display);font-size:15px;}
-.archive-table.archive-player-table{min-width:1120px;table-layout:auto;}
+.archive-table.archive-player-table{min-width:1200px;table-layout:auto;}
 .archive-table.archive-player-table th:nth-child(1){width:48px;}
 .archive-table.archive-player-table th:nth-child(2){width:150px;}
 .archive-table.archive-player-table th:nth-child(3){width:130px;}
@@ -1116,6 +1117,7 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
   .apc-main b em{font-family:var(--font-display);font-style:normal;font-size:7px;color:var(--gold);border:1px solid rgba(217,176,95,.35);padding:1px 4px;margin-left:5px;vertical-align:middle;}
   .apc-main small{display:block;font-size:9px;color:var(--dim);margin-top:3px;line-height:1.5;}
 .apc-main .apc-meta{font-size:8px;color:var(--muted);letter-spacing:.02em;}
+.apc-main .apc-rates{font-size:8px;color:#b9a071;letter-spacing:.02em;}
   .apc-pt{font-family:var(--font-display);font-size:15px;font-weight:600;min-width:58px;text-align:right;}
   .ko-card{padding:18px;}
   .ko-team{display:grid;grid-template-columns:20px minmax(0,1fr);gap:7px;font-size:11px;line-height:1.35;}
