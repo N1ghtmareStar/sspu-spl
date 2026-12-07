@@ -38,7 +38,7 @@
     });
     state.ocr_boxes = $$('.box-row').map(function (row) {
       var get = function (k) { return Math.round(Number($('[data-k="' + k + '"]', row).value) || 0); };
-      return { x: get('x'), y: get('y'), w: get('w'), h: get('h') };
+      return { x: get('x'), y: get('y'), w: get('w'), h: get('h'), rotate: get('rotate') };
     });
     return state;
   }
@@ -59,9 +59,9 @@
     (s.ocr_boxes || []).forEach(function (b, i) {
       var row = $$('.box-row')[i];
       if (!row) return;
-      ['x', 'y', 'w', 'h'].forEach(function (k) {
+      ['x', 'y', 'w', 'h', 'rotate'].forEach(function (k) {
         var el = $('[data-k="' + k + '"]', row);
-        if (el) el.value = b[k] || 0;
+        if (el) el.value = b[k] != null ? b[k] : (k === 'rotate' ? [0, 270, 180, 90][i] : 0);
       });
     });
     renderBoxes();
@@ -122,7 +122,7 @@
   }
 
   async function capture() {
-    setStatus('正在截取屏幕…');
+    setStatus('正在截取屏幕（自动最小化导播台）…');
     try {
       var data = await api('/api/screen', { method: 'POST' });
       var img = $('#screenImg');

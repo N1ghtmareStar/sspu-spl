@@ -6,7 +6,7 @@
 <title>SSPU SP.League · 导播台</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/brand/league-mark-2026-27.png">
-<link rel="stylesheet" href="assets/css/director.css?v=20271207a">
+<link rel="stylesheet" href="assets/css/director.css?v=20271207b">
 </head>
 <body>
 <header class="dir-head">
@@ -49,7 +49,7 @@
       <div class="ocr-tools">
         <button id="capture" class="btn">截取屏幕</button>
         <button id="ocr" class="btn primary">读取四家点数</button>
-        <label class="toggle"><input type="checkbox" id="autoOcr"> 自动读取（4 秒）</label>
+        <label class="toggle"><input type="checkbox" id="autoOcr"> 自动读取（4 秒，需最小化导播台）</label>
       </div>
       <p class="hint">先截屏，再把四个框拖到雀魂四家的点数上；框的右下角可以缩放。框的坐标按屏幕原始像素保存。</p>
       <div class="screen-wrap is-empty" id="screenWrap">
@@ -60,10 +60,10 @@
         <div class="crop-box" data-b="3"><span>北</span><i></i></div>
       </div>
       <div class="box-grid">
-        <div class="box-row"><b>东</b><input data-bx="0" data-k="x"> <input data-bx="0" data-k="y"> <input data-bx="0" data-k="w"> <input data-bx="0" data-k="h"></div>
-        <div class="box-row"><b>南</b><input data-bx="1" data-k="x"> <input data-bx="1" data-k="y"> <input data-bx="1" data-k="w"> <input data-bx="1" data-k="h"></div>
-        <div class="box-row"><b>西</b><input data-bx="2" data-k="x"> <input data-bx="2" data-k="y"> <input data-bx="2" data-k="w"> <input data-bx="2" data-k="h"></div>
-        <div class="box-row"><b>北</b><input data-bx="3" data-k="x"> <input data-bx="3" data-k="y"> <input data-bx="3" data-k="w"> <input data-bx="3" data-k="h"></div>
+        <div class="box-row"><b>东</b><input data-bx="0" data-k="x"> <input data-bx="0" data-k="y"> <input data-bx="0" data-k="w"> <input data-bx="0" data-k="h"> <select data-bx="0" data-k="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+        <div class="box-row"><b>南</b><input data-bx="1" data-k="x"> <input data-bx="1" data-k="y"> <input data-bx="1" data-k="w"> <input data-bx="1" data-k="h"> <select data-bx="1" data-k="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+        <div class="box-row"><b>西</b><input data-bx="2" data-k="x"> <input data-bx="2" data-k="y"> <input data-bx="2" data-k="w"> <input data-bx="2" data-k="h"> <select data-bx="2" data-k="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
+        <div class="box-row"><b>北</b><input data-bx="3" data-k="x"> <input data-bx="3" data-k="y"> <input data-bx="3" data-k="w"> <input data-bx="3" data-k="h"> <select data-bx="3" data-k="rotate"><option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option></select></div>
       </div>
       <div class="ocr-result" id="ocrResult">等待截屏。</div>
     </section>
@@ -82,6 +82,6 @@
   </section>
 </main>
 
-<script src="assets/js/director.js?v=20271207b"></script>
+<script src="assets/js/director.js?v=20271207d"></script>
 </body>
 </html>

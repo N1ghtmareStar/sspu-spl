@@ -25,7 +25,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-from PIL import Image, ImageGrab
+from PIL import Image, ImageGrab, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 STATE_FILE = ROOT / "data" / "broadcast-state.json"
@@ -47,10 +47,10 @@ DEFAULT_STATE = {
     ],
     # relative to the full screen captured by /api/screen
     "ocr_boxes": [
-        {"x": 150, "y": 300, "w": 220, "h": 90},
-        {"x": 150, "y": 500, "w": 220, "h": 90},
-        {"x": 150, "y": 700, "w": 220, "h": 90},
-        {"x": 150, "y": 900, "w": 220, "h": 90},
+        {"x": 150, "y": 300, "w": 220, "h": 90, "rotate": 0},
+        {"x": 150, "y": 500, "w": 220, "h": 90, "rotate": 270},
+        {"x": 150, "y": 700, "w": 220, "h": 90, "rotate": 180},
+        {"x": 150, "y": 900, "w": 220, "h": 90, "rotate": 90},
     ],
 }
 
@@ -259,8 +259,12 @@ class Handler(SimpleHTTPRequestHandler):
                     except Exception:
                         scores.append(None); texts.append(""); continue
                     crop = img.crop(box)
+                    rotate = int(b.get("rotate", [0, 270, 180, 90][i] if i < 4 else 0) or 0) % 360
+                    if rotate:
+                        crop = crop.rotate(rotate, expand=True, resample=Image.BICUBIC)
+                    crop = ImageOps.autocontrast(crop.convert("RGB"))
                     # scale up for small HUD digits
-                    crop = crop.resize((crop.width * 2, crop.height * 2), Image.LANCZOS)
+                    crop = crop.resize((crop.width * 3, crop.height * 3), Image.LANCZOS)
                     try:
                         text = ocr_text(crop)
                         score = digits_to_score(text)
