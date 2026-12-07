@@ -336,13 +336,13 @@ html.is-chroma body{background:#00ff00;}
   position:absolute;
   left:0;
   top:188px;
-  bottom:112px;
+  bottom:108px;
   width:400px;
 }
 
 .player-row{
   position:relative;
-  height:calc((100vh - 294px) / 4);
+  height:calc((100vh - 296px) / 4);
   min-height:150px;
   padding:16px 22px 0;
   background:linear-gradient(90deg, rgba(255,255,255,.018), transparent 76%);
@@ -538,10 +538,136 @@ html.is-chroma body{background:#00ff00;}
 }
 .is-demo .demo-flag{display:inline-block;}
 
+/* ---------- collegiate league skin ---------- */
+.broadcast-stage{
+  --gold:#45e6d2;
+  --ink:#f2fffb;
+  --muted:#7fa9a3;
+  --panel:#041817;
+  --panel-2:#062522;
+  --line:rgba(69,230,210,.32);
+}
+
+.player-column{
+  background-color:#031312;
+  background-image:
+    radial-gradient(120% 90% at 100% 0%, rgba(56,224,208,.14), transparent 54%),
+    linear-gradient(165deg, #041b19 0%, #062724 48%, #031110 100%);
+  border-right:1px solid rgba(69,230,210,.26);
+}
+.player-column::after{
+  background:linear-gradient(180deg, transparent, rgba(69,230,210,.68) 22%, rgba(69,230,210,.22) 76%, transparent);
+}
+
+.event-block{
+  background-color:#031514;
+  background-image:
+    radial-gradient(130% 160% at 0% 0%, rgba(69,230,210,.2), transparent 58%),
+    linear-gradient(180deg, #031716 0%, #041f1d 100%);
+  border-bottom:1px solid rgba(69,230,210,.28);
+}
+.event-brand img{
+  width:56px;
+  height:56px;
+  border:1px solid rgba(69,230,210,.62);
+  box-shadow:0 0 20px rgba(69,230,210,.12);
+}
+.event-brand b{letter-spacing:.055em;}
+.event-brand small{color:#8fd9d0;}
+.live-pill{
+  background:#e33b3b;
+  clip-path:polygon(0 0,100% 0,92% 100%,0 100%);
+}
+.stage-pill{
+  border-color:rgba(69,230,210,.55);
+  background:rgba(69,230,210,.08);
+  color:#72f3e1;
+  clip-path:polygon(0 0,100% 0,94% 100%,0 100%);
+}
+.event-match span{color:#45e6d2;}
+
+.player-row{
+  background:linear-gradient(90deg, rgba(8,42,38,.94), rgba(3,20,18,.9) 78%, rgba(3,16,15,.82));
+  border-bottom:1px solid rgba(69,230,210,.18);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);
+}
+.player-row::before{width:4px;box-shadow:0 0 16px rgba(69,230,210,.16);}
+.player-row::after{background:linear-gradient(90deg, var(--team), rgba(69,230,210,.2) 68%, transparent);opacity:.32;}
+.player-portrait{
+  border-color:rgba(69,230,210,.42);
+  box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 0 22px rgba(0,0,0,.5);
+  clip-path:polygon(0 0,100% 0,100% 92%,92% 100%,0 100%);
+}
+.portrait-tag{background:linear-gradient(0deg, rgba(2,20,18,.96), rgba(2,20,18,.35));color:#9ce9df;}
+.seat-badge{
+  background:#d5373d;
+  clip-path:polygon(0 0,100% 0,88% 100%,0 100%);
+}
+.player-team{color:#8bded4;letter-spacing:.02em;}
+.player-name{letter-spacing:.01em;}
+.player-score{text-shadow:0 0 20px rgba(0,0,0,.35);}
+.player-score-label{color:#72a59f;}
+
+.game-hole-line{border-color:rgba(69,230,210,.3);}
+.game-hole-line::before,
+.game-hole-line::after{
+  content:"";
+  position:absolute;
+  width:28px;
+  height:28px;
+  border-color:#45e6d2;
+  border-style:solid;
+  pointer-events:none;
+}
+.game-hole-line::before{left:0;top:0;border-width:2px 0 0 2px;}
+.game-hole-line::after{right:0;bottom:0;border-width:0 2px 2px 0;}
+
+.game-hud{
+  background:linear-gradient(180deg, rgba(2,16,15,.98) 0%, rgba(2,18,17,.95) 64%, rgba(2,16,15,.82) 100%);
+  border-bottom:1px solid rgba(69,230,210,.54);
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+.gh-live{background:#e33b3b;clip-path:polygon(0 0,100% 0,91% 100%,0 100%);}
+.gh-stage{color:#72f3e1;}
+.gh-right strong{color:#f2fffb;}
+
+.bottom-bar{
+  background:linear-gradient(90deg, #031514 0%, #052421 60%, #031817 100%);
+  border-top:1px solid rgba(69,230,210,.34);
+}
+.bottom-bar::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:400px;
+  height:2px;
+  background:linear-gradient(90deg, #45e6d2, rgba(69,230,210,0));
+}
+.footer-right .on-air{color:#ff6666;}
+.final-tab{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  height:36px;
+  padding:0 22px;
+  margin-right:4px;
+  background:linear-gradient(110deg, #7cf7e7, #22bfae);
+  color:#03201c;
+  font-family:var(--font-cn);
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:.08em;
+  clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);
+  box-shadow:0 0 24px rgba(69,230,210,.24);
+}
+.demo-flag{border-color:rgba(69,230,210,.5);color:#78eadb;}
+
 @media (max-width: 900px){
   html,body,.broadcast-stage{width:100vw;height:auto;overflow:visible;}
   .game-hole{display:none;}
   .player-column{position:relative;width:100%;height:auto;}
   .player-list{position:relative;top:0;}
   .bottom-bar{position:relative;width:100%;height:auto;padding:16px 20px;flex-wrap:wrap;gap:12px;}
+  .final-tab{height:30px;font-size:12px;padding:0 14px;}
 }
