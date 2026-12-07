@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Fetch first-season Mahjong Soul replays through ninklang's public endpoint.
 
 The public endpoint requires a small image captcha.  It is solved with OCR.space
@@ -84,9 +84,23 @@ def solve_captcha(image_bytes: bytes) -> str:
     return answer
 
 
+def wait_for_protection(data: dict) -> None:
+    """ninklang's anti-abuse 409 tells us when the same IP may retry."""
+    message = str(data.get("error", {}).get("message", ""))
+    match = re.search(r"(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})", message)
+    if match:
+        month, day, hour, minute, second = map(int, match.groups())
+        target = time.mktime((time.localtime().tm_year, month, day, hour, minute, second, 0, 0, -1))
+        wait = max(5, target - time.time() + 5)
+    else:
+        wait = 545
+    print(f"    fetch protection active, sleeping {int(wait)}s", flush=True)
+    time.sleep(wait)
+
+
 def create_public_request(share_url: str) -> dict:
     last_error = None
-    for attempt in range(1, 5):
+    for attempt in range(1, 8):
         captcha_id, image = get_captcha()
         try:
             answer = solve_captcha(image)
@@ -108,6 +122,10 @@ def create_public_request(share_url: str) -> dict:
             retry = int(headers.get("Retry-After") or 10)
             print(f"    rate limited, sleeping {retry}s", flush=True)
             time.sleep(retry)
+            last_error = data
+            continue
+        if status == 409:
+            wait_for_protection(data)
             last_error = data
             continue
         raise RuntimeError(f"public request HTTP {status}: {data}")
