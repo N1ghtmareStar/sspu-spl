@@ -37,7 +37,9 @@ input:focus{border-color:rgba(69,230,210,.65);box-shadow:0 0 0 2px rgba(69,230,2
 .pcard{position:relative;border:1px solid rgba(69,230,210,.14);background:rgba(4,14,16,.7);padding:10px 10px 10px 48px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pseat{position:absolute;left:0;top:0;width:36px;height:34px;display:flex;align-items:center;justify-content:center;background:var(--red);font-weight:700}
 .pcard input{height:30px;font-size:12px;margin:0}
-.pcard input[data-f="team"],.pcard input[data-f="avatar"]{grid-column:span 2}
+.pcard input[data-f="team"],.pcard input[data-f="avatar"],.pcard input[data-f="wait"]{grid-column:span 2}
+.pctenpai{grid-column:span 2;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);height:24px}
+.pctenpai input{width:auto;height:auto;margin:0}
 .ocr-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px 0}
 .btn{height:34px;padding:0 14px;border:1px solid rgba(69,230,210,.28);background:#0a1a1d;color:var(--ink);font:12px var(--font);cursor:pointer}
 .btn:hover{border-color:rgba(69,230,210,.65)}

@@ -33,7 +33,9 @@
         team: $('[data-f="team"]', card).value.trim(),
         name: $('[data-f="name"]', card).value.trim(),
         score: Number($('[data-f="score"]', card).value) || 0,
-        avatar: $('[data-f="avatar"]', card).value.trim()
+        avatar: $('[data-f="avatar"]', card).value.trim(),
+        tenpai: $('[data-f="tenpai"]', card).checked,
+        wait: $('[data-f="wait"]', card).value.trim()
       };
     });
     state.ocr_boxes = $$('.box-row').map(function (row) {
@@ -55,6 +57,8 @@
       $('[data-f="name"]', card).value = p.name || '';
       $('[data-f="score"]', card).value = p.score != null ? p.score : 25000;
       $('[data-f="avatar"]', card).value = p.avatar || '';
+      $('[data-f="tenpai"]', card).checked = !!p.tenpai;
+      $('[data-f="wait"]', card).value = p.wait || '';
     });
     (s.ocr_boxes || []).forEach(function (b, i) {
       var row = $$('.box-row')[i];

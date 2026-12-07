@@ -40,10 +40,10 @@ DEFAULT_STATE = {
     "table": "TABLE 01",
     "time": "19:30",
     "players": [
-        {"seat": "东", "team": "唐诗麻将", "name": "灰流晴", "score": 25000, "avatar": "assets/archive/players/t1p1.svg"},
-        {"seat": "南", "team": "女仆战争", "name": "芳芳", "score": 25000, "avatar": "assets/archive/players/t3p1.svg"},
-        {"seat": "西", "team": "蔚蓝超算", "name": "云迪娅", "score": 25000, "avatar": "assets/archive/players/t4p1.svg"},
-        {"seat": "北", "team": "特级保护动物会", "name": "青里纱", "score": 25000, "avatar": "assets/archive/players/t6p1.svg"},
+        {"seat": "东", "team": "唐诗麻将", "name": "灰流晴", "score": 25000, "avatar": "assets/archive/players/t1p1.svg", "tenpai": False, "wait": ""},
+        {"seat": "南", "team": "女仆战争", "name": "芳芳", "score": 25000, "avatar": "assets/archive/players/t3p1.svg", "tenpai": False, "wait": ""},
+        {"seat": "西", "team": "蔚蓝超算", "name": "云迪娅", "score": 25000, "avatar": "assets/archive/players/t4p1.svg", "tenpai": False, "wait": ""},
+        {"seat": "北", "team": "特级保护动物会", "name": "青里纱", "score": 25000, "avatar": "assets/archive/players/t6p1.svg", "tenpai": False, "wait": ""},
     ],
     # relative to the full screen captured by /api/screen
     "ocr_boxes": [

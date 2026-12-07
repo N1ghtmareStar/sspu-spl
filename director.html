@@ -6,7 +6,7 @@
 <title>SSPU SP.League · 导播台</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="assets/brand/league-mark-2026-27.png">
-<link rel="stylesheet" href="assets/css/director.css?v=20271207b">
+<link rel="stylesheet" href="assets/css/director.css?v=20271207c">
 </head>
 <body>
 <header class="dir-head">
@@ -28,7 +28,7 @@
         <label>赛事名称<input id="event" autocomplete="off"></label>
         <label>日期<input id="date" autocomplete="off" placeholder="2027.03.07"></label>
         <label>试合<input id="match" autocomplete="off"></label>
-        <label>局数<input id="round" autocomplete="off"></label>
+        <label>局数 / 本场<input id="round" autocomplete="off" placeholder="东4局2本场"></label>
         <label>桌号<input id="table" autocomplete="off"></label>
         <label>时间<input id="time" autocomplete="off"></label>
       </div>
@@ -37,10 +37,10 @@
     <section class="panel">
       <div class="panel-head"><h2>四家信息</h2><span>TABLE SEATS</span></div>
       <div class="players">
-        <div class="pcard" data-p="0"><span class="pseat">东</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
-        <div class="pcard" data-p="1"><span class="pseat">南</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
-        <div class="pcard" data-p="2"><span class="pseat">西</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
-        <div class="pcard" data-p="3"><span class="pseat">北</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
+        <div class="pcard" data-p="0"><span class="pseat">东</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"><label class="pctenpai"><input type="checkbox" data-f="tenpai"> 听牌</label><input data-f="wait" placeholder="待牌，如 1m 4m 7m"></div>
+        <div class="pcard" data-p="1"><span class="pseat">南</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"><label class="pctenpai"><input type="checkbox" data-f="tenpai"> 听牌</label><input data-f="wait" placeholder="待牌，如 1m 4m 7m"></div>
+        <div class="pcard" data-p="2"><span class="pseat">西</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"><label class="pctenpai"><input type="checkbox" data-f="tenpai"> 听牌</label><input data-f="wait" placeholder="待牌，如 1m 4m 7m"></div>
+        <div class="pcard" data-p="3"><span class="pseat">北</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"><label class="pctenpai"><input type="checkbox" data-f="tenpai"> 听牌</label><input data-f="wait" placeholder="待牌，如 1m 4m 7m"></div>
       </div>
     </section>
 
@@ -82,6 +82,6 @@
   </section>
 </main>
 
-<script src="assets/js/director.js?v=20271207d"></script>
+<script src="assets/js/director.js?v=20271207e"></script>
 </body>
 </html>

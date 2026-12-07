@@ -413,6 +413,7 @@ html.is-chroma body{background:#00ff00;}
   left:164px;
   top:20px;
   right:18px;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
 }
 
 .seat-badge{
@@ -451,6 +452,7 @@ html.is-chroma body{background:#00ff00;}
   overflow:hidden;
   text-overflow:ellipsis;
   max-width:210px;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
 }
 
 .player-score{
@@ -462,6 +464,7 @@ html.is-chroma body{background:#00ff00;}
   color:var(--team);
   letter-spacing:.015em;
   font-variant-numeric:tabular-nums;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1);
 }
 
 .player-score.negative{color:#ff6b6b;}
@@ -472,7 +475,49 @@ html.is-chroma body{background:#00ff00;}
   font-size:9px;
   letter-spacing:.18em;
   color:var(--muted);
+  transition:opacity .25s;
 }
+
+.wait-tiles{
+  position:absolute;
+  left:0;
+  top:106px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .32s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  pointer-events:none;
+  white-space:nowrap;
+}
+.wait-label{
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--gold);
+}
+.wait-list{display:flex;align-items:center;gap:4px;}
+.wait-tile{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:29px;
+  height:34px;
+  padding:0 5px;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(180deg,#f4efe3,#d9d0bd);
+  color:#18211d;
+  font-family:var(--font-num);
+  font-size:15px;
+  font-weight:700;
+  line-height:1;
+  box-shadow:0 3px 0 rgba(0,0,0,.28);
+}
+.player-row.is-tenpai .player-info{transform:translateY(-20px);}
+.player-row.is-tenpai .player-name,
+.player-row.is-tenpai .player-score{transform:none;}
+.player-row.is-tenpai .player-score-label{opacity:0;}
+.player-row.is-tenpai .wait-tiles{opacity:1;transform:translateY(20px);}
 
 /* ---------- bottom bar ---------- */
 .bottom-bar{
