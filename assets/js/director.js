@@ -146,7 +146,7 @@
       var data = await api('/api/ocr', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ boxes: collect().ocr_boxes })
+        body: JSON.stringify({ boxes: collect().ocr_boxes, minimize: !silent })
       });
       var ok = 0;
       (data.scores || []).forEach(function (score, i) {

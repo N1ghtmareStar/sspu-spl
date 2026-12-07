@@ -15,10 +15,12 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import ctypes
 import io
 import json
 import re
 import threading
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
@@ -76,8 +78,55 @@ def write_state(data: dict) -> dict:
     return merged
 
 
-def capture_screen() -> Image.Image:
-    img = ImageGrab.grab(all_screens=True)
+def _director_windows():
+    """Return visible top-level windows whose title looks like the director."""
+    user32 = ctypes.windll.user32
+    found = []
+    WNDENUMPROC = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+    def callback(hwnd, _lparam):
+        if not user32.IsWindowVisible(hwnd):
+            return True
+        length = user32.GetWindowTextLengthW(hwnd)
+        if length <= 0:
+            return True
+        buf = ctypes.create_unicode_buffer(length + 1)
+        user32.GetWindowTextW(hwnd, buf, length + 1)
+        title = buf.value
+        if "导播台" in title or "Director Console" in title:
+            found.append((hwnd, bool(user32.IsZoomed(hwnd))))
+        return True
+
+    user32.EnumWindows(WNDENUMPROC(callback), 0)
+    return found
+
+
+def _restore_window(hwnd: int, was_zoomed: bool) -> None:
+    try:
+        ctypes.windll.user32.ShowWindow(hwnd, 3 if was_zoomed else 9)
+    except Exception:
+        pass
+
+
+def capture_screen(minimize_director: bool = False) -> Image.Image:
+    windows = []
+    if minimize_director:
+        windows = _director_windows()
+        for hwnd, _zoomed in windows:
+            try:
+                ctypes.windll.user32.ShowWindow(hwnd, 6)  # SW_MINIMIZE
+            except Exception:
+                pass
+        if windows:
+            time.sleep(0.55)
+
+    try:
+        img = ImageGrab.grab(all_screens=True)
+    finally:
+        for hwnd, was_zoomed in windows:
+            _restore_window(hwnd, was_zoomed)
+            time.sleep(0.08)
+
     SCREEN_FILE.parent.mkdir(parents=True, exist_ok=True)
     img.save(SCREEN_FILE)
     return img
@@ -177,7 +226,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, read_state())
         if path == "/api/screen":
             try:
-                img = capture_screen()
+                img = capture_screen(minimize_director=True)
                 buf = io.BytesIO()
                 img.save(buf, format="PNG")
                 return self._json(200, {"ok": True, "image": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii"), "width": img.width, "height": img.height})
@@ -192,7 +241,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json(200, {"ok": True, "state": write_state(data)})
         if path == "/api/screen":
             try:
-                img = capture_screen()
+                img = capture_screen(minimize_director=True)
                 buf = io.BytesIO()
                 img.save(buf, format="PNG")
                 return self._json(200, {"ok": True, "image": "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii"), "width": img.width, "height": img.height})
@@ -201,7 +250,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/ocr":
             data = self._body_json()
             try:
-                img = capture_screen()
+                img = capture_screen(minimize_director=bool(data.get("minimize", True)))
                 boxes = data.get("boxes") or read_state().get("ocr_boxes") or []
                 scores, texts = [], []
                 for i, b in enumerate(boxes[:4]):
