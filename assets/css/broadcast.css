@@ -336,13 +336,13 @@ html.is-chroma body{background:#00ff00;}
   position:absolute;
   left:0;
   top:188px;
-  bottom:108px;
+  bottom:0;
   width:400px;
 }
 
 .player-row{
   position:relative;
-  height:calc((100vh - 296px) / 4);
+  height:calc((100vh - 188px) / 4);
   min-height:150px;
   padding:16px 22px 0;
   background:linear-gradient(90deg, rgba(255,255,255,.018), transparent 76%);
