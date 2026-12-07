@@ -336,13 +336,13 @@ html.is-chroma body{background:#00ff00;}
   position:absolute;
   left:0;
   top:188px;
-  bottom:108px;
+  bottom:0;
   width:400px;
 }
 
 .player-row{
   position:relative;
-  height:calc((100vh - 296px) / 4);
+  height:calc((100vh - 188px) / 4);
   min-height:150px;
   padding:16px 22px 0;
   background:linear-gradient(90deg, rgba(255,255,255,.018), transparent 76%);
@@ -632,9 +632,12 @@ html.is-chroma body{background:#00ff00;}
 .gh-right strong{color:#f2fffb;}
 
 .bottom-bar{
+  left:400px;
+  width:calc(100vw - 400px);
   background:linear-gradient(90deg, #031514 0%, #052421 60%, #031817 100%);
   justify-content:flex-end;
   border-top:1px solid rgba(69,230,210,.34);
+  border-left:1px solid rgba(69,230,210,.34);
 }
 .bottom-bar::before{
   content:"";
