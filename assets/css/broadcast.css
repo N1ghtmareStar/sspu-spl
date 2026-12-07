@@ -1,0 +1,466 @@
+/* SSPU SP.League — 直播姬 / OBS 静态对局页
+   固定 1920×1080，默认透明；?demo=1 显示示意牌桌；?chroma=1 绿幕底。 */
+
+:root{
+  --gold:#d8b05f;
+  --ink:#f4efe5;
+  --muted:#8d96a3;
+  --panel:#0b1020;
+  --panel-2:#121a31;
+  --line:rgba(216,176,95,.38);
+  --seat:#b33a3a;
+  --font-cn:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --font-num:"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  width:1920px;
+  height:1080px;
+  margin:0;
+  overflow:hidden;
+  background:transparent;
+}
+
+body{
+  font-family:var(--font-cn);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+
+html.is-chroma,
+html.is-chroma body{background:#00ff00;}
+
+.broadcast-stage{
+  position:relative;
+  width:1920px;
+  height:1080px;
+  overflow:hidden;
+  background:transparent;
+  user-select:none;
+}
+
+/* ---------- game hole ---------- */
+.game-hole{
+  position:absolute;
+  left:400px;
+  top:0;
+  width:1520px;
+  height:1080px;
+  background:transparent;
+  overflow:hidden;
+}
+
+.is-demo .game-hole{
+  background:
+    radial-gradient(circle at 50% 47%, #1a5f4a 0 28%, #0b2d25 62%, #071a15 100%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 7px);
+  box-shadow:inset 0 0 0 1px rgba(141,196,177,.3);
+}
+
+.is-demo .game-hole::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:47%;
+  width:540px;
+  height:540px;
+  transform:translate(-50%,-50%);
+  border:1px solid rgba(175,220,204,.18);
+  border-radius:50%;
+  box-shadow:0 0 0 64px rgba(175,220,204,.035), 0 0 0 128px rgba(175,220,204,.022);
+}
+
+.is-demo .game-hole::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:47%;
+  width:150px;
+  height:150px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  border:1px solid rgba(216,176,95,.2);
+}
+
+.demo-board{
+  display:none;
+  position:absolute;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:10px;
+  color:#d6e7df;
+  text-align:center;
+}
+.is-demo .demo-board{display:flex;}
+
+.demo-board b{
+  font-family:var(--font-cn);
+  font-size:44px;
+  letter-spacing:.08em;
+  font-weight:700;
+}
+
+.demo-board span{
+  font-family:var(--font-num);
+  font-size:16px;
+  color:#86a79b;
+  letter-spacing:.12em;
+}
+
+.demo-board em{
+  margin-top:18px;
+  font-style:normal;
+  font-size:12px;
+  color:rgba(216,176,95,.72);
+  letter-spacing:.16em;
+}
+
+.game-hole-line{
+  position:absolute;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  border:1px solid rgba(139,184,166,.22);
+  pointer-events:none;
+}
+
+/* ---------- left player column ---------- */
+.player-column{
+  position:absolute;
+  left:0;
+  top:0;
+  width:400px;
+  height:1080px;
+  background:
+    linear-gradient(165deg, #0c1122 0%, #111a31 48%, #090d18 100%);
+  border-right:1px solid rgba(216,176,95,.28);
+  z-index:4;
+}
+
+.player-column::after{
+  content:"";
+  position:absolute;
+  right:-1px;
+  top:0;
+  width:1px;
+  height:100%;
+  background:linear-gradient(180deg, transparent, rgba(216,176,95,.55) 24%, rgba(216,176,95,.18) 72%, transparent);
+}
+
+/* ---------- event block ---------- */
+.event-block{
+  position:relative;
+  height:188px;
+  padding:22px 24px 0;
+  background:
+    radial-gradient(120% 170% at 0% 0%, rgba(216,176,95,.16), transparent 56%),
+    linear-gradient(180deg, rgba(6,9,18,.94), rgba(10,15,28,.96));
+  border-bottom:1px solid rgba(216,176,95,.2);
+}
+
+.event-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.event-brand img{
+  width:42px;
+  height:42px;
+  object-fit:cover;
+  border:1px solid rgba(216,176,95,.58);
+  background:#f7f4ec;
+}
+
+.event-brand .name{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+
+.event-brand b{
+  font-family:var(--font-num);
+  font-size:19px;
+  letter-spacing:.045em;
+  color:var(--ink);
+  line-height:1.1;
+}
+
+.event-brand small{
+  font-family:var(--font-num);
+  font-size:10px;
+  letter-spacing:.16em;
+  color:var(--muted);
+}
+
+.event-stage{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:17px;
+}
+
+.live-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:24px;
+  padding:0 9px;
+  background:#982e2e;
+  color:#fff;
+  font-family:var(--font-num);
+  font-size:11px;
+  letter-spacing:.14em;
+  font-weight:700;
+}
+
+.live-pill i{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(255,255,255,.16);
+}
+
+.stage-pill{
+  display:inline-flex;
+  align-items:center;
+  height:24px;
+  padding:0 10px;
+  border:1px solid rgba(216,176,95,.5);
+  color:var(--gold);
+  font-family:var(--font-num);
+  font-size:11px;
+  letter-spacing:.13em;
+  font-weight:700;
+}
+
+.event-match{
+  margin-top:14px;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+
+.event-match span{
+  color:var(--gold);
+}
+
+/* ---------- players ---------- */
+.player-list{
+  position:absolute;
+  left:0;
+  top:188px;
+  width:400px;
+}
+
+.player-row{
+  position:relative;
+  height:195px;
+  padding:16px 22px 0;
+  background:linear-gradient(90deg, rgba(255,255,255,.018), transparent 76%);
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+
+.player-row::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:5px;
+  background:var(--team);
+  opacity:.95;
+}
+
+.player-row::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg, var(--team), transparent 76%);
+  opacity:.18;
+}
+
+.player-portrait{
+  position:absolute;
+  left:22px;
+  top:18px;
+  width:124px;
+  height:160px;
+  background:#0a0e17;
+  border:1px solid var(--team);
+  box-shadow:0 0 18px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+
+.player-portrait img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+}
+
+.player-portrait .portrait-tag{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:4px 6px;
+  background:linear-gradient(0deg, rgba(3,6,12,.94), rgba(3,6,12,.42));
+  font-family:var(--font-num);
+  font-size:8px;
+  letter-spacing:.16em;
+  color:rgba(255,255,255,.7);
+}
+
+.player-info{
+  position:absolute;
+  left:164px;
+  top:20px;
+  right:18px;
+}
+
+.seat-badge{
+  display:inline-flex;
+  width:34px;
+  height:32px;
+  align-items:center;
+  justify-content:center;
+  background:var(--seat);
+  color:#fff;
+  font-size:18px;
+  font-weight:700;
+  line-height:1;
+}
+
+.player-team{
+  margin-left:8px;
+  display:inline-block;
+  vertical-align:top;
+  padding-top:4px;
+  font-size:14px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:178px;
+}
+
+.player-name{
+  margin-top:8px;
+  font-size:30px;
+  line-height:1.16;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:210px;
+}
+
+.player-score{
+  margin-top:8px;
+  font-family:var(--font-num);
+  font-size:38px;
+  line-height:1;
+  font-weight:700;
+  color:var(--team);
+  letter-spacing:.015em;
+  font-variant-numeric:tabular-nums;
+}
+
+.player-score.negative{color:#ff6b6b;}
+
+.player-score-label{
+  margin-top:7px;
+  font-family:var(--font-num);
+  font-size:9px;
+  letter-spacing:.18em;
+  color:var(--muted);
+}
+
+/* ---------- bottom bar ---------- */
+.bottom-bar{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:1920px;
+  height:112px;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+  background:
+    linear-gradient(90deg, #0a0f1d 0%, #0b1020 42%, #0a0e19 100%);
+  border-top:1px solid rgba(216,176,95,.55);
+}
+
+.hashtags{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-family:var(--font-num);
+  font-size:18px;
+  letter-spacing:.035em;
+  color:var(--ink);
+  white-space:nowrap;
+}
+
+.hashtags span{color:rgba(255,255,255,.45);}
+.hashtags b{font-weight:600;}
+
+.footer-right{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  font-family:var(--font-num);
+  font-size:12px;
+  letter-spacing:.16em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+
+.footer-right .on-air{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  color:var(--gold);
+}
+
+.footer-right .on-air::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#d94b4b;
+  box-shadow:0 0 0 3px rgba(217,75,75,.16);
+}
+
+.demo-flag{
+  display:none;
+  margin-left:16px;
+  padding:4px 8px;
+  border:1px solid rgba(216,176,95,.42);
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:.16em;
+}
+.is-demo .demo-flag{display:inline-block;}
+
+@media (max-width: 900px){
+  html,body,.broadcast-stage{width:100vw;height:auto;overflow:visible;}
+  .game-hole{display:none;}
+  .player-column{position:relative;width:100%;height:auto;}
+  .player-list{position:relative;top:0;}
+  .bottom-bar{position:relative;width:100%;height:auto;padding:16px 20px;flex-wrap:wrap;gap:12px;}
+}
