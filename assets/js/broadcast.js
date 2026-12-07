@@ -17,10 +17,11 @@
 
   function apply(state) {
     if (!state) return;
-    text('.stage-pill', state.stage || 'SEMI FINAL');
+    var dateLabel = state.date || state.stage || 'SEMI FINAL';
+    text('.stage-pill', dateLabel);
     text('.event-match', (state.match || '第 1 试合') + ' · ' + (state.round || '东 1 局'));
     text('.game-hud > b', state.event || '第二届 SSPU SP.League');
-    text('.gh-stage', (state.stage || 'SEMI FINAL') + ' · ' + (state.match || '第 1 试合'));
+    text('.gh-stage', dateLabel + ' · ' + (state.match || '第 1 试合'));
     text('.gh-right strong', state.round || '东 1 局');
     text('.gh-right > span', (state.table || 'TABLE 01') + ' · ' + (state.time || '19:30'));
 

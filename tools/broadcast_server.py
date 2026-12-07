@@ -31,6 +31,7 @@ SCREEN_FILE = ROOT / "data" / "broadcast-screen.png"
 
 DEFAULT_STATE = {
     "event": "第二届 SSPU SP.League",
+    "date": "2027.03.07",
     "stage": "SEMI FINAL",
     "match": "第 1 试合",
     "round": "东 1 局",

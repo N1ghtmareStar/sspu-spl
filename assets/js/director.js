@@ -22,7 +22,7 @@
   function collect() {
     if (!state) state = {};
     state.event = val('event');
-    state.stage = val('stage');
+    state.date = val('date');
     state.match = val('match');
     state.round = val('round');
     state.table = val('table');
@@ -45,7 +45,7 @@
 
   function fill(s) {
     state = s;
-    ['event', 'stage', 'match', 'round', 'table', 'time'].forEach(function (k) {
+    ['event', 'date', 'match', 'round', 'table', 'time'].forEach(function (k) {
       var el = document.getElementById(k);
       if (el) el.value = s[k] || '';
     });
