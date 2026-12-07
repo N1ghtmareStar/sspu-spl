@@ -1,0 +1,6 @@
+# Local broadcast director / OCR dependencies
+# Windows only (ImageGrab + Windows OCR)
+Pillow>=10
+winocr
+# Optional better OCR; install if your Python supports it:
+# rapidocr-onnxruntime==1.4.4

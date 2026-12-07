@@ -5,7 +5,7 @@ out = r'C:\Users\疯狂窝瓜\Documents\deepseek-harness\default-workspace\SSPU-
 include = [
     'index.html', 'schedule.html', 'standings.html', 'data.html', 'teams.html',
     'team.html', 'handbook.html', 'archive.html', 'archive-team.html', 'records.html', 'admin.html',
-    'README.md', 'start.bat', 'start-director.bat', 'robots.txt', '.nojekyll',
+    'README.md', 'start.bat', 'start-director.bat', 'requirements-broadcast.txt', 'robots.txt', '.nojekyll',
     'broadcast.html', 'broadcast-plan.md', 'director.html',
     '第二届SP.League赛事细则.docx',
     'tools/build_data.py', 'tools/import_archive_csv.py', 'tools/broadcast_server.py',

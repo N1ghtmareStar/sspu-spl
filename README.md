@@ -60,6 +60,7 @@ python -m http.server 8765 --bind 127.0.0.1
 本地导播台会同时提供静态页面和状态接口，只需要启动一个服务：
 
 ```powershell
+python -m pip install -r requirements-broadcast.txt
 python tools/broadcast_server.py
 # 或双击 start-director.bat
 ```
