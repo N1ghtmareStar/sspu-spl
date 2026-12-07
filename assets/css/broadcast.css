@@ -16,8 +16,8 @@
 *{box-sizing:border-box;}
 
 html,body{
-  width:1920px;
-  height:1080px;
+  width:100vw;
+  height:100vh;
   margin:0;
   overflow:hidden;
   background:transparent;
@@ -34,8 +34,8 @@ html.is-chroma body{background:#00ff00;}
 
 .broadcast-stage{
   position:relative;
-  width:1920px;
-  height:1080px;
+  width:100vw;
+  height:100vh;
   overflow:hidden;
   background:transparent;
   user-select:none;
@@ -46,8 +46,8 @@ html.is-chroma body{background:#00ff00;}
   position:absolute;
   left:400px;
   top:0;
-  width:1520px;
-  height:1080px;
+  width:calc(100vw - 400px);
+  height:100vh;
   background:transparent;
   overflow:hidden;
 }
@@ -134,7 +134,7 @@ html.is-chroma body{background:#00ff00;}
   left:0;
   top:0;
   width:400px;
-  height:1080px;
+  height:100vh;
   background-color:#0b1020;
   background-image:
     linear-gradient(165deg, #0c1122 0%, #111a31 48%, #090d18 100%);
@@ -260,12 +260,14 @@ html.is-chroma body{background:#00ff00;}
   position:absolute;
   left:0;
   top:188px;
+  bottom:112px;
   width:400px;
 }
 
 .player-row{
   position:relative;
-  height:195px;
+  height:calc((100vh - 300px) / 4);
+  min-height:150px;
   padding:16px 22px 0;
   background:linear-gradient(90deg, rgba(255,255,255,.018), transparent 76%);
   border-bottom:1px solid rgba(255,255,255,.055);
@@ -396,7 +398,7 @@ html.is-chroma body{background:#00ff00;}
   position:absolute;
   left:0;
   bottom:0;
-  width:1920px;
+  width:100vw;
   height:112px;
   z-index:6;
   display:flex;
