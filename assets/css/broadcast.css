@@ -135,7 +135,7 @@ html.is-chroma body{background:#00ff00;}
   top:0;
   z-index:6;
   width:calc(100vw - 400px);
-  height:110px;
+  height:108px;
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto;
   grid-template-rows:auto auto;
@@ -342,7 +342,7 @@ html.is-chroma body{background:#00ff00;}
 
 .player-row{
   position:relative;
-  height:calc((100vh - 298px) / 4);
+  height:calc((100vh - 294px) / 4);
   min-height:150px;
   padding:16px 22px 0;
   background:linear-gradient(90deg, rgba(255,255,255,.018), transparent 76%);
@@ -475,7 +475,7 @@ html.is-chroma body{background:#00ff00;}
   left:0;
   bottom:0;
   width:100vw;
-  height:110px;
+  height:108px;
   z-index:6;
   display:flex;
   align-items:center;
