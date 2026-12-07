@@ -135,42 +135,42 @@ html.is-chroma body{background:#00ff00;}
   top:0;
   z-index:6;
   width:calc(100vw - 400px);
-  height:32px;
+  height:56px;
   display:flex;
   align-items:center;
-  gap:10px;
-  padding:0 18px;
+  gap:14px;
+  padding:0 24px;
   pointer-events:none;
   color:var(--ink);
-  background:linear-gradient(180deg, rgba(5,9,18,.98) 0%, rgba(5,9,18,.94) 72%, rgba(5,9,18,.7) 100%);
-  border-bottom:1px solid rgba(216,176,95,.42);
-  box-shadow:0 6px 18px rgba(0,0,0,.2);
+  background:linear-gradient(180deg, rgba(5,9,18,.98) 0%, rgba(5,9,18,.93) 64%, rgba(5,9,18,.62) 100%);
+  border-bottom:1px solid rgba(216,176,95,.46);
+  box-shadow:0 8px 24px rgba(0,0,0,.24);
 }
 .gh-live{
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  height:18px;
-  padding:0 7px;
+  height:22px;
+  padding:0 8px;
   background:#c83232;
   color:#fff;
   font-family:var(--font-num);
-  font-size:9px;
+  font-size:10px;
   font-weight:700;
   letter-spacing:.14em;
 }
 .game-hud b{
   font-family:var(--font-display);
-  font-size:14px;
+  font-size:19px;
   font-weight:600;
   letter-spacing:.03em;
 }
 .gh-stage{
   font-family:var(--font-num);
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.14em;
   color:var(--gold);
-  padding-left:10px;
+  padding-left:14px;
   border-left:1px solid rgba(216,176,95,.3);
 }
 .gh-right{
