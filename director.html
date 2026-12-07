@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSPU SP.League · 导播台</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="assets/brand/league-mark-2026-27.png">
+<link rel="stylesheet" href="assets/css/director.css?v=20271207a">
+</head>
+<body>
+<header class="dir-head">
+  <div class="dir-brand">
+    <img src="assets/brand/league-mark-2026-27.png" alt="">
+    <div><b>SSPU SP.League</b><span>DIRECTOR CONSOLE / SEASON 02</span></div>
+  </div>
+  <div class="dir-head-right">
+    <span class="conn" id="conn">LOCAL / 8770</span>
+    <a href="broadcast.html" target="_blank">打开直播画面 ↗</a>
+  </div>
+</header>
+
+<main class="dir-main">
+  <section class="dir-col dir-controls">
+    <section class="panel">
+      <div class="panel-head"><h2>比赛信息</h2><span>MATCH INFO</span></div>
+      <div class="form-grid">
+        <label>赛事名称<input id="event" autocomplete="off"></label>
+        <label>阶段<input id="stage" autocomplete="off"></label>
+        <label>试合<input id="match" autocomplete="off"></label>
+        <label>局数<input id="round" autocomplete="off"></label>
+        <label>桌号<input id="table" autocomplete="off"></label>
+        <label>时间<input id="time" autocomplete="off"></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>四家信息</h2><span>TABLE SEATS</span></div>
+      <div class="players">
+        <div class="pcard" data-p="0"><span class="pseat">东</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
+        <div class="pcard" data-p="1"><span class="pseat">南</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
+        <div class="pcard" data-p="2"><span class="pseat">西</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
+        <div class="pcard" data-p="3"><span class="pseat">北</span><input data-f="team" placeholder="队伍"><input data-f="name" placeholder="选手"><input data-f="score" type="number" placeholder="点数"><input data-f="avatar" placeholder="头像路径"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>自动 OCR</h2><span>SCREEN READ</span></div>
+      <div class="ocr-tools">
+        <button id="capture" class="btn">截取屏幕</button>
+        <button id="ocr" class="btn primary">读取四家点数</button>
+        <label class="toggle"><input type="checkbox" id="autoOcr"> 自动读取（4 秒）</label>
+      </div>
+      <p class="hint">先截屏，再把四个框拖到雀魂四家的点数上；框的右下角可以缩放。框的坐标按屏幕原始像素保存。</p>
+      <div class="screen-wrap is-empty" id="screenWrap">
+        <img id="screenImg" alt="屏幕截图">
+        <div class="crop-box" data-b="0"><span>东</span><i></i></div>
+        <div class="crop-box" data-b="1"><span>南</span><i></i></div>
+        <div class="crop-box" data-b="2"><span>西</span><i></i></div>
+        <div class="crop-box" data-b="3"><span>北</span><i></i></div>
+      </div>
+      <div class="box-grid">
+        <div class="box-row"><b>东</b><input data-bx="0" data-k="x"> <input data-bx="0" data-k="y"> <input data-bx="0" data-k="w"> <input data-bx="0" data-k="h"></div>
+        <div class="box-row"><b>南</b><input data-bx="1" data-k="x"> <input data-bx="1" data-k="y"> <input data-bx="1" data-k="w"> <input data-bx="1" data-k="h"></div>
+        <div class="box-row"><b>西</b><input data-bx="2" data-k="x"> <input data-bx="2" data-k="y"> <input data-bx="2" data-k="w"> <input data-bx="2" data-k="h"></div>
+        <div class="box-row"><b>北</b><input data-bx="3" data-k="x"> <input data-bx="3" data-k="y"> <input data-bx="3" data-k="w"> <input data-bx="3" data-k="h"></div>
+      </div>
+      <div class="ocr-result" id="ocrResult">等待截屏。</div>
+    </section>
+
+    <div class="actions">
+      <button id="sync" class="btn primary big">同步到直播画面</button>
+      <button id="reset" class="btn">恢复示例</button>
+      <span id="status" class="status">未同步</span>
+    </div>
+  </section>
+
+  <section class="dir-col dir-preview">
+    <div class="preview-head"><b>LIVE PREVIEW</b><span>1920 × 1080 / 直播姬浏览器源</span></div>
+    <div class="preview-frame"><iframe id="preview" src="broadcast.html?demo=1&x=director" title="直播画面预览"></iframe></div>
+    <div class="preview-note">直播姬加载 <code>http://127.0.0.1:8770/broadcast.html</code>，尺寸 1920×1080。此页修改后会自动同步。</div>
+  </section>
+</main>
+
+<script src="assets/js/director.js?v=20271207a"></script>
+</body>
+</html>
