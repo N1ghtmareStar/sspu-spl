@@ -53,6 +53,9 @@ python -m http.server 8765 --bind 127.0.0.1
 - 默认背景透明，用于叠在雀魂画面上。
 - `broadcast.html?demo=1`：显示示意牌桌，用来单独预览版式。
 - `broadcast.html?chroma=1`：游戏区变纯绿，用于直播姬不支持透明时做色度键。
+- 听牌展示：在导播台勾选选手的「听牌」，填写待牌（如 `1m 4m 7m`、`2p 5p`、`1z 2z`、`白`、`发`、`中`；`0p/0m/0s` 为红五），直播画面会显示真实麻将牌面，并在听牌/非听牌间做上浮/下移动画。
+
+麻将牌面来自 [FluffyStuff/riichi-mahjong-tiles](https://github.com/FluffyStuff/riichi-mahjong-tiles)（CC0），已本地化到 `assets/tiles/`，不依赖外部 CDN。
 - 页面会自动轮询 `/api/state`；由导播台启动后，改分/改名会在 1 秒内同步。直接打开静态页时仍显示 HTML 内置的示例阵容。
 
 ### 导播台与自动 OCR

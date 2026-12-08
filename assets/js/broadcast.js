@@ -26,8 +26,27 @@
   function waitTokens(value) {
     var raw = String(value || '').trim();
     if (!raw) return [];
-    var tokens = raw.match(/[1-9][mpsz]|[1-7]z|[东南西北白发中]/g);
+    var tokens = raw.match(/[0-9][mpsz]|[1-7]z|[东南西北白发中]/gi);
     return tokens && tokens.length ? tokens : raw.split(/[\s,，/]+/).filter(Boolean);
+  }
+
+  function tileFile(token) {
+    var key = String(token).toLowerCase();
+    var honor = {
+      '東': 'Ton', '东': 'Ton', '南': 'Nan', '西': 'Shaa', '北': 'Pei',
+      '白': 'Haku', '發': 'Hatsu', '发': 'Hatsu', '中': 'Chun'
+    };
+    if (honor[token]) return honor[token];
+    var m = key.match(/^([0-9])([mpsz])$/);
+    if (!m) return '';
+    var n = Number(m[1]);
+    var suit = m[2];
+    if (n === 0) {
+      return ({ m: 'Man5-Dora', p: 'Pin5-Dora', s: 'Sou5-Dora' })[suit] || '';
+    }
+    if (suit === 'z') return ['Ton', 'Nan', 'Shaa', 'Pei', 'Haku', 'Hatsu', 'Chun'][n - 1] || '';
+    var prefix = ({ m: 'Man', p: 'Pin', s: 'Sou' })[suit];
+    return prefix ? prefix + n : '';
   }
 
   function renderWait(row, player) {
@@ -36,9 +55,14 @@
     var tokens = waitTokens(player.wait);
     list.textContent = '';
     tokens.forEach(function (token) {
+      var file = tileFile(token);
+      if (!file) return;
       var tile = document.createElement('span');
       tile.className = 'wait-tile';
-      tile.textContent = token;
+      var img = document.createElement('img');
+      img.src = 'assets/tiles/' + file + '.svg';
+      img.alt = token;
+      tile.appendChild(img);
       list.appendChild(tile);
     });
   }

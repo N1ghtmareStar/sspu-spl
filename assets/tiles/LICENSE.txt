@@ -1,0 +1,6 @@
+Riichi mahjong tile faces
+Source: https://github.com/FluffyStuff/riichi-mahjong-tiles
+Author: FluffyStuff (Kristján)
+License: CC0 1.0 Universal / public domain
+Files: Regular/Man1..9.svg, Pin1..9.svg, Sou1..9.svg, Ton/Nan/Shaa/Pei/Haku/Hatsu/Chun.svg, Man5-Dora/Pin5-Dora/Sou5-Dora.svg
+Downloaded from jsDelivr mirror of the upstream repository for the SSPU SP.League broadcast overlay.
