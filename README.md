@@ -82,7 +82,7 @@ OCR 使用步骤：
 
 OCR 优先使用 `rapidocr`，未安装时回退到 Windows OCR（`winocr`，中文语言包即可识别数字）。点数框只框数字本身，不要包含选手名或「POINTS」；框越紧越准。OCR 读取的是当前屏幕，不是浏览器里播放的视频，因此直播姬窗口不要盖住游戏点数。
 
-直播姬添加方式：素材 → 浏览器 → URL 填 `http://127.0.0.1:8765/broadcast.html` → 宽高 **严格 1920×1080**（不要填 1480 或自动尺寸）→ 位置 `(0,0)` → 放在游戏层上方。页面会按浏览器源的实际高度自适应，但 16:9 的 1080 高才是标准输出。游戏捕获建议直接铺满 1920×1080，左侧 400px 会被 UI 覆盖。
+直播姬添加方式：素材 → 浏览器 → URL 填 `http://127.0.0.1:8770/broadcast.html` → 宽高 **严格 1920×1080**（不要填 1480 或自动尺寸）→ 位置 `(0,0)` → 放在游戏层上方。页面会按浏览器源的实际高度自适应，但 16:9 的 1080 高才是标准输出。游戏捕获建议直接铺满 1920×1080，左侧 400px 会被 UI 覆盖。
 
 ## 数据更新
 
@@ -144,9 +144,9 @@ window.LEAGUE_DATA = {
 
 `data/archive-stats.js` 保存 120 个正赛半庄的完整统计：常规赛 84 局、半决赛 24 局、决赛 12 局，包含每队与每名选手的场次、顺位、PT 和平均顺位。`archive.html` 的“逐半庄选手数据”直接读取这份文件，按常规赛 / 半决赛 / 决赛切换；`archive-team.html` 用同一份文件生成每支队伍的历史详情页。
 
-`data/archive-advanced-stats.js` 保存逐局牌谱解析出的和牌率、放铳率、立直率、副露率。当前样本仍在补齐（公开牌谱源有频率限制），页面上未解析的选手显示 `—`；抓取脚本为 `tools/fetch_archive_paipu.py`，汇总脚本为 `tools/aggregate_paipu.py`。
+`data/archive-advanced-stats.js` 保存逐局牌谱解析出的和牌率、放铳率、立直率、副露率。目前覆盖 **71/120 个正赛半庄**；样本仍在补齐（公开牌谱源有频率限制），页面上未解析的选手显示 `—`。抓取脚本为 `tools/fetch_archive_paipu.py`，`tools/aggregate_paipu.py` 从牌谱缓存生成该文件。
 
-`data/archive-games.js` 保存第一届 120 个正赛半庄（84 常规 + 24 半决赛 + 12 决赛）与 2 局表演赛，`records.html` 用这份数据渲染逐局牌谱。它由 `tools/import_archive_csv.py` 从赛事牌谱 CSV 生成：
+`data/archive-games.js` 保存第一届 120 个正赛半庄（84 常规 + 24 半决赛 + 12 决赛）与 2 局表演赛，`records.html` 用这份数据渲染逐局牌谱。`tools/import_archive_csv.py` 从赛事牌谱 CSV 生成该文件及 `data/archive-stats.js`：
 
 ```powershell
 python tools/import_archive_csv.py "C:\path\to\牌谱记录.csv"
@@ -154,7 +154,7 @@ python tools/import_archive_csv.py "C:\path\to\牌谱记录.csv"
 
 脚本按雀魂 ID 将账号映射到上届 32 人名单；`松饼咖啡` 是决赛中特级保护动物会的替补，脚本将其 2 局计入 t6。CSV 里另有 2 局 2025-12-21 的表演赛，保留在档案中但不计入正式排名。上届团队总分与选手排名以赛事文档的官方口径为准；120 个正赛半庄的逐局牌谱用于明细、复算与展示。如果重新导出 CSV，重新运行脚本即可。
 
-> 逐局记录与旧赛事文档存在一处 **10 PT** 的归属差（青里纱 / 居云 的一局）：雀魂后台在同分时默认按座次决定顺位，而 SPL 规则按同分顺位马点处理，所以导出的逐局 PT 与官方排列不同。CSV 逐局求和时特级常规赛为 −31.5、武装为 −384.3；官方文档为 −21.5 / −394.3。`archive.html` 与 `archive-team.html` 采用官方总分，并在 `tools/import_archive_csv.py` 中用 `OFFICIAL_REGULAR_PLAYER_FIX` 记录这处校正；`records.html` 只展示逐局原始记录，不重新计算总分。
+> 逐局记录与旧赛事文档存在一处 **10 PT** 的归属差（青里纱 / 居云 的一局）：雀魂后台在同分时默认按座次决定顺位，而 SPL 规则按同分顺位马点处理，所以导出的逐局 PT 与官方排列不同。CSV 逐局求和时特级常规赛为 −31.5、武装为 −384.3；官方文档为 −21.5 / −394.3。`archive.html` 与 `archive-team.html` 采用官方总分，并在 `tools/import_archive_csv.py` 中用 `OFFICIAL_REGULAR_PLAYER_FIX` 记录这处校正；`records.html` 只展示逐局原始记录，不重新计算总分。该局个人名次统计将居云和青里纱都记为完整第二名；PT 则平分第二名 +5 与第三名 −15 的顺位马点，各使用 −5，最终 PT 均为 −6.4。原始雀魂顺位和 PT 保留，不覆盖。
 
 ## 管理员入口
 

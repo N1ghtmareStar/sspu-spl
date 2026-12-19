@@ -72,8 +72,8 @@
 常用生成/工具脚本：
 
 - `tools/build_data.py`：生成 S2 `data/league.js`、`data/demo.js`、队伍/选手 SVG（占位或改配置后重新生成）；
-- `tools/import_archive_csv.py`：从雀魂导出的 CSV 生成 `data/archive-games.js` 和 `data/archive-advanced-stats.js`；
-- `tools/aggregate_paipu.py`：汇总 `data/paipu-cache/` 里的雀魂牌谱 JSON 到 `archive-advanced-stats.js`；
+- `tools/import_archive_csv.py`：从雀魂导出的 CSV 生成 `data/archive-games.js` 和 `data/archive-stats.js`；
+- `tools/aggregate_paipu.py`：汇总 `data/paipu-cache/` 里的雀魂牌谱 JSON，生成 `data/archive-advanced-stats.js`；
 - `tools/build_rules_docx.py`：生成第二届规则 DOCX；
 - `tools/broadcast_server.py`：本地导播 + 静态服务 + OCR；
 - `tools/build_zip.py`：打包部署 zip 到上一级 `SSPU-SPL-Season02.zip`；
@@ -123,11 +123,12 @@ URL：`http://127.0.0.1:8770/director.html`，直播源 `http://127.0.0.1:8770/b
 
 服务端接口：
 
-- `GET /api/health`；
 - `GET /api/state`、`POST /api/state`（状态保存在 `data/broadcast-state.json`）；
-- `POST /api/screen`（截屏；默认先枚举并最小化标题含「导播台」/Director Console 的窗口，0.55 秒后抓屏再恢复）；
+- `GET /api/screen`、`POST /api/screen`（截屏；默认先枚举并最小化标题含「导播台」/Director Console 的窗口，0.55 秒后抓屏再恢复）；
 - `POST /api/ocr`（抓屏 + 裁切四个点数框 + 旋转 + 灰度/对比度/放大 + 数字识别）；
 - 静态文件（root = 项目目录）。
+
+当前服务没有实现 `/api/health` 路由；不要将其作为可用的健康检查接口。
 
 OCR 要点：
 
@@ -227,3 +228,32 @@ node --check assets/js/director.js
 - 先确认服务的真实端口/状态，再回复“可访问”；
 - 改动前先看的文件：`data/league.js` 的 `meta`、`tools/build_data.py` 的 `TEAMS/ROSTERS`、`assets/js/pages.js` 的 `P.broadcast` 相关、`assets/js/broadcast.js`/`director.js`、`tools/broadcast_server.py`；
 - 任何数据层变化都应该能通过 `node --check`，并重新生成/检查 `data/league.js`、`archive*.js` 和 zip。
+
+## 12. 第三阶段 C2：成绩导入预检与重复成绩保护（已完成）
+
+C2 已完成实施及最终完整回归。导入流程先在独立临时对象中预检并生成变更摘要，只有用户明确确认后才保存草稿并应用候选数据；预检失败或取消不会替换当前赛事数据。
+
+主要保护：
+
+- 校验重复队伍、选手、比赛日、桌次及赛果记录，并验证成绩引用、选手所属队伍、四个座位、整数点数和每半庄总分精确为 100,000。
+- 赛程明确列出四支队伍时，继续核对赛果阵容。半决赛/决赛的动态晋级资格依赖排名；当桌次没有明确列出四队时，导入预检无法从候选数据可靠证明资格，因此拒绝包含该桌赛果的整批导入，不推断或改变晋级规则。
+- 导入数据始终属于 `import-unverified` 来源，不能直接发布。
+- 草稿保存结果无法确认时，不自动重试、不覆盖或清理可能已写入的草稿，也不应用候选数据；冲突副本回读结果无法确认时会明确提示用户先检查草稿状态。
+
+验证结果：完整 Playwright 测试 **42/42 通过**；`assets/js/core.js`、`assets/js/admin.js`、`tests/site.spec.js` 的 `node --check` 均通过；`git diff --check` 通过。
+
+兼容限制：部分缺少必要 `no` 或 `stage` 字段的旧格式文件会被严格预检拒绝。即使导入成功，导入数据仍是未验证来源，不能直接发布。
+
+## 13. 第三阶段 D1-B1：导播服务端状态与截图安全（有条件结项）
+
+D1-B1 已有条件结项，范围仅包括服务端状态 schema 校验与旧字段兼容、JSON/PNG 原子替换、状态完整事务线程锁、独立截图锁及隔离测试。D1-A 的令牌认证、静态资源保护和本地/静态模式隔离保持不变。
+
+独立只读验收未发现 P0/P1 问题，未发现状态锁死锁，也未发现原子替换失败会主动覆盖旧目标的问题。实施阶段报告的隔离测试为 21/21 通过。验收时未运行服务或测试，未访问真实导播状态、截图或牌谱缓存。
+
+已知限制：
+
+- **P2：显式重置只由前端确认框保护。** `director.js` 的恢复按钮先执行 `confirm()`，再发送 `POST {}`；服务端收到持有效令牌的空对象请求即执行重置，无法证明请求经过用户确认。普通 GET、非空 POST 和自动错误恢复不会触发该重置。不得将前端确认描述为服务端强制授权。若要加强服务端恢复授权，应另行设计，不属于本次结项范围。
+- **P3：**原子写入临时文件清理失败时，错误诊断未完整保留原始写入原因。
+- **P3：**截图并发测试没有同步屏障，不能稳定证明两次写入实际重叠。
+
+本阶段不再修改代码；不启动正式导播服务，不读写真实状态 JSON、截图或牌谱缓存，不开始 D1-B2。

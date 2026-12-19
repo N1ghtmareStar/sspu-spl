@@ -1,0 +1,4 @@
+# Optional Windows Graphics Capture support for explicitly selected windows.
+# Install only when enabling WGC; windows-capture declares NumPy and OpenCV
+# as dependencies, so desktop-only installations remain unchanged.
+windows-capture==2.0.1

@@ -5,6 +5,12 @@
   var screenW = 1920, screenH = 1080;
   var autoTimer = null;
   var busy = false;
+  var formRevision = 0;
+  var syncRequestSequence = 0;
+  var localMode = !!document.querySelector('meta[name="director-local-mode"]');
+  var tokenMeta = document.querySelector('meta[name="director-api-token"]');
+  var apiToken = tokenMeta ? tokenMeta.getAttribute('content') : '';
+  var sessionExpired = false;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -14,9 +20,29 @@
     el.textContent = msg;
     el.className = 'status' + (err ? ' err' : '');
   }
+  function setConnection(label) {
+    var el = $('#conn');
+    if (el) el.textContent = label;
+  }
+  function disableApiControls() {
+    ['sync', 'capture', 'ocr', 'reset', 'autoOcr'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.disabled = true;
+    });
+  }
   function fmt(n) {
     n = Number(n);
     return Number.isFinite(n) ? n.toLocaleString('en-US') : '';
+  }
+  function markFormChanged() {
+    formRevision++;
+  }
+  function onStateFormChange(event) {
+    var target = event.target;
+    if (target && typeof target.matches === 'function' &&
+        target.matches('#event, #date, #match, #round, #table, #time, .pcard input, .pcard select, .box-row input, .box-row select')) {
+      markFormChanged();
+    }
   }
 
   function collect() {
@@ -46,6 +72,7 @@
   }
 
   function fill(s) {
+    markFormChanged();
     state = s;
     ['event', 'date', 'match', 'round', 'table', 'time'].forEach(function (k) {
       var el = document.getElementById(k);
@@ -94,7 +121,20 @@
   }
 
   async function api(path, opts) {
-    var res = await fetch(path, Object.assign({ cache: 'no-store' }, opts || {}));
+    if (!localMode || !apiToken || sessionExpired) {
+      throw new Error('本地安全会话不可用；请从启动脚本打开导播台并刷新页面。');
+    }
+    var request = Object.assign({ cache: 'no-store' }, opts || {});
+    request.headers = Object.assign({}, request.headers || {});
+    request.headers['X-Director-Token'] = apiToken;
+    var res = await fetch(path, request);
+    if (res.status === 401) {
+      sessionExpired = true;
+      setConnection('SESSION EXPIRED');
+      setStatus('本地安全会话已失效；请刷新页面重新连接。', true);
+      disableApiControls();
+      throw new Error('本地安全会话已失效；请刷新页面重新连接。');
+    }
     var raw = await res.text();
     var data;
     try { data = JSON.parse(raw); } catch (_) { throw new Error('服务返回了非 JSON 内容，请确认打开的是 8770 端口'); }
@@ -103,25 +143,46 @@
   }
 
   async function load() {
+    if (!localMode) {
+      setConnection('STATIC / LOCAL ONLY');
+      setStatus('导播控制仅在本地服务模式可用；静态托管不会连接本机服务。', true);
+      disableApiControls();
+      return;
+    }
+    if (!apiToken) {
+      setConnection('SESSION MISSING');
+      setStatus('未取得本地安全会话；请通过启动脚本重新打开导播台。', true);
+      disableApiControls();
+      return;
+    }
     try {
       fill(await api('/api/state'));
+      setConnection('LOCAL / 8770');
       setStatus('已连接导播服务');
     } catch (err) {
-      setStatus('未连接 8770 服务：' + err.message, true);
+      if (!sessionExpired) {
+        setConnection('DISCONNECTED');
+        setStatus('未连接 8770 服务：' + err.message, true);
+      }
     }
   }
 
   async function sync() {
+    var requestSequence = ++syncRequestSequence;
+    var requestRevision = formRevision;
     try {
       var data = await api('/api/state', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(collect())
       });
+      if (requestSequence !== syncRequestSequence || requestRevision !== formRevision) return;
       fill(data.state);
       setStatus('已同步到直播画面 · ' + new Date().toLocaleTimeString());
     } catch (err) {
-      setStatus('同步失败：' + err.message, true);
+      if (requestSequence === syncRequestSequence && requestRevision === formRevision) {
+        setStatus('同步失败：' + err.message, true);
+      }
     }
   }
 
@@ -152,19 +213,52 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ boxes: collect().ocr_boxes, minimize: !silent })
       });
+      var seats = ['东', '南', '西', '北'];
+      var scores = Array.isArray(data.scores) ? data.scores : [];
+      var texts = Array.isArray(data.texts) ? data.texts : [];
       var ok = 0;
-      (data.scores || []).forEach(function (score, i) {
-        if (score == null) return;
+      var failedSeats = [];
+      seats.forEach(function (seat, i) {
+        var score = scores[i];
+        if (typeof score !== 'number' || !Number.isFinite(score)) {
+          failedSeats.push(seat);
+          return;
+        }
         var card = $$('.pcard')[i];
-        if (!card) return;
+        if (!card) {
+          failedSeats.push(seat);
+          return;
+        }
         $('[data-f="score"]', card).value = score;
         ok++;
       });
-      $('#ocrResult').textContent = '识别结果：' + (data.texts || []).map(function (t, i) {
-        return ['东', '南', '西', '北'][i] + ' ' + (data.scores[i] == null ? '—' : data.scores[i]) + (t ? ' [' + t + ']' : '');
+      if (ok) markFormChanged();
+      $('#ocrResult').textContent = '识别结果：' + seats.map(function (seat, i) {
+        var score = scores[i];
+        var text = texts[i] || '';
+        return seat + ' ' + (score == null ? '—' : score) + (text ? ' [' + text + ']' : '');
       }).join('\n');
-      setStatus(ok ? ('OCR 更新 ' + ok + ' 家，正在同步…') : 'OCR 未读到点数，请调整框', !ok);
-      if (ok) await sync();
+      if (!ok) {
+        setStatus('OCR 未读到点数：' + failedSeats.join('、') + '；原点数未修改', true);
+        return;
+      }
+
+      var blankFailedSeats = failedSeats.filter(function (seat) {
+        var card = $$('.pcard')[seats.indexOf(seat)];
+        var input = card && $('[data-f="score"]', card);
+        return !input || !input.value.trim();
+      });
+      if (blankFailedSeats.length) {
+        setStatus('OCR 更新 ' + ok + ' 家；未识别：' + failedSeats.join('、') +
+          '；' + blankFailedSeats.join('、') + ' 点数为空，本次未同步。', true);
+        return;
+      }
+
+      var failureNote = failedSeats.length
+        ? '；' + failedSeats.join('、') + ' 未识别，保留原点数'
+        : '';
+      setStatus('OCR 更新 ' + ok + ' 家' + failureNote + '，正在同步…');
+      await sync();
     } catch (err) {
       setStatus('OCR 失败：' + err.message, true);
     } finally {
@@ -203,6 +297,7 @@
       box.addEventListener('pointerup', function () {
         start = null;
         if (state.ocr_boxes) {
+          markFormChanged();
           var row = $$('.box-row')[i];
           ['x', 'y', 'w', 'h'].forEach(function (k) {
             $('[data-k="' + k + '"]', row).value = state.ocr_boxes[i][k];
@@ -231,11 +326,14 @@
   }
 
   function bind() {
+    document.addEventListener('input', onStateFormChange);
+    document.addEventListener('change', onStateFormChange);
     $('#sync').addEventListener('click', sync);
     $('#capture').addEventListener('click', capture);
     $('#ocr').addEventListener('click', function () { ocr(false); });
     $('#reset').addEventListener('click', async function () {
       if (!confirm('恢复为示例阵容？会覆盖当前导播状态。')) return;
+      markFormChanged();
       try {
         fill(await api('/api/state', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) }));
         setStatus('已恢复示例');

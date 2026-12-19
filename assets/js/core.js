@@ -113,19 +113,275 @@
   SPL.isPreview = params.has('preview');
   SPL.isStatic = params.has('static');
   SPL.isAdmin = document.body && document.body.dataset.page === 'admin';
-  const DRAFT_KEY = 'spl-league-draft-v1';
+  const DRAFT_KEY = 'spl-league-draft-v3';
+  const DEMO_DRAFT_KEY = 'spl-league-demo-draft-v3';
+  const LEGACY_DRAFT_KEY = 'spl-league-draft-v1';
+  const DRAFT_SCHEMA_VERSION = 3;
+  const DRAFT_LOCK = 'spl-league-draft-v3-write';
+  const CONFLICT_PREFIX = 'spl-league-conflict-v3:';
+  const APPROVED_BASE_RELEASE_ID = ''; // Set only with a reviewed formal data release.
+  const preparedImports = new WeakMap();
+  let dataOrigin = 'unknown';
+  let verifiedBaseReleaseId = null;
+  let activeBaseReleaseId = null;
+  const tabId = createId();
+
+  Object.defineProperty(SPL, 'dataOrigin', { configurable: false, enumerable: true, get: () => dataOrigin });
+  Object.defineProperty(SPL, 'baseReleaseId', { configurable: false, enumerable: true, get: () => activeBaseReleaseId });
+
+  function createId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    const bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('') + '-' + Date.now().toString(36);
+  }
+
+  function cloneData(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function mainDraftKey(workspace) {
+    return workspace === 'demo' ? DEMO_DRAFT_KEY : DRAFT_KEY;
+  }
+
+  function conflictPrefix(workspace) {
+    return CONFLICT_PREFIX + (workspace === 'demo' ? 'demo:' : 'season:');
+  }
+
+  function parseDraftRecord(raw) {
+    if (raw == null) return { status: 'missing', record: null };
+    try {
+      const record = JSON.parse(raw);
+      if (!record || record.schemaVersion !== DRAFT_SCHEMA_VERSION ||
+          typeof record.revision !== 'string' || !record.revision ||
+          !(record.parentRevision === null || typeof record.parentRevision === 'string') ||
+          !(record.baseReleaseId === null || typeof record.baseReleaseId === 'string') ||
+          (record.workspace !== 'season' && record.workspace !== 'demo') ||
+          typeof record.savedAt !== 'string' ||
+          !record.data || !Array.isArray(record.data.teams)) {
+        return { status: 'corrupt', record: null, raw };
+      }
+      return { status: 'valid', record, raw };
+    } catch (error) {
+      return { status: 'corrupt', record: null, raw };
+    }
+  }
+
+  function notifyDraftChange(workspace, revision) {
+    const detail = { workspace, revision, tabId };
+    try {
+      if (draftChannel) draftChannel.postMessage(detail);
+    } catch (error) {
+      // Storage events remain the fallback notification channel.
+    }
+  }
+
+  let draftChannel = null;
+  try {
+    if (typeof window.BroadcastChannel === 'function') draftChannel = new BroadcastChannel('spl-league-draft-v3');
+  } catch (error) {
+    draftChannel = null;
+  }
+  if (draftChannel) {
+    draftChannel.addEventListener('message', event => {
+      const detail = event.data;
+      if (detail && detail.tabId !== tabId) {
+        window.dispatchEvent(new CustomEvent('spl-draft-updated', { detail }));
+      }
+    });
+  }
+  window.addEventListener('storage', event => {
+    if (event.key === DRAFT_KEY || event.key === DEMO_DRAFT_KEY) {
+      const parsed = parseDraftRecord(event.newValue);
+      window.dispatchEvent(new CustomEvent('spl-draft-updated', {
+        detail: { workspace: event.key === DEMO_DRAFT_KEY ? 'demo' : 'season', revision: parsed.record && parsed.record.revision, tabId: null }
+      }));
+    }
+  });
+
+  function readDraftRecord(workspace) {
+    try {
+      return parseDraftRecord(localStorage.getItem(mainDraftKey(workspace)));
+    } catch (error) {
+      return { status: 'unavailable', record: null, error };
+    }
+  }
+
+  function readLegacyDraft() {
+    try {
+      const raw = localStorage.getItem(LEGACY_DRAFT_KEY);
+      if (raw == null) return { status: 'missing', data: null };
+      const parsed = JSON.parse(raw);
+      const legacyData = parsed && parsed.schemaVersion === 2 ? parsed.data : parsed;
+      if (!legacyData || !Array.isArray(legacyData.teams)) return { status: 'corrupt', data: null, raw };
+      return { status: 'legacy', data: legacyData, raw };
+    } catch (error) {
+      return { status: 'unavailable', data: null, error };
+    }
+  }
+
+  function writeConflictCopy(data, expectedRevision, actualRevision, workspace, baseReleaseId) {
+    const prefix = conflictPrefix(workspace);
+    for (let attempt = 0; attempt < 8; attempt += 1) {
+      const id = createId();
+      const key = prefix + id;
+      if (localStorage.getItem(key) !== null) continue;
+      const record = {
+        schemaVersion: 1,
+        id,
+        workspace,
+        expectedRevision,
+        actualRevision,
+        baseReleaseId,
+        savedAt: new Date().toISOString(),
+        data: cloneData(data)
+      };
+      const serialized = JSON.stringify(record);
+      localStorage.setItem(key, serialized);
+      if (localStorage.getItem(key) === serialized) return { status: 'saved', id, record };
+      return { status: 'uncertain', id };
+    }
+    return { status: 'collision' };
+  }
+
+  async function saveDraftData(data, expectedRevision, baseReleaseId) {
+    const workspace = SPL.isDemo ? 'demo' : 'season';
+    if (!navigator.locks || typeof navigator.locks.request !== 'function') return { status: 'lock-unavailable' };
+    let outcome = { status: 'lock-error' };
+    try {
+      await navigator.locks.request(DRAFT_LOCK + ':' + workspace, { mode: 'exclusive', ifAvailable: true }, lock => {
+        if (!lock) {
+          outcome = { status: 'lock-busy' };
+          return;
+        }
+        const current = readDraftRecord(workspace);
+        if (current.status !== 'valid' && current.status !== 'missing') {
+          outcome = { status: current.status, error: current.error, raw: current.raw };
+          return;
+        }
+        const currentRevision = current.status === 'valid' ? current.record.revision : null;
+        if (currentRevision !== expectedRevision) {
+          try {
+            const copy = writeConflictCopy(data, expectedRevision, currentRevision, workspace, baseReleaseId);
+            outcome = copy.status === 'saved'
+              ? { status: 'conflict', current: current.record || null, conflictId: copy.id }
+              : { status: 'conflict-copy-' + copy.status, current: current.record || null };
+          } catch (error) {
+            outcome = { status: 'conflict-copy-error', current: current.record || null, error };
+          }
+          return;
+        }
+        try {
+          const record = {
+            schemaVersion: DRAFT_SCHEMA_VERSION,
+            revision: createId(),
+            parentRevision: currentRevision,
+            baseReleaseId,
+            savedAt: new Date().toISOString(),
+            workspace,
+            data: cloneData(data)
+          };
+          const serialized = JSON.stringify(record);
+          localStorage.setItem(mainDraftKey(workspace), serialized);
+          const verify = readDraftRecord(workspace);
+          if (verify.status !== 'valid' || verify.record.revision !== record.revision) {
+            outcome = { status: 'uncertain', record };
+            return;
+          }
+          outcome = { status: 'saved', record };
+        } catch (error) {
+          outcome = { status: 'storage-error', error };
+        }
+      });
+    } catch (error) {
+      return { status: 'lock-error', error };
+    }
+    if (outcome.status === 'saved') notifyDraftChange(workspace, outcome.record.revision);
+    return outcome;
+  }
 
   SPL.draft = {
-    read() {
-      try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) { return null; }
+    readRecord(workspace) {
+      return readDraftRecord(workspace || (SPL.isDemo ? 'demo' : 'season'));
     },
-    write(data) {
-      const payload = JSON.parse(JSON.stringify(data));
-      payload.savedAt = new Date().toISOString();
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
-      return payload;
+    readLegacy: readLegacyDraft,
+    async save(data, expectedRevision) {
+      return saveDraftData(data, expectedRevision,
+        dataOrigin === 'canonical' ? activeBaseReleaseId : null);
     },
-    clear() { localStorage.removeItem(DRAFT_KEY); }
+    async saveUnverifiedImport(data, expectedRevision) {
+      return saveDraftData(data, expectedRevision, null);
+    },
+    listConflicts(workspace) {
+      const prefix = conflictPrefix(workspace || (SPL.isDemo ? 'demo' : 'season'));
+      try {
+        const copies = [];
+        for (let i = 0; i < localStorage.length; i += 1) {
+          const key = localStorage.key(i);
+          if (!key || key.indexOf(prefix) !== 0) continue;
+          const raw = localStorage.getItem(key);
+          try {
+            const record = JSON.parse(raw);
+            if (record && record.schemaVersion === 1 && record.data && Array.isArray(record.data.teams)) {
+              copies.push({ id: record.id, savedAt: record.savedAt, expectedRevision: record.expectedRevision, actualRevision: record.actualRevision });
+            }
+          } catch (error) { }
+        }
+        return { status: 'ok', copies };
+      } catch (error) {
+        return { status: 'unavailable', copies: [], error };
+      }
+    },
+    readConflict(id, workspace) {
+      const key = conflictPrefix(workspace || (SPL.isDemo ? 'demo' : 'season')) + String(id || '');
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw == null) return { status: 'missing', record: null };
+        const record = JSON.parse(raw);
+        if (!record || record.schemaVersion !== 1 || record.id !== String(id) || !record.data || !Array.isArray(record.data.teams)) {
+          return { status: 'corrupt', record: null, raw };
+        }
+        return { status: 'valid', record };
+      } catch (error) {
+        return { status: 'unavailable', record: null, error };
+      }
+    },
+    async removeConflict(id, workspace) {
+      const key = conflictPrefix(workspace || (SPL.isDemo ? 'demo' : 'season')) + String(id || '');
+      if (!navigator.locks || typeof navigator.locks.request !== 'function') return { status: 'lock-unavailable' };
+      try {
+        return await navigator.locks.request(DRAFT_LOCK + ':' + (workspace || (SPL.isDemo ? 'demo' : 'season')), { mode: 'exclusive', ifAvailable: true }, lock => {
+          if (!lock) return { status: 'lock-busy' };
+          try {
+            if (localStorage.getItem(key) === null) return { status: 'missing' };
+            localStorage.removeItem(key);
+            return { status: 'removed' };
+          } catch (error) { return { status: 'storage-error', error }; }
+        });
+      } catch (error) {
+        return { status: 'lock-error', error };
+      }
+    },
+    async clear(expectedRevision) {
+      const workspace = SPL.isDemo ? 'demo' : 'season';
+      if (!navigator.locks || typeof navigator.locks.request !== 'function') return { status: 'lock-unavailable' };
+      try {
+        return await navigator.locks.request(DRAFT_LOCK + ':' + workspace, { mode: 'exclusive', ifAvailable: true }, lock => {
+          if (!lock) return { status: 'lock-busy' };
+          const current = readDraftRecord(workspace);
+          if (current.status !== 'valid' && current.status !== 'missing') return { status: current.status };
+          const currentRevision = current.status === 'valid' ? current.record.revision : null;
+          if (currentRevision !== expectedRevision) return { status: 'conflict', current: current.record || null };
+          try {
+            localStorage.removeItem(mainDraftKey(workspace));
+            return readDraftRecord(workspace).status === 'missing' ? { status: 'cleared' } : { status: 'uncertain' };
+          } catch (error) { return { status: 'storage-error', error }; }
+        });
+      } catch (error) {
+        return { status: 'lock-error', error };
+      }
+    }
   };
 
   function loadScript(src) {
@@ -211,9 +467,246 @@
     return { meta, teams, teamMap, playerMap, schedule, results, penalties, raw };
   }
 
-  SPL.adopt = function (raw) {
+  function isRecord(value) {
+    return !!value && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function prepareImport(raw) {
+    if (!isRecord(raw)) throw new Error('导入数据根节点必须是对象。');
+    const source = cloneData(raw);
+    delete source.teamMap;
+    delete source.playerMap;
+    delete source.raw;
+
+    const errors = [];
+    const isFiniteNumeric = value =>
+      typeof value === 'number' && Number.isFinite(value) ||
+      typeof value === 'string' && /^-?(?:\d+\.?\d*|\.\d+)$/.test(value.trim()) &&
+        Number.isFinite(Number(value));
+    if (!Array.isArray(source.teams) || source.teams.length === 0) errors.push('teams 必须是非空数组。');
+    if (!Array.isArray(source.schedule) || source.schedule.length === 0) errors.push('schedule 必须是非空数组。');
+    if (source.meta != null && !isRecord(source.meta)) errors.push('meta 必须是对象。');
+    if (source.results != null && !Array.isArray(source.results)) errors.push('results 必须是数组。');
+    if (source.penalties != null && !Array.isArray(source.penalties)) errors.push('penalties 必须是数组。');
+    if (isRecord(source.meta)) {
+      if (source.meta.uma != null &&
+          (!Array.isArray(source.meta.uma) || source.meta.uma.length !== 4 ||
+           source.meta.uma.some(value => !isFiniteNumeric(value)))) {
+        errors.push('meta.uma 必须包含四个有限数值。');
+      }
+      ['returnPoints', 'carryRatio'].forEach(key => {
+        if (Object.prototype.hasOwnProperty.call(source.meta, key) && !isFiniteNumeric(source.meta[key])) {
+          errors.push(`meta.${key} 必须是有限数值。`);
+        }
+      });
+    }
+    if (errors.length) throw new Error(errors.join(' '));
+
+    const teamIds = new Set();
+    const playerIds = new Set();
+    const playerTeams = new Map();
+    source.teams.forEach((team, teamIndex) => {
+      if (!isRecord(team) || typeof team.id !== 'string' || !team.id.trim()) {
+        errors.push(`第 ${teamIndex + 1} 支队伍缺少有效 id。`);
+        return;
+      }
+      if (teamIds.has(team.id)) errors.push(`队伍 id 重复：${team.id}。`);
+      teamIds.add(team.id);
+      if (!Array.isArray(team.players)) {
+        errors.push(`队伍 ${team.id} 的 players 必须是数组。`);
+        return;
+      }
+      team.players.forEach((player, playerIndex) => {
+        if (!isRecord(player) || typeof player.id !== 'string' || !player.id.trim()) {
+          errors.push(`队伍 ${team.id} 的第 ${playerIndex + 1} 名选手缺少有效 id。`);
+          return;
+        }
+        if (playerIds.has(player.id)) errors.push(`选手 id 重复：${player.id}。`);
+        playerIds.add(player.id);
+        playerTeams.set(player.id, team.id);
+      });
+    });
+
+    const scheduleById = new Map();
+    const scheduleNumbers = new Set();
+    source.schedule.forEach((day, dayIndex) => {
+      if (!isRecord(day) || typeof day.id !== 'string' || !day.id.trim()) {
+        errors.push(`第 ${dayIndex + 1} 个比赛日缺少有效 id。`);
+        return;
+      }
+      if (scheduleById.has(day.id)) errors.push(`比赛日 id 重复：${day.id}。`);
+      const dayNo = Number(day.no);
+      if (!Number.isInteger(dayNo) || dayNo <= 0) {
+        errors.push(`比赛日 ${day.id} 缺少有效场次编号。`);
+      } else if (scheduleNumbers.has(dayNo)) {
+        errors.push(`比赛日场次编号重复：${dayNo}。`);
+      }
+      scheduleNumbers.add(dayNo);
+      if (!['regular', 'semifinal', 'final'].includes(day.stage)) {
+        errors.push(`比赛日 ${day.id} 的 stage 无效。`);
+      }
+      if (!Array.isArray(day.tables)) {
+        errors.push(`比赛日 ${day.id} 的 tables 必须是数组。`);
+        return;
+      }
+      const tables = new Map();
+      day.tables.forEach((table, tableIndex) => {
+        if (!isRecord(table) || !Number.isInteger(Number(table.no)) || Number(table.no) <= 0) {
+          errors.push(`比赛日 ${day.id} 的第 ${tableIndex + 1} 桌缺少有效桌号。`);
+          return;
+        }
+        const tableNo = Number(table.no);
+        if (tables.has(tableNo)) errors.push(`比赛日 ${day.id} 的桌号重复：${tableNo}。`);
+        if (!Array.isArray(table.teams)) {
+          errors.push(`比赛日 ${day.id} 第 ${tableNo} 桌的 teams 必须是数组。`);
+        } else if (table.teams.length !== 0 && table.teams.length !== 4) {
+          errors.push(`比赛日 ${day.id} 第 ${tableNo} 桌必须配置 0 或 4 支队伍。`);
+        } else if (table.teams.length === 4) {
+          const assigned = new Set();
+          table.teams.forEach(teamId => {
+            if (typeof teamId !== 'string' || !teamIds.has(teamId)) {
+              errors.push(`比赛日 ${day.id} 第 ${tableNo} 桌引用无效队伍：${String(teamId)}。`);
+            }
+            if (assigned.has(teamId)) errors.push(`比赛日 ${day.id} 第 ${tableNo} 桌队伍重复：${teamId}。`);
+            assigned.add(teamId);
+          });
+        }
+        tables.set(tableNo, table);
+      });
+      scheduleById.set(day.id, tables);
+    });
+
+    const resultKeys = new Set();
+    const resultIds = new Set();
+    (source.results || []).forEach((result, resultIndex) => {
+      if (!isRecord(result)) {
+        errors.push(`第 ${resultIndex + 1} 条赛果必须是对象。`);
+        return;
+      }
+      const dayId = result.dayId || result.day;
+      const tableNo = Number(result.table);
+      if (typeof dayId !== 'string' || !scheduleById.has(dayId)) {
+        errors.push(`第 ${resultIndex + 1} 条赛果引用了无效比赛日。`);
+        return;
+      }
+      const dayTables = scheduleById.get(dayId);
+      if (!Number.isInteger(tableNo) || tableNo <= 0 || !dayTables.has(tableNo)) {
+        errors.push(`赛果 ${dayId} 的桌号无效或不存在：${String(result.table)}。`);
+        return;
+      }
+      const scheduledDay = source.schedule.find(day => day && day.id === dayId);
+      if (!scheduledDay || result.stage !== scheduledDay.stage) {
+        errors.push(`赛果 ${dayId} 第 ${tableNo} 桌的 stage 与比赛日不一致。`);
+      }
+      const key = `${dayId}::${tableNo}`;
+      if (resultKeys.has(key)) errors.push(`重复赛果：比赛日 ${dayId} 第 ${tableNo} 桌。`);
+      resultKeys.add(key);
+      if (result.id != null) {
+        if (typeof result.id !== 'string' || !result.id.trim()) errors.push(`赛果 ${key} 的 id 无效。`);
+        else if (resultIds.has(result.id)) errors.push(`赛果 id 重复：${result.id}。`);
+        resultIds.add(result.id);
+      }
+
+      if (result.halves != null && !Array.isArray(result.halves)) {
+        errors.push(`赛果 ${key} 的 halves 必须是数组。`);
+        return;
+      }
+      const halves = Array.isArray(result.halves)
+        ? result.halves
+        : [result.first_half, result.second_half].filter(Boolean);
+      if (!halves.length) {
+        errors.push(`赛果 ${key} 没有半庄数据。`);
+        return;
+      }
+      halves.forEach((half, halfIndex) => {
+        if (!isRecord(half)) {
+          errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄结构无效。`);
+          return;
+        }
+        if (half.seats != null && !Array.isArray(half.seats)) {
+          errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄的 seats 必须是数组。`);
+          return;
+        }
+        const seats = Array.isArray(half.seats)
+          ? half.seats
+          : ['east', 'south', 'west', 'north'].map(direction => half[direction]).filter(Boolean);
+        if (seats.length !== 4) {
+          errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄必须有四个座位。`);
+          return;
+        }
+        const seenTeams = new Set();
+        const seenPlayers = new Set();
+        let total = 0;
+        seats.forEach((seat, seatIndex) => {
+          if (!isRecord(seat)) {
+            errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄第 ${seatIndex + 1} 座结构无效。`);
+            return;
+          }
+          const teamId = seat.teamId || seat.team_id;
+          const playerId = seat.playerId || seat.player_id;
+          if (typeof teamId !== 'string' || !teamIds.has(teamId)) {
+            errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄引用无效队伍：${String(teamId)}。`);
+          }
+          if (seenTeams.has(teamId)) errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄队伍重复：${teamId}。`);
+          seenTeams.add(teamId);
+          if (typeof playerId !== 'string' || !playerIds.has(playerId)) {
+            errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄引用无效选手：${String(playerId)}。`);
+          } else if (playerTeams.get(playerId) !== teamId) {
+            errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄选手 ${playerId} 不属于队伍 ${teamId}。`);
+          }
+          if (seenPlayers.has(playerId)) errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄选手重复：${playerId}。`);
+          seenPlayers.add(playerId);
+          const score = seat.score;
+          if (!isFiniteNumeric(score) || !Number.isInteger(Number(score))) {
+            errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄第 ${seatIndex + 1} 座点数必须是有限整数。`);
+          } else {
+            total += Number(score);
+          }
+        });
+        if (seats.length === 4 && total !== 100000) {
+          errors.push(`赛果 ${key} 第 ${halfIndex + 1} 半庄点数合计 ${total.toLocaleString('zh-CN')}，必须为 100,000。`);
+        }
+        const scheduledTeams = dayTables.get(tableNo).teams || [];
+        if ((scheduledDay.stage === 'semifinal' || scheduledDay.stage === 'final') &&
+            scheduledTeams.length !== 4) {
+          errors.push(`赛果 ${key} 属于未明确列出四支参赛队伍的动态晋级桌次，无法可靠验证晋级资格；为避免错误导入，整批导入已拒绝。`);
+        }
+        if (scheduledTeams.length === 4 && seats.length === 4 &&
+            seats.some(seat => !scheduledTeams.includes(seat.teamId || seat.team_id))) {
+          errors.push(`赛果 ${key} 的队伍与赛程桌次阵容不一致。`);
+        }
+      });
+    });
+
+    (source.penalties || []).forEach((penalty, index) => {
+      if (!isRecord(penalty) || typeof penalty.teamId !== 'string' || !teamIds.has(penalty.teamId) ||
+          !isFiniteNumeric(penalty.pt)) {
+        errors.push(`第 ${index + 1} 条处罚记录结构无效或引用了无效队伍。`);
+      }
+    });
+    if (errors.length) throw new Error(errors.join(' '));
+
+    const runtime = normalize(source);
+    if (runtime.results.length !== (source.results || []).length) {
+      throw new Error('部分赛果无法规范化；为避免静默丢弃，整批导入已拒绝。');
+    }
+    const recordData = {
+      meta: cloneData(runtime.meta),
+      teams: cloneData(runtime.teams),
+      schedule: cloneData(runtime.schedule),
+      results: cloneData(runtime.results),
+      penalties: cloneData(runtime.penalties)
+    };
+    const prepared = { data: recordData };
+    preparedImports.set(prepared, runtime);
+    return Object.freeze(prepared);
+  }
+
+  function adoptData(raw, origin, baseReleaseId) {
     const data = raw && raw.teamMap ? raw : normalize(raw);
     SPL.data = data;
+    dataOrigin = origin;
+    activeBaseReleaseId = origin === 'canonical' ? baseReleaseId : null;
     SPL.meta = data.meta;
     SPL.teams = data.teams;
     SPL.teamMap = data.teamMap;
@@ -222,20 +715,77 @@
     SPL.results = data.results;
     SPL.penalties = data.penalties;
     return data;
+  }
+
+  SPL.adopt = function (raw) {
+    return adoptData(raw, 'import-unverified', null);
   };
 
+  SPL.prepareImport = prepareImport;
+
+  SPL.isPreparedImport = function (prepared) {
+    return !!prepared && preparedImports.has(prepared);
+  };
+
+  SPL.applyPreparedImport = function (prepared) {
+    const runtime = preparedImports.get(prepared);
+    if (!runtime) return null;
+    preparedImports.delete(prepared);
+    return adoptData(runtime, 'import-unverified', null);
+  };
+
+  SPL.restoreDraft = function (record) {
+    if (!record || !record.data || !Array.isArray(record.data.teams)) throw new Error('草稿数据格式不正确');
+    const origin = SPL.isDemo && record.workspace === 'demo' ? 'demo' : 'unknown';
+    return adoptData(record.data, origin, null);
+  };
+
+  async function fingerprintData(raw) {
+    if (!window.crypto || !window.crypto.subtle) return null;
+    const bytes = new TextEncoder().encode(JSON.stringify(raw));
+    const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  }
+
   SPL.ready = (async function () {
+    const canonicalRaw = window.LEAGUE_DATA;
+    let origin = 'unknown';
+    verifiedBaseReleaseId = null;
+    if (!SPL.isDemo && !SPL.isPreview && APPROVED_BASE_RELEASE_ID) {
+      try {
+        if (await fingerprintData(canonicalRaw) === APPROVED_BASE_RELEASE_ID) {
+          verifiedBaseReleaseId = APPROVED_BASE_RELEASE_ID;
+          origin = 'canonical';
+        }
+      } catch (e) {
+        origin = 'unknown';
+      }
+    }
     try {
-      if (SPL.isDemo) await loadScript('data/demo.js');
+      if (SPL.isDemo) {
+        await loadScript('data/demo.js');
+        origin = 'demo';
+      }
       if (SPL.isPreview) {
-        const d = SPL.draft.read();
-        if (d && Array.isArray(d.teams)) window.LEAGUE_DATA = d;
+        const workspace = SPL.isDemo ? 'demo' : 'season';
+        const stored = readDraftRecord(workspace);
+        if (stored.status === 'valid') {
+          window.LEAGUE_DATA = stored.record.data;
+          origin = SPL.isDemo && stored.record.workspace === 'demo' ? 'demo' : 'unknown';
+        } else if (!SPL.isDemo) {
+          const legacy = readLegacyDraft();
+          if (legacy.status === 'legacy') window.LEAGUE_DATA = legacy.data;
+          origin = 'unknown';
+        } else {
+          origin = 'demo';
+        }
       }
     } catch (e) {
       console.warn(e);
+      origin = 'unknown';
     }
     const data = normalize(window.LEAGUE_DATA);
-    SPL.adopt(data);
+    adoptData(data, origin, origin === 'canonical' ? verifiedBaseReleaseId : null);
     document.documentElement.style.setProperty('--season-color', 'var(--gold)');
     if (SPL.isDemo) document.body.classList.add('is-demo');
     if (SPL.isPreview) document.body.classList.add('is-preview');
@@ -702,7 +1252,7 @@
     ['index.html', 'home', '首页', 'HOME'],
     ['schedule.html', 'schedule', '赛程', 'SCHEDULE'],
     ['standings.html', 'standings', '积分榜', 'STANDINGS'],
-    ['data.html', 'data', '数据', 'DATA'],
+    ['data.html', 'data', '选手数据', 'DATA'],
     ['teams.html', 'teams', '队伍', 'TEAMS'],
     ['handbook.html', 'handbook', '手册', 'RULEBOOK'],
     ['archive.html', 'archive', '往届记录', 'ARCHIVE']

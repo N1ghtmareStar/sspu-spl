@@ -3,10 +3,37 @@
 
   var rows = Array.prototype.slice.call(document.querySelectorAll('.player-row'));
   var last = '';
+  var localMode = !!document.querySelector('meta[name="director-local-mode"]');
+  var tokenMeta = document.querySelector('meta[name="director-api-token"]');
+  var apiToken = tokenMeta ? tokenMeta.getAttribute('content') : '';
+  var polling = true;
 
   function text(sel, value) {
     var el = document.querySelector(sel);
     if (el && value != null) el.textContent = value;
+  }
+
+  function connectionLabel(value) {
+    var badge = document.querySelector('.live-pill');
+    if (!badge) return;
+    var textNode = Array.prototype.slice.call(badge.childNodes).find(function (node) {
+      return node.nodeType === 3;
+    });
+    if (textNode) textNode.nodeValue = value;
+    else badge.appendChild(document.createTextNode(value));
+    badge.setAttribute('aria-label', value);
+  }
+
+  function safeAvatar(value) {
+    var raw = String(value || '');
+    if (/^\/?assets\/archive\/players\/t[1-8]p[1-4]\.svg$/.test(raw)) return raw;
+    try {
+      var url = new URL(raw);
+      if (url.protocol === 'https:' && url.hostname && !url.username && !url.password) return url.href;
+    } catch (_) {
+      return '';
+    }
+    return '';
   }
 
   function money(value) {
@@ -91,25 +118,47 @@
         score.textContent = money(p.score);
         score.classList.toggle('negative', Number(p.score) < 0);
       }
-      if (img && p.avatar) img.src = p.avatar;
+      var avatar = safeAvatar(p.avatar);
+      if (img && avatar) img.src = avatar;
       row.classList.toggle('is-tenpai', !!p.tenpai);
       renderWait(row, p);
     });
   }
 
   async function poll() {
+    if (!localMode || !polling) return;
+    if (!apiToken) {
+      polling = false;
+      connectionLabel('SESSION MISSING');
+      return;
+    }
     try {
-      var res = await fetch('/api/state?_=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return;
+      var res = await fetch('/api/state?_=' + Date.now(), {
+        cache: 'no-store',
+        headers: { 'X-Director-Token': apiToken }
+      });
+      if (res.status === 401) {
+        polling = false;
+        connectionLabel('SESSION EXPIRED');
+        return;
+      }
+      if (!res.ok) {
+        connectionLabel('DISCONNECTED');
+        return;
+      }
       var raw = await res.text();
       if (raw === last) return;
+      var data = JSON.parse(raw);
       last = raw;
-      apply(JSON.parse(raw));
+      apply(data);
+      connectionLabel('LIVE');
     } catch (_) {
-      /* static host: keep the baked-in fallback */
+      connectionLabel('STALE');
     }
   }
 
-  poll();
-  setInterval(poll, 1200);
+  if (localMode) {
+    poll();
+    setInterval(poll, 1200);
+  }
 })();

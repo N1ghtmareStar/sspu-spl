@@ -110,7 +110,7 @@ window.SPL_ARCHIVE = {
     { "rank": 3, "team": "t3", "pt": 139.1, "games": 42, "first": 11, "second": 10, "third": 13, "fourth": 8 },
     { "rank": 4, "team": "t4", "pt": 93.0, "games": 42, "first": 6, "second": 20, "third": 10, "fourth": 6 },
     { "rank": 5, "team": "t5", "pt": 84.0, "games": 42, "first": 10, "second": 12, "third": 9, "fourth": 11 },
-    { "rank": 6, "team": "t6", "pt": -21.5, "games": 42, "first": 14, "second": 7, "third": 4, "fourth": 17 },
+    { "rank": 6, "team": "t6", "pt": -21.5, "games": 42, "first": 14, "second": 8, "third": 3, "fourth": 17 },
     { "rank": 7, "team": "t7", "pt": -394.3, "games": 42, "first": 5, "second": 14, "third": 12, "fourth": 11 },
     { "rank": 8, "team": "t8", "pt": -399.9, "games": 42, "first": 10, "second": 5, "third": 12, "fourth": 15 }
   ],

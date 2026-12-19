@@ -735,7 +735,7 @@
   }
 
   P.data = function () {
-    SPL.setTitle('数据');
+    SPL.setTitle('选手数据');
     const app = document.getElementById('app');
     const stage = state.dataStage || SPL.currentStage();
     const allRows = SPL.playerStandings(stage);
@@ -1246,10 +1246,20 @@
     }).join('');
     const stageCard = (stage, label, en, row) => {
       if (!row) return '';
+      const pt = row.total != null ? row.total : row.pt;
+      const first = row.first != null ? row.first : row.firsts;
+      const stats = [
+        { label: '排名', value: row.rank, valid: Number.isInteger(row.rank) && row.rank > 0 },
+        { label: '半庄', value: row.games, valid: Number.isInteger(row.games) && row.games >= 0 },
+        { label: '一位', value: first, valid: Number.isInteger(first) && first >= 0 },
+        { label: '二位', value: row.second, valid: Number.isInteger(row.second) && row.second >= 0 },
+        { label: '三位', value: row.third, valid: Number.isInteger(row.third) && row.third >= 0 },
+        { label: '四位', value: row.fourth, valid: Number.isInteger(row.fourth) && row.fourth >= 0 }
+      ].filter(item => item.valid);
       return `<div class="archive-stage-card">
         <div class="asc-head"><span>${label}</span><small>${en}</small></div>
-        <div class="asc-main"><b>${SPL.fmtPt(row.total != null ? row.total : row.pt)}</b><span>PT</span></div>
-        <div class="asc-meta"><span><b>${row.rank}</b>排名</span><span><b>${row.games}</b>半庄</span><span><b>${row.first != null ? row.first : row.firsts}</b>一位</span></div>
+        ${typeof pt === 'number' && Number.isFinite(pt) ? `<div class="asc-main"><b>${SPL.fmtPt(pt)}</b><span>PT</span></div>` : ''}
+        ${stats.length ? `<div class="asc-meta">${stats.map(item => `<span><b>${item.value}</b>${item.label}</span>`).join('')}</div>` : ''}
       </div>`;
     };
     app.innerHTML = `

@@ -31,6 +31,10 @@ OFFICIAL_REGULAR_PLAYER_FIX = {
     "居云": {"pt": -10.0},
 }
 OFFICIAL_REGULAR_TEAM_FIX = {"t6": 10.0, "t7": -10.0}
+# Both tied players count as second for SPL placements; PT remains split above.
+OFFICIAL_REGULAR_TEAM_RANK_FIX = {
+    "t6": {"second": 1, "third": -1},
+}
 
 # Mahjong Soul account IDs from the first-season registration sheet.
 ROSTER = [
@@ -202,6 +206,10 @@ def main() -> int:
             for team_id, delta in OFFICIAL_REGULAR_TEAM_FIX.items():
                 if team_id in teams:
                     teams[team_id]["pt"] += delta
+            for team_id, fix in OFFICIAL_REGULAR_TEAM_RANK_FIX.items():
+                row = teams[team_id]
+                row["second"] += fix["second"]
+                row["third"] += fix["third"]
 
         team_rows = sorted(teams.values(), key=lambda r: (-round(r["pt"], 1), r["team"]))
         for i, row in enumerate(team_rows, 1):
