@@ -5,3 +5,4 @@ __pycache__/
 /pip-*/
 /data/broadcast-state.json
 /data/broadcast-screen.png
+/data/paipu-cache/
