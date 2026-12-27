@@ -101,11 +101,11 @@
     if (!el) return;
     const label = document.getElementById('countdown-label');
     const target = (() => {
-      const opening = new Date(meta().opening || '2027-01-07T19:30:00+08:00').getTime();
+      const opening = new Date(meta().opening || '2027-01-15T19:30:00+08:00').getTime();
       if (Date.now() < opening) return { at: opening, text: '距离开幕' };
       const next = SPL.nextMatch();
       if (next && !SPL.stageComplete(next.stage)) return { at: SPL.toDate(next.date, next.time).getTime(), text: '下一比赛日' };
-      const final = new Date(meta().finalDate || '2027-03-28T14:00:00+08:00').getTime();
+      const final = new Date(meta().finalDate || '2027-04-11T14:00:00+08:00').getTime();
       if (Date.now() < final) return { at: final, text: '距离决赛' };
       return { at: 0, text: 'SEASON 02 · 已结束' };
     })();
@@ -205,11 +205,12 @@
             <a class="btn btn-ghost" href="handbook.html">${icon('list')}赛事手册</a>
             <a class="btn btn-ghost" href="standings.html">${icon('chart')}积分榜</a>
           </div>
+          <div class="hero-registration"><span class="reg-dot"></span><b>${e(m.registrationStatus || '报名进行中')}</b><span>QQ 群 <strong>${e(m.qqGroup || '958270146')}</strong></span><span class="hero-reg-sep">官方 Bilibili：${e(m.bilibiliName || 'SSPU麻雀部')}</span></div>
         </div>
         <aside class="season-card">
           <div class="season-card-top">
             <div><div class="season-label">SEASON</div><div class="season-number">02</div></div>
-            <div class="season-year"><b>2027</b>JAN — MAR<br/>SSPU · SHANGHAI</div>
+            <div class="season-year"><b>2027</b>JAN — APR<br/>SSPU · SHANGHAI</div>
           </div>
           <div class="countdown-block">
             <div class="countdown-label" id="countdown-label"><span>距离开幕</span><b>COUNTDOWN</b></div>
@@ -227,7 +228,7 @@
           ${[0, 1].map(() => `<div class="ticker-group">
             <span class="ticker-star">✦</span>
             ${teams.map(t => `<span class="ticker-item" style="--tc:${e(t.color)}"><i></i><b>${e(t.name)}</b>${e(t.en)}</span>`).join('')}
-            <span class="ticker-item" style="--tc:var(--gold)"><i></i><b>2027.01.07</b>SEASON KICKOFF</span>
+            <span class="ticker-item" style="--tc:var(--gold)"><i></i><b>2027.01.15</b>SEASON KICKOFF</span>
             <span class="ticker-star">✦</span>
           </div>`).join('')}
         </div>

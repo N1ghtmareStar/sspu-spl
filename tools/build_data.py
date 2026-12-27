@@ -206,10 +206,10 @@ def wd_cn(d):
     return WEEKDAYS[d.weekday()]
 
 # 21 dates, mirroring the first season's weekly rhythm:
-# opening week Thu + Sun doubleheader; full weeks Thu/Fri + Sun doubleheader;
+# opening week Fri + Sun doubleheader; full weeks Thu/Fri + Sun doubleheader;
 # CNY week off; final week Thu/Fri only.
 week_slots = [
-    [(3, "19:30", "周四 · 夜场"), (6, "14:00", "周日 · 午场"), (6, "19:30", "周日 · 夜场")],
+    [(4, "19:30", "周五 · 夜场"), (6, "14:00", "周日 · 午场"), (6, "19:30", "周日 · 夜场")],
     [(3, "19:30", "周四 · 夜场"), (4, "19:30", "周五 · 夜场"), (6, "14:00", "周日 · 午场"), (6, "19:30", "周日 · 夜场")],
     [(3, "19:30", "周四 · 夜场"), (4, "19:30", "周五 · 夜场"), (6, "14:00", "周日 · 午场"), (6, "19:30", "周日 · 夜场")],
     [(3, "19:30", "周四 · 夜场"), (4, "19:30", "周五 · 夜场"), (6, "14:00", "周日 · 午场"), (6, "19:30", "周日 · 夜场")],
@@ -218,8 +218,8 @@ week_slots = [
     [(3, "19:30", "周四 · 夜场"), (4, "19:30", "周五 · 夜场")],
 ]
 dates = []
-start = datetime.date(2027, 1, 4)
-slot_weeks = [0, 1, 2, 3, 5, 6]
+start = datetime.date(2027, 1, 11)
+slot_weeks = [0, 1, 2, 4, 5, 6]
 for wi, week in enumerate(slot_weeks):
     monday = start + datetime.timedelta(days=7 * week)
     for wd, time, slot in week_slots[wi]:
@@ -252,9 +252,9 @@ SF_COMBOS = [
 assert len(SF_COMBOS) == 24
 
 SF_DAYS = [
-    ("2027-02-25", 2, "19:30"), ("2027-02-26", 2, "19:30"), ("2027-02-28", 4, "14:00"),
     ("2027-03-04", 2, "19:30"), ("2027-03-05", 2, "19:30"), ("2027-03-07", 4, "14:00"),
     ("2027-03-11", 2, "19:30"), ("2027-03-12", 2, "19:30"), ("2027-03-14", 4, "14:00"),
+    ("2027-03-18", 2, "19:30"), ("2027-03-19", 2, "19:30"), ("2027-03-28", 4, "14:00"),
 ]
 sf_cursor = 0
 for d, (date_s, count, time_s) in enumerate(SF_DAYS):
@@ -272,9 +272,9 @@ for d, (date_s, count, time_s) in enumerate(SF_DAYS):
 assert sf_cursor == 24
 
 FINAL_DAYS = [
-    ("2027-03-18", 2, "19:30"), ("2027-03-19", 2, "19:30"),
-    ("2027-03-25", 2, "19:30"), ("2027-03-26", 2, "19:30"),
-    ("2027-03-28", 4, "14:00"),
+    ("2027-04-01", 2, "19:30"), ("2027-04-02", 2, "19:30"),
+    ("2027-04-08", 2, "19:30"), ("2027-04-09", 2, "19:30"),
+    ("2027-04-11", 4, "14:00"),
 ]
 for d, (date_s, count, time_s) in enumerate(FINAL_DAYS):
     day = datetime.date.fromisoformat(date_s)
@@ -401,9 +401,11 @@ meta = dict(
     name="SSPU SP.League", fullName="上海第二工业大学 麻雀联赛", shortName="SP.League",
     edition="第二届", season=2, year=2027,
     tagline="向顶点，出手。", enTagline="AIM FOR THE TOP.",
-    dates="2027.01.07 — 2027.03.28", regularDates="2027.01.07 — 2027.02.19",
+    dates="2027.01.15 — 2027.04.11", regularDates="2027.01.15 — 2027.02.26",
     venue="雀魂 · 比赛场", organizer="SSPU 麻雀部", city="上海",
     draft=True, placeholder=True,
+    registrationOpen=True, registrationStatus="报名进行中",
+    qqGroup="958270146", siteUrl="https://n1ghtmarestar.github.io/sspu-spl/",
     returnPoints=25000, uma=[45, 5, -15, -35], carryRatio=0.5,
     regularMatchDays=21, halvesPerDay=2, semifinalHalves=16, finalHalves=12,
     semifinalTeamCount=6, finalTeamCount=4, advanceFromRegular=6, advanceFromSemifinal=4,
@@ -411,10 +413,10 @@ meta = dict(
     leagueId="460732", rosterSource="第二届队伍与选手待定（颜色占位）",
     previousEdition="第一届", previousChampion="唐诗麻将",
     previousChampionName="唐诗麻将", previousChampionColor="#D9B05F", previousChampionLogo="assets/archive/t1.png",
-    bilibiliName="SSPU麻雀部", liveName="土浦高校",
-    opening="2027-01-07T19:30:00+08:00",
-    finalDate="2027-03-28T14:00:00+08:00",
-    links=dict(qq="", bilibili="", contact=""),
+    bilibiliName="SSPU麻雀部", liveName="幻想梦魇星",
+    opening="2027-01-15T19:30:00+08:00",
+    finalDate="2027-04-11T14:00:00+08:00",
+    links=dict(qq="958270146", bilibili="", contact=""),
     notes="第二届队伍与选手名单尚未确定；当前八队以金/蓝/粉/青/橙/绿/紫/红占位，确定后统一替换队名、队徽与选手资料。"
 )
 

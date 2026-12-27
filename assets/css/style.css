@@ -227,6 +227,11 @@ body[data-page="admin"] main{padding-top:0;}
 .hero-meta-item svg{width:14px;height:14px;color:var(--gold);flex:0 0 auto;}
 .hero-meta-item span{color:var(--dim);font-size:10px;letter-spacing:.12em;}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.hero-registration{display:flex;flex-wrap:wrap;align-items:center;gap:7px 14px;margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6;letter-spacing:.04em;}
+.hero-registration b{color:var(--gold);font-weight:600;}
+.hero-registration strong{color:var(--paper);font-family:Bahnschrift,"Arial Narrow",sans-serif;font-size:15px;letter-spacing:.04em;font-weight:600;}
+.reg-dot{width:7px;height:7px;border-radius:50%;background:#2fbf8f;box-shadow:0 0 0 4px rgba(47,191,143,.12);}
+.hero-reg-sep{padding-left:14px;border-left:1px solid rgba(255,255,255,.14);}
 
 /* season card */
 .season-card{
@@ -1200,6 +1205,8 @@ html.no-reveal .reveal{opacity:1 !important;transform:none !important;transition
   .hero-meta{gap:8px 14px;padding:13px 0;}
   .hero-meta-item{font-size:10.5px;}
   .hero-actions .btn{flex:1;min-width:140px;}
+  .hero-registration{gap:6px 10px;font-size:11px;}
+  .hero-reg-sep{display:none;}
   .season-card{padding:20px;max-width:none;}
   .season-number{font-size:64px;}
   .hero-ticker{position:relative;margin-top:34px;}
