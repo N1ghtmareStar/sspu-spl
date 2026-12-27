@@ -2,7 +2,7 @@
 
 第二届上海第二工业大学麻雀联赛（SSPU Student Mahjong League）的赛事官方网站。公开站点是纯静态页面，无后端、无外部 CDN，可直接部署到 GitHub Pages、Netlify、Vercel 或任意静态服务器。
 
-> **当前状态：报名进行中（筹备版）。** 第二届报名 QQ 群：`958270146`；官方 Bilibili 账号：`SSPU麻雀部`，直播账号：`幻想梦魇星`；赛事主页：<https://n1ghtmarestar.github.io/sspu-spl/>。第二届队伍与选手名单尚未确认，当前用八支颜色队占位：金队、蓝队、粉队、青队、橙队、绿队、紫队、红队；每队四名选手暂以「颜色队 + 编号」占位，队徽与头像为临时生成。最终名单公布后统一替换队名、队徽与选手资料。淘汰赛半庄数已沿用上届（半决赛每队 16 个、决赛每队 12 个），常规赛与淘汰赛日期已定档（2027-01-15 至 2027-04-11）。
+> **当前状态：报名进行中（筹备版）。** 第二届报名 QQ 群：`958270146`；官方 Bilibili 账号：`SSPU麻雀部`，直播账号：`幻想梦魇星`；赛事主页：<https://spleague.pages.dev/>（备用：<https://n1ghtmarestar.github.io/sspu-spl/>）。第二届队伍与选手名单尚未确认，当前用八支颜色队占位：金队、蓝队、粉队、青队、橙队、绿队、紫队、红队；每队四名选手暂以「颜色队 + 编号」占位，队徽与头像为临时生成。最终名单公布后统一替换队名、队徽与选手资料。淘汰赛半庄数已沿用上届（半决赛每队 16 个、决赛每队 12 个），常规赛与淘汰赛日期已定档（2027-01-15 至 2027-04-11）。
 >
 > 第一届 SSPU SP.League（2025–26）的最终排名、奖项与规则对照，已整理在 `archive.html`；完整逐局牌谱在 `records.html`。
 
@@ -207,6 +207,14 @@ python -c "import hashlib,secrets; s=secrets.token_hex(8); p=input('new password
 替换队徽/头像：保持文件名不变直接覆盖即可；或在 `data/league.js` 里改 `logo` / `avatar` 路径。头像建议 1:1 方形，队徽建议正方形或 1:1。
 
 ## 部署
+
+### Cloudflare Pages（当前主地址）
+
+主地址：<https://spleague.pages.dev/>。Cloudflare Pages 项目名为 `spleague`，使用 Direct Upload 手动发布。
+
+1. 首次使用先运行 `npx --yes wrangler@latest login` 完成 Cloudflare 授权；
+2. 修改站点后运行 `deploy-cloudflare.bat`；
+3. 脚本会先用 `python tools\build_cloudflare_pages.py` 把 HTML、`assets/`、`data/`、`.nojekyll` 和 `robots.txt` 复制到 `cloudflare-pages/`，再执行 `npx --yes wrangler pages deploy cloudflare-pages --project-name=spleague --branch=main`。文档、测试、工具、预览图和本地导播状态不会上传。
 
 ### GitHub Pages
 

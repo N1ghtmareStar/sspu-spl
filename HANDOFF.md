@@ -3,7 +3,8 @@
 > 给接手模型/ChatGPT 看：先读这一份，再按需读 `README.md` 和具体文件。项目目录：
 > `C:\Users\疯狂窝瓜\Documents\deepseek-harness\default-workspace\sspu-spl`
 > 远端仓库：`https://github.com/N1ghtmareStar/sspu-spl`，分支 `main`。
-> 最后已提交提交：`8de2300 Render real mahjong tile faces for tenpai waits`。
+> 线上主地址：`https://spleague.pages.dev/`（Cloudflare Pages 项目 `spleague`，Direct Upload；更新站点后运行 `deploy-cloudflare.bat` 重新部署）。
+> 备用地址：`https://n1ghtmarestar.github.io/sspu-spl/`（GitHub Pages）。
 
 ## 1. 项目背景与目标
 
