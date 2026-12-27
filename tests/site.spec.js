@@ -1356,9 +1356,24 @@ async function openDirectorWithOcr(page, scores, onStatePost) {
       )
     });
   });
+  await page.route('**/api/capture', route => route.fulfill({
+    json: {
+      ok: true,
+      capture: {
+        mode: 'desktop',
+        state: 'desktop',
+        paused: false,
+        code: null,
+        reason: null,
+        window: null,
+        roi: null,
+        sequence: null
+      }
+    }
+  }));
   await page.route('**/api/state', async route => {
     if (route.request().method() === 'GET') {
-      await route.fulfill({ json: directorFixtureState() });
+      await route.fulfill({ json: Object.assign(directorFixtureState(), { capture: { mode: 'desktop' } }) });
       return;
     }
     const state = JSON.parse(route.request().postData());

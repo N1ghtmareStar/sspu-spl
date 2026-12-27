@@ -6,3 +6,6 @@ __pycache__/
 /data/broadcast-state.json
 /data/broadcast-screen.png
 /data/paipu-cache/
+/cloudflare-pages/
+/data/*.before-*.js
+__pycache__/

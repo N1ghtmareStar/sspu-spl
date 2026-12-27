@@ -275,7 +275,7 @@ def main():
         doc,
         "常规赛积分按 50% 带入半决赛，半决赛积分按 50% 带入总决赛；继承分保留 1 位小数。阶段内弃权、判负等特殊处理，以赛务组公告为准。",
     )
-    body(doc, "Bilibili 官方账号：SSPU 麻雀部　｜　Bilibili 直播账号：土浦高校　｜　赛事 ID：460732", indent=False, color=MUTED)
+    body(doc, "Bilibili 官方账号：SSPU 麻雀部　｜　Bilibili 直播账号：幻想梦魇星　｜　赛事 ID：460732", indent=False, color=MUTED)
 
     heading(doc, "二、竞技规则", "RULES / MAJSOUL TOURNAMENT")
     p = doc.add_paragraph()

@@ -20,7 +20,7 @@ d.rectangle([380, 24, 452, 52], fill='#8f2f2f')
 d.text((394, 29), 'LIVE', font=f(16, True), fill='#fff')
 d.text((470, 25), '第二届 SSPU SP.League  ·  常规赛', font=f(22), fill=WHITE)
 d.text((1270, 25), 'DAY 01 / TABLE 01 / 第 1 半庄', font=f(18), fill=GOLD)
-d.text((1270, 51), '2027.01.07  19:30', font=f(15), fill=DIM)
+d.text((1270, 51), '2027.01.15  19:30', font=f(15), fill=DIM)
 
 # left panel
 d.rectangle([0, 78, 320, 1028], fill=PANEL)

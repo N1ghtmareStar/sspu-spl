@@ -42,14 +42,6 @@
     return n.toLocaleString('en-US');
   }
 
-  function roundLabel(value) {
-    var raw = String(value || '东 1 局').trim();
-    var m = raw.match(/([东南西北])\s*(\d+)\s*局(?:\s*(\d+)\s*本场)?/);
-    if (!m) return raw;
-    var honba = Number(m[3] || 0);
-    return m[1] + Number(m[2]) + '局' + (honba > 0 ? honba + '本场' : '');
-  }
-
   function waitTokens(value) {
     var raw = String(value || '').trim();
     if (!raw) return [];
@@ -98,11 +90,9 @@
     if (!state) return;
     var dateLabel = state.date || state.stage || 'SEMI FINAL';
     text('.stage-pill', dateLabel);
-    var round = roundLabel(state.round);
-    text('.event-match', (state.match || '第 1 试合') + ' · ' + round);
+    text('.event-match', state.match || '第 1 试合');
     text('.game-hud > b', state.event || '第二届 SSPU SP.League');
-    text('.gh-stage', dateLabel + ' · ' + (state.match || '第 1 试合'));
-    text('.gh-right strong', round);
+    text('.gh-stage', [dateLabel, state.match || '第 1 试合'].filter(Boolean).join(' · '));
     text('.gh-right > span', (state.table || 'TABLE 01') + ' · ' + (state.time || '19:30'));
 
     (state.players || []).slice(0, rows.length).forEach(function (p, i) {

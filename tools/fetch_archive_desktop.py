@@ -1,55 +1,81 @@
+#!/usr/bin/env python3
+"""Fetch first-season replays through ninklang's desktop endpoint.
+
+The desktop endpoint is the usable route when the public endpoint's captcha is
+not being solved.  All requests are single-attempt and fail-fast: no 300-loop
+retry, no long sleep, and STORAGE_LOW always stops the whole batch.
+"""
+from __future__ import annotations
+
 import argparse
-import json
-import time
+import sys
 from pathlib import Path
 
-from fetch_archive_paipu import BASE, CACHE, load_games, request_json, wait_for_result
+try:
+    from . import archive_paipu_validation as validation
+    from . import fetch_archive_paipu as public
+except ImportError:  # running tools/*.py directly
+    import archive_paipu_validation as validation
+    import fetch_archive_paipu as public
+
+ROOT = public.ROOT
+BASE = public.BASE
+CACHE = public.CACHE
 
 
 def create_desktop_request(share_url: str) -> dict:
-    last = None
-    for _ in range(300):
-        status, headers, data = request_json(
-            f"{BASE}/api/v1/desktop/requests", {"share_url": share_url}
-        )
-        if status in (200, 202):
-            return data
-        if status == 429:
-            retry = int(headers.get("Retry-After") or 600)
-            print(f"    desktop rate limited, sleeping {retry}s", flush=True)
-            time.sleep(min(retry, 700))
-            last = data
-            continue
-        if status == 409:
-            print(f"    desktop protection: {str(data)[:200]}", flush=True)
-            time.sleep(545)
-            last = data
-            continue
-        raise RuntimeError(f"desktop request HTTP {status}: {data}")
-    raise RuntimeError(f"desktop request repeatedly failed: {last}")
+    """Make exactly one desktop request; never retry or fall back to public."""
+    status, headers, data = public.request_json(
+        f"{BASE}/api/v1/desktop/requests", {"share_url": share_url}
+    )
+    if status in (200, 202):
+        validation.raise_if_storage_low(data)
+        return data
+    validation.raise_upstream_error(status, headers, data)
+    raise validation.ProtocolError("创建桌面请求失败。")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=0)
-    args = parser.parse_args()
-    games = load_games()
-    CACHE.mkdir(parents=True, exist_ok=True)
-    pending = [g for g in games if not (CACHE / f"{g['id']}.json").exists()]
-    if args.limit:
-        pending = pending[: args.limit]
-    print(f"official games: {len(games)}, pending: {len(pending)}", flush=True)
-    for index, game in enumerate(pending, 1):
-        uuid = game["id"]
-        print(f"[{index}/{len(pending)}] {uuid}", flush=True)
-        try:
-            request = create_desktop_request(game["link"])
-            result = wait_for_result(request)
-            (CACHE / f"{uuid}.json").write_text(json.dumps(result, ensure_ascii=False), encoding="utf-8")
-            print(f"    cached {len(json.dumps(result))} bytes", flush=True)
-        except Exception as exc:
-            print(f"    FAILED: {exc}", flush=True)
-    return 0
+    parser.add_argument("--uuid", default=None)
+    parser.add_argument("--cache-dir", type=Path, default=None)
+    parser.add_argument("--sleep", type=float, default=0.5)
+    args = parser.parse_args(argv)
+
+    if args.limit < 0:
+        print("error: --limit 不能为负数。", file=sys.stderr)
+        return validation.EXIT_ERROR
+    if args.sleep < 0 or args.sleep > validation.MAX_BATCH_SLEEP_SECONDS:
+        print(
+            f"error: --sleep 必须在 0 到 {int(validation.MAX_BATCH_SLEEP_SECONDS)} 秒之间。",
+            file=sys.stderr,
+        )
+        return validation.EXIT_ERROR
+
+    try:
+        games = public.load_games()
+        games = validation.select_games(games, args.uuid)
+        if args.limit:
+            games = games[: args.limit]
+    except Exception as exc:
+        print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return validation.EXIT_ERROR
+
+    cache_dir = args.cache_dir if args.cache_dir is not None else CACHE
+    try:
+        if args.cache_dir is not None:
+            validation.reject_formal_cache_dir(args.cache_dir, CACHE)
+        return validation.run_fetch_batch(
+            games,
+            cache_dir,
+            create_desktop_request,
+            public.wait_for_result,
+            sleep_seconds=args.sleep,
+        )
+    except validation.PaipuFetchError as exc:
+        print(f"error: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return validation.EXIT_ERROR
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1070 @@
+﻿{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\疯狂窝瓜\\Documents\\deepseek-harness\\default-workspace\\sspu-spl\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--list",
+      "--reporter=json"
+    ],
+    "configFile": "C:\\Users\\疯狂窝瓜\\Documents\\deepseek-harness\\default-workspace\\sspu-spl\\playwright.config.js",
+    "rootDir": "C:/Users/疯狂窝瓜/Documents/deepseek-harness/default-workspace/sspu-spl/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/疯狂窝瓜/Documents/deepseek-harness/default-workspace/sspu-spl/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/疯狂窝瓜/Documents/deepseek-harness/default-workspace/sspu-spl/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\疯狂窝瓜\\Documents\\deepseek-harness\\default-workspace\\sspu-spl\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "name": "",
+        "testDir": "C:\\Users\\疯狂窝瓜\\Documents\\deepseek-harness\\default-workspace\\sspu-spl\\tests",
+        "snapshotDir": "C:\\Users\\疯狂窝瓜\\Documents\\deepseek-harness\\default-workspace\\sspu-spl\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:18765",
+          "browserName": "chromium",
+          "channel": "msedge",
+          "headless": true,
+          "trace": "retain-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.0",
+    "workers": 8,
+    "webServer": {
+      "command": "python -m http.server 18765 --bind 127.0.0.1",
+      "url": "http://127.0.0.1:18765",
+      "reuseExistingServer": false,
+      "timeout": 30000,
+      "stdout": "pipe",
+      "stderr": "pipe"
+    }
+  },
+  "suites": [
+    {
+      "title": "site.spec.js",
+      "file": "site.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "/ loads with its expected title and no browser errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-e021ae8c4e677ac2b030",
+          "file": "site.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "/standings.html loads with its expected title and no browser errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-d65a62cb8327b33001e6",
+          "file": "site.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "/admin.html loads with its expected title and no browser errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-b1d9dab75204d8fa13a8",
+          "file": "site.spec.js",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "draft provenance ignores forged origin and v2 data is not upgraded",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-532c6f11aa41bafa1bba",
+          "file": "site.spec.js",
+          "line": 216,
+          "column": 1
+        },
+        {
+          "title": "v2 draft restores as unverified without changing the legacy key or creating v3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-8ef0147f03bf57b1ee78",
+          "file": "site.spec.js",
+          "line": 264,
+          "column": 1
+        },
+        {
+          "title": "imported data remains unverified and v3 draft restores after reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-010a598ff1af7e8abde5",
+          "file": "site.spec.js",
+          "line": 296,
+          "column": 1
+        },
+        {
+          "title": "base mismatch and current draft-placeholder data remain unpublishable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-f29ca5e86b20a6aeca7a",
+          "file": "site.spec.js",
+          "line": 353,
+          "column": 1
+        },
+        {
+          "title": "matching approved base IDs do not grant trust to restored drafts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-c81b1507a44611050c18",
+          "file": "site.spec.js",
+          "line": 400,
+          "column": 1
+        },
+        {
+          "title": "preview restoration of a matching-base v3 draft remains untrusted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-8dc12b706441ff52eff7",
+          "file": "site.spec.js",
+          "line": 446,
+          "column": 1
+        },
+        {
+          "title": "both publish entry points reject restored drafts without changing draft or editor data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-e82c4a088e841e04e4d5",
+          "file": "site.spec.js",
+          "line": 484,
+          "column": 1
+        },
+        {
+          "title": "readback failure keeps the editor dirty and does not report a successful save",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-81a37ba4bee5fe999fb7",
+          "file": "site.spec.js",
+          "line": 520,
+          "column": 1
+        },
+        {
+          "title": "conflict-copy write failure preserves the main draft and allows memory export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-11c03c80e4e9c6426840",
+          "file": "site.spec.js",
+          "line": 552,
+          "column": 1
+        },
+        {
+          "title": "locked saves serialize revisions with a two-page synchronization barrier",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-ae6b42f3123875eac23d",
+          "file": "site.spec.js",
+          "line": 594,
+          "column": 1
+        },
+        {
+          "title": "conflict ID collisions never overwrite an existing conflict copy",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-0347aa2f14ac2256e5b2",
+          "file": "site.spec.js",
+          "line": 662,
+          "column": 1
+        },
+        {
+          "title": "missing or busy navigator locks never write the shared draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-30c3e669b7c25a75e1fb",
+          "file": "site.spec.js",
+          "line": 681,
+          "column": 1
+        },
+        {
+          "title": "localStorage read failures prevent writes and preserve data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-97952232db155cd8e6f1",
+          "file": "site.spec.js",
+          "line": 697,
+          "column": 1
+        },
+        {
+          "title": "storage write failures retain editor data and export remains available",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-be0bbc52a3cbdb732e5c",
+          "file": "site.spec.js",
+          "line": 717,
+          "column": 1
+        },
+        {
+          "title": "corrupt drafts remain untouched and can be backed up",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-3215af6f52594464897d",
+          "file": "site.spec.js",
+          "line": 753,
+          "column": 1
+        },
+        {
+          "title": "demo and preview publish attempts are blocked before any GitHub request",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-3fb4fa0b7fcc31b94531",
+          "file": "site.spec.js",
+          "line": 771,
+          "column": 1
+        },
+        {
+          "title": "score-total validation keeps every entered value and does not change results",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-5dbca06a59d2038e1b23",
+          "file": "site.spec.js",
+          "line": 788,
+          "column": 1
+        },
+        {
+          "title": "missing player validation preserves the other seat inputs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-20a9eee18bca54e84616",
+          "file": "site.spec.js",
+          "line": 805,
+          "column": 1
+        },
+        {
+          "title": "malformed score text is rejected without silent normalization",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-6df5cb73a9d43d52d6ef",
+          "file": "site.spec.js",
+          "line": 830,
+          "column": 1
+        },
+        {
+          "title": "record inputs survive day, table, next-table, and editor-tab switches",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-7068f2d51322dfdd889e",
+          "file": "site.spec.js",
+          "line": 845,
+          "column": 1
+        },
+        {
+          "title": "duplicate team IDs are rejected before results or draft are changed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-300e681fed3c2023f3ec",
+          "file": "site.spec.js",
+          "line": 872,
+          "column": 1
+        },
+        {
+          "title": "duplicate player IDs are rejected without saving",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-de0d02caa68a2cdb85b1",
+          "file": "site.spec.js",
+          "line": 897,
+          "column": 1
+        },
+        {
+          "title": "player assigned to the wrong team is rejected",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-64b3102b24c8e0bceca3",
+          "file": "site.spec.js",
+          "line": 923,
+          "column": 1
+        },
+        {
+          "title": "valid record saves normally and preserves existing PT calculations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-9b74085e601bc5910358",
+          "file": "site.spec.js",
+          "line": 946,
+          "column": 1
+        },
+        {
+          "title": "storage failure keeps raw form inputs available in the current page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-cbc66fd8727b56aa0992",
+          "file": "site.spec.js",
+          "line": 970,
+          "column": 1
+        },
+        {
+          "title": "two tables keep independent inputs and saving one leaves the other untouched",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-14c35afd2f8217362546",
+          "file": "site.spec.js",
+          "line": 992,
+          "column": 1
+        },
+        {
+          "title": "successful save commits the current table and keeps the other table dirty input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-c230d60bf418a199513e",
+          "file": "site.spec.js",
+          "line": 1014,
+          "column": 1
+        },
+        {
+          "title": "a pristine rendered form cannot override a newly loaded draft",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-1bfff326e8fa212ba37c",
+          "file": "site.spec.js",
+          "line": 1036,
+          "column": 1
+        },
+        {
+          "title": "loading latest is blocked while edited form data is dirty and preserves it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-3033429169472643aa22",
+          "file": "site.spec.js",
+          "line": 1068,
+          "column": 1
+        },
+        {
+          "title": "importing changed results invalidates only affected table snapshots",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-432a6fd4bee8db156ac2",
+          "file": "site.spec.js",
+          "line": 1102,
+          "column": 1
+        },
+        {
+          "title": "import preview cancellation preserves current data and dirty record input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-3264183064de8307e9ed",
+          "file": "site.spec.js",
+          "line": 1129,
+          "column": 1
+        },
+        {
+          "title": "import preflight rejects duplicate keys, invalid references, and forged runtime maps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-ebbca49a1a51fad5d470",
+          "file": "site.spec.js",
+          "line": 1169,
+          "column": 1
+        },
+        {
+          "title": "import preflight rejects dynamic advancement results without explicit teams",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-358c81b05914c8d5a363",
+          "file": "site.spec.js",
+          "line": 1256,
+          "column": 1
+        },
+        {
+          "title": "conflict-copy readback uncertainty is explicit and does not retry or replace data",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-0e608d9f2fa1740de354",
+          "file": "site.spec.js",
+          "line": 1323,
+          "column": 1
+        },
+        {
+          "title": "uncertain import draft write does not apply data or retry automatically",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-0d1f8eba81445b9b41e4",
+          "file": "site.spec.js",
+          "line": 1391,
+          "column": 1
+        },
+        {
+          "title": "import storage failure leaves current data and dirty input unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-e91c91cf32a546d99743",
+          "file": "site.spec.js",
+          "line": 1451,
+          "column": 1
+        },
+        {
+          "title": "failed draft persistence leaves existing results unchanged and retains raw input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-51466b21b36d7ff44ab9",
+          "file": "site.spec.js",
+          "line": 1490,
+          "column": 1
+        },
+        {
+          "title": "validation and draft persistence failures never publish through save-and-publish",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-415499a0468202e51e01",
+          "file": "site.spec.js",
+          "line": 1518,
+          "column": 1
+        },
+        {
+          "title": "publish-site save failure sends no GitHub request and preserves results and inputs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-5fbeda000c9a581dc07c",
+          "file": "site.spec.js",
+          "line": 1554,
+          "column": 1
+        },
+        {
+          "title": "director OCR preserves failed values and blocks sync when a failed seat is blank",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-075bd5e7f894fd45a92d",
+          "file": "site.spec.js",
+          "line": 1661,
+          "column": 1
+        },
+        {
+          "title": "director OCR sync preserves failed scores and accepts negative and zero values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-96df25f293cdd027b9eb",
+          "file": "site.spec.js",
+          "line": 1676,
+          "column": 1
+        },
+        {
+          "title": "older state sync response cannot overwrite newer OCR scores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-4daef657fd94bd1b4a55",
+          "file": "site.spec.js",
+          "line": 1685,
+          "column": 1
+        },
+        {
+          "title": "older state sync response cannot overwrite newer manual input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-6479fb839294c7e3e189",
+          "file": "site.spec.js",
+          "line": 1736,
+          "column": 1
+        },
+        {
+          "title": "failed state sync keeps the current form values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-19f71c0c658fd666b3aa",
+          "file": "site.spec.js",
+          "line": 1771,
+          "column": 1
+        },
+        {
+          "title": "manual director sync still submits manually entered negative scores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [],
+              "status": "skipped"
+            }
+          ],
+          "id": "8ac7a53c57781e60bbd6-f8375e5592410e444a91",
+          "file": "site.spec.js",
+          "line": 1791,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-27T20:24:43.558Z",
+    "duration": 37.92700000000002,
+    "expected": 0,
+    "skipped": 48,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
